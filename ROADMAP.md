@@ -268,11 +268,13 @@ The toolbar already declares `role="toolbar"`, but it was not operable or unders
 
 ## Phase 9 - Platform and reach (v2.0.0) 🚧
 
-**Status:** milestone 1 is implemented in source. The context menu and frame
-foundation add the `contextMenus` permission, run content scripts in every
-frame, keep all extension UI in the top frame, and route styling commands to
-the frame that owns the selection. The menu respects the global switch and the
-top page's site rule; editable regions and subframe Read Aloud are guarded.
+**Status:** milestones 1 and 2 are implemented in source. The context menu and
+frame foundation add the `contextMenus` permission, run content scripts in
+every frame, keep all extension UI in the top frame, and route styling commands
+to the frame that owns the selection. The menu respects the global switch and
+the top page's site rule; editable regions and subframe Read Aloud are guarded.
+SPA resilience prunes detached history and translation records, and the shared
+shortcut editor stores validated Alt+Shift bindings with live toolbar labels.
 
 - **Context-menu commands.** A `chrome.contextMenus` submenu for Bold, Highlight, Read Aloud, Contrast, and Spacing, available on a selection or a right-clicked paragraph. Gives discoverability and a keyboard path through the context-menu key.
 - **Frame support.** Enable `all_frames`, keep the UI in the top frame, and coordinate commands with `chrome.runtime` messaging.

@@ -1,6 +1,10 @@
 // Shared constants and the single mutable STATE object.
 
 import { DEFAULT_TEXT_DEFAULTS } from './style-defaults.js';
+import {
+    DEFAULT_SHORTCUT_BINDINGS,
+    formatShortcutBinding
+} from './shortcut-defs.js';
 
 // ==================== STATE MANAGEMENT ====================
 
@@ -42,6 +46,9 @@ export const STATE = {
     // Font, spacing, and highlight choices used by the next command. The
     // options page and the in-page dialog write them through storage.sync.
     textDefaults: { ...DEFAULT_TEXT_DEFAULTS },
+    // In-page shortcut overrides. A full validated map is kept so a reset is
+    // deterministic and old partial maps cannot half-apply.
+    shortcutBindings: { ...DEFAULT_SHORTCUT_BINDINGS },
     voices: [],
     speech: null,
     // Transient reading aids. They live for this page session only and never
@@ -83,7 +90,7 @@ export const CONFIG = {
     maxWrapNodes: 200,
     // Version of the exported settings file. Bump it whenever the shape
     // changes so import can migrate older files.
-    settingsSchemaVersion: 5,
+    settingsSchemaVersion: 6,
     // Cap on stored site rules. storage.sync allows 8 KB per item, and 100
     // origin strings stay comfortably under that even for long hostnames.
     maxSiteRules: 100,
@@ -107,28 +114,47 @@ export const CONFIG = {
     maxTtsPitch: 2
 };
 
-// Keep shortcut hints in sync with the platform, so macOS users are not
-// told to press Windows modifiers.
+// Keep shortcut hints in sync with the user's bindings and the platform, so
+// macOS users are not told to press Windows modifiers. Getter properties mean
+// imports see the current value after a shortcut change.
 export const SHORTCUT_LABELS = {
     undo: IS_MAC ? 'Cmd+Z' : 'Ctrl+Z',
     redo: IS_MAC ? 'Cmd+Y' : 'Ctrl+Y',
-    bold: IS_MAC ? 'Option+Shift+B' : 'Alt+Shift+B',
-    highlight: IS_MAC ? 'Option+Shift+H' : 'Alt+Shift+H',
-    read: IS_MAC ? 'Option+Shift+R' : 'Alt+Shift+R',
-    continueReading: IS_MAC ? 'Option+Shift+C' : 'Alt+Shift+C',
-    focusMode: IS_MAC ? 'Option+Shift+D' : 'Alt+Shift+D',
-    readingRuler: IS_MAC ? 'Option+Shift+L' : 'Alt+Shift+L',
-    translate: IS_MAC ? 'Option+Shift+G' : 'Alt+Shift+G'
+    get bold() { return formatShortcutBinding(STATE.shortcutBindings.bold); },
+    get highlight() { return formatShortcutBinding(STATE.shortcutBindings.highlight); },
+    get read() { return formatShortcutBinding(STATE.shortcutBindings.read); },
+    get continueReading() {
+        return formatShortcutBinding(STATE.shortcutBindings.continueReading);
+    },
+    get translate() { return formatShortcutBinding(STATE.shortcutBindings.translate); },
+    get focusMode() { return formatShortcutBinding(STATE.shortcutBindings.focusMode); },
+    get readingRuler() {
+        return formatShortcutBinding(STATE.shortcutBindings.readingRuler);
+    }
 };
 
 // ARIA keyshortcuts use the platform-neutral Alt name; on macOS the Option
 // key is the Alt key.
 export const SHORTCUT_ARIA = {
-    read: 'Alt+Shift+R',
-    continueReading: 'Alt+Shift+C',
-    focusMode: 'Alt+Shift+D',
-    readingRuler: 'Alt+Shift+L',
-    translate: 'Alt+Shift+G'
+    get read() { return formatShortcutBinding(STATE.shortcutBindings.read, { aria: true }); },
+    get continueReading() {
+        return formatShortcutBinding(
+            STATE.shortcutBindings.continueReading,
+            { aria: true }
+        );
+    },
+    get focusMode() {
+        return formatShortcutBinding(STATE.shortcutBindings.focusMode, { aria: true });
+    },
+    get readingRuler() {
+        return formatShortcutBinding(
+            STATE.shortcutBindings.readingRuler,
+            { aria: true }
+        );
+    },
+    get translate() {
+        return formatShortcutBinding(STATE.shortcutBindings.translate, { aria: true });
+    }
 };
 
 // Commands that change readability, so they apply to the nearest block

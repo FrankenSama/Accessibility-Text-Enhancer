@@ -16,6 +16,7 @@ import {
     focusToolbarForSelection,
     isClickOutsideExtensionUi,
     positionToolbar,
+    refreshShortcutTooltips,
     refreshTextCommandLabels,
     removeToolbar,
     scheduleToolbarPosition,
@@ -33,6 +34,7 @@ import {
 import {
     removeSettingsPanel,
     syncReadingSettingsControls,
+    syncShortcutEditor,
     syncSiteRulesControls,
     syncTextStylingControls,
     syncTranslationSettingsControls
@@ -43,7 +45,7 @@ import {
     handleCommand
 } from './modules/commands.js';
 import { getScopeOverride } from './modules/scope.js';
-import { redo, undo } from './modules/history.js';
+import { pruneDetachedState, redo, undo } from './modules/history.js';
 import {
     applyReadingAidSettings,
     disableReadingAids,
@@ -71,6 +73,10 @@ import {
     TEXT_DEFAULT_KEYS
 } from './modules/style-defaults.js';
 import { loadOpenDyslexicFonts } from './modules/fonts.js';
+import {
+    matchesShortcut,
+    normalizeShortcutBindings
+} from './modules/shortcut-defs.js';
 
 const CONTEXT_COMMANDS = new Set([
     'bold',
@@ -109,6 +115,7 @@ async function initialize() {
         await loadExtensionState();
         setupVoiceListener();
         setupMessageListener();
+        setupSpaObserver();
 
         if (!STATE.isTopFrame) {
             return;
@@ -179,6 +186,9 @@ async function loadExtensionState() {
     STATE.textDefaults = normalizeTextDefaults(synced);
     STATE.translationTarget = normalizeStoredTranslationTarget(
         synced.translationTarget
+    );
+    STATE.shortcutBindings = normalizeShortcutBindings(
+        synced.shortcutBindings
     );
     STATE.rulerSource = normalizeRulerSource(synced.rulerSource);
     STATE.focusDim = clampFocusDim(synced.focusDim);
@@ -288,6 +298,37 @@ function applyContextCommand(command) {
         hasSelection ? {} : { scope: 'block' }
     );
     return true;
+}
+
+/**
+ * Prune history and translation records when a page re-render removes their
+ * targets. The observer only reacts to structural changes and is debounced so
+ * busy single-page apps do not scan state on every mutation.
+ */
+function setupSpaObserver() {
+    let timer = null;
+    const observer = new MutationObserver(() => {
+        if (STATE.history.length === 0 &&
+            STATE.translations.size === 0 &&
+            STATE.originals.size === 0) {
+            return;
+        }
+        if (timer) {
+            return;
+        }
+
+        timer = setTimeout(() => {
+            timer = null;
+            if (pruneDetachedState()) {
+                updateToolbarState();
+            }
+        }, 200);
+    });
+
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+    });
 }
 
 /**
@@ -606,6 +647,7 @@ function setupKeyboardShortcuts() {
         const key = event.key.toLowerCase();
         const modifier = event.ctrlKey || event.metaKey;
         const editable = isEditableTarget(event.target);
+        const bindings = STATE.shortcutBindings;
 
         // Space pauses or resumes a reading, unless focus is on a control
         // that uses Space itself.
@@ -640,101 +682,81 @@ function setupKeyboardShortcuts() {
             return;
         }
 
-        // Ctrl/Cmd + Shift + B is Chrome's bookmarks bar and Ctrl/Cmd +
-        // Shift + H opens the home page on macOS, so those combinations
-        // never reach the page. Use Alt/Option + Shift instead and match
-        // the physical key so Option-modified characters on macOS still
-        // work. Focus Toolbar is a manifest command handled by the
-        // background worker, so it is not part of this handler.
-        const altShift = event.altKey && event.shiftKey &&
-            !event.ctrlKey && !event.metaKey;
-
-        // Alt/Option + Shift + B = Bold.
-        if (altShift && !editable &&
-            (event.code === 'KeyB' || key === 'b') && STATE.savedRange) {
+        // The in-page commands use Alt/Option + Shift and match the physical
+        // key, so Option-modified characters on macOS still work. Focus
+        // Toolbar is a manifest command handled by the background worker.
+        if (!editable && matchesShortcut(event, bindings.bold) &&
+            STATE.savedRange) {
             event.preventDefault();
             enhanceSelection('bold');
             return;
         }
 
-        // Alt/Option + Shift + H = Highlight.
-        if (altShift && !editable &&
-            (event.code === 'KeyH' || key === 'h') && STATE.savedRange) {
+        if (!editable && matchesShortcut(event, bindings.highlight) &&
+            STATE.savedRange) {
             event.preventDefault();
             enhanceSelection('highlight');
             return;
         }
 
-        // Alt/Option + Shift + R = read the selection, or the paragraph at
-        // the caret. A caret continues to the end of the article; while
-        // reading it pauses or resumes.
-        if (altShift && !editable &&
-            (event.code === 'KeyR' || key === 'r')) {
+        if (!editable && matchesShortcut(event, bindings.read)) {
             event.preventDefault();
             toggleReadAloud();
             return;
         }
 
-        // Alt/Option + Shift + C = read from here to the end of the article.
-        if (altShift && !editable &&
-            (event.code === 'KeyC' || key === 'c')) {
+        if (!editable && matchesShortcut(event, bindings.continueReading)) {
             event.preventDefault();
             toggleReadAloud({ continuous: true });
             return;
         }
 
-        // Alt/Option + Shift + Up/Down = select the paragraph or sentence at
-        // the caret. These stay available outside a reading; Left/Right below
-        // only navigate an active reading.
-        if (altShift && !editable &&
-            (event.code === 'ArrowUp' || event.code === 'ArrowDown')) {
+        if (!editable && matchesShortcut(event, bindings.selectParagraph)) {
             event.preventDefault();
-            expandSelectionTo(event.code === 'ArrowUp' ? 'paragraph' : 'sentence');
+            expandSelectionTo('paragraph');
             return;
         }
 
-        // Alt/Option + Shift + Left/Right = previous/next sentence while
-        // reading. Outside a reading, leave the browser's selection alone.
-        if (altShift && !editable && STATE.speech &&
-            (event.code === 'ArrowLeft' || event.code === 'ArrowRight')) {
+        if (!editable && matchesShortcut(event, bindings.selectSentence)) {
             event.preventDefault();
-            if (event.code === 'ArrowRight') {
-                nextReadingSentence();
-            } else {
-                previousReadingSentence();
-            }
+            expandSelectionTo('sentence');
             return;
         }
 
-        // Alt/Option + Shift + G = translate the selection. The shortcut
-        // always uses selection scope; Shift-click uses paragraph scope.
-        if (altShift && !editable &&
-            (event.code === 'KeyG' || key === 'g') && STATE.savedRange) {
+        if (!editable && STATE.speech &&
+            matchesShortcut(event, bindings.previousSentence)) {
+            event.preventDefault();
+            previousReadingSentence();
+            return;
+        }
+
+        if (!editable && STATE.speech &&
+            matchesShortcut(event, bindings.nextSentence)) {
+            event.preventDefault();
+            nextReadingSentence();
+            return;
+        }
+
+        if (!editable && matchesShortcut(event, bindings.translate) &&
+            STATE.savedRange) {
             event.preventDefault();
             handleCommand('translate', { scope: 'selection' });
             return;
         }
 
-        // Alt/Option + Shift + S = open the language bubble for the saved
-        // target without translating.
-        if (altShift && !editable &&
-            (event.code === 'KeyS' || key === 's')) {
+        if (!editable && matchesShortcut(event, bindings.language)) {
             event.preventDefault();
             openTranslationLanguage();
             return;
         }
 
-        // Alt/Option + Shift + D = dim everything but the focused block.
-        if (altShift && !editable &&
-            (event.code === 'KeyD' || key === 'd')) {
+        if (!editable && matchesShortcut(event, bindings.focusMode)) {
             event.preventDefault();
             toggleFocusMode();
             return;
         }
 
-        // Alt/Option + Shift + L = line ruler under the pointer.
-        if (altShift && !editable &&
-            (event.code === 'KeyL' || key === 'l')) {
+        if (!editable && matchesShortcut(event, bindings.readingRuler)) {
             event.preventDefault();
             toggleReadingRuler();
         }
@@ -806,6 +828,15 @@ function handleStorageChange(changes, areaName) {
         );
         syncTranslationSettingsControls();
         syncTranslationButton();
+    }
+
+    if (changes.shortcutBindings) {
+        STATE.shortcutBindings = normalizeShortcutBindings(
+            changes.shortcutBindings.newValue
+        );
+        refreshShortcutTooltips();
+        syncTranslationButton();
+        syncShortcutEditor();
     }
 
     if (changes.ttsVoice) {

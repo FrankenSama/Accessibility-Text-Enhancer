@@ -15,6 +15,7 @@ import {
 } from './reading-aids.js';
 import { normalizeStoredTranslationTarget } from './translation.js';
 import { buildSettingsFile } from './settings-io.js';
+import { normalizeShortcutBindings } from './shortcut-defs.js';
 
 /**
  * Apply the preferences from an imported file to a state object, clamping
@@ -70,6 +71,15 @@ export function applyImportedPreferencesToState(state, preferences) {
         applied = true;
     }
 
+    if (preferences.shortcutBindings &&
+        typeof preferences.shortcutBindings === 'object' &&
+        !Array.isArray(preferences.shortcutBindings)) {
+        state.shortcutBindings = normalizeShortcutBindings(
+            preferences.shortcutBindings
+        );
+        applied = true;
+    }
+
     const textDefaults = pickTextDefaults(preferences);
     if (Object.keys(textDefaults).length > 0) {
         state.textDefaults = normalizeTextDefaults({
@@ -99,6 +109,7 @@ export function buildSettingsFileFromState(state, appVersion) {
         translationTarget: state.translationTarget,
         rulerSource: state.rulerSource,
         focusDim: state.focusDim,
+        shortcutBindings: state.shortcutBindings,
         textDefaults: state.textDefaults,
         siteRules: state.siteRules,
         appVersion

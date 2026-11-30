@@ -7,6 +7,7 @@ import { normalizeSiteRules } from './prefs.js';
 import { normalizeTextDefaults } from './style-defaults.js';
 import { normalizeStoredTranslationTarget } from './translation.js';
 import { clampFocusDim, normalizeRulerSource } from './reading-aids.js';
+import { normalizeShortcutBindings } from './shortcut-defs.js';
 
 /**
  * Build the object written to a settings file.
@@ -33,6 +34,9 @@ export function buildSettingsFile(settings) {
             ),
             rulerSource: normalizeRulerSource(settings.rulerSource),
             focusDim: clampFocusDim(settings.focusDim),
+            shortcutBindings: normalizeShortcutBindings(
+                settings.shortcutBindings
+            ),
             ...normalizeTextDefaults(settings.textDefaults)
         },
         siteRules: normalizeSiteRules(settings.siteRules)

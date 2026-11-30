@@ -198,6 +198,20 @@ The translation rows were added with v1.7.0; the 2026-11-26 in-place pass covere
 | CM7 | Choose **Read Aloud** for a selection inside an iframe. | "Read Aloud is available from the page toolbar" is announced; speech and toolbar controls stay in the top frame. |
 | CM8 | Select text in the top frame after using commands in an iframe. | The top-frame toolbar appears normally, and no duplicate toolbar exists in any frame. |
 
+## Shortcut editor and SPA resilience
+
+| # | Step | Expected |
+|---|------|----------|
+| KS1 | Open Settings, select **Bold**, press `Alt+Shift+J`, and close the dialog. | The button shows `Alt+Shift+J`; after selecting text, `Alt+Shift+J` applies Bold and `Alt+Shift+B` no longer does. The toolbar tooltip names the new binding. |
+| KS2 | Try to record a binding already used by another command. | The editor announces that the shortcut is already in use and keeps the old value. |
+| KS3 | Try `Alt+Shift+T` or another Chrome-reserved combination. | The editor explains that Chrome reserves the combination and keeps the old value. |
+| KS4 | Activate **Reset all shortcuts**. | Every command returns to its shipped binding, and the toolbar and editor show the defaults. |
+| KS5 | Change a binding on the options page. | The options editor saves it, and the in-page toolbar uses the new key after the next selection. |
+| KS6 | Reload the page after changing a binding. | The custom binding survives the reload and still drives its command. |
+| SPA1 | Style two paragraphs, then remove one of them from the DOM. | Undo stays available for the connected paragraph and restores it. |
+| SPA2 | Style one paragraph, then remove it from the DOM. | Undo becomes unavailable for the detached change. |
+| SPA3 | Translate a paragraph, then remove it in a re-render. | The translation record is pruned; Reset page does not try to restore a detached wrapper. |
+
 ## Page integrity
 
 | # | Step | Expected |
@@ -238,6 +252,7 @@ Use **Pass**, **Pass with notes**, or **Fail** for each section.
 | Automated v1.9.0 checks | 2026-11-27 | Chrome 156 headless on Windows, script-tag build with a fake Translator plus the real-extension settings regressions | 43 v1.9 checks pass (two-block and seven-block translation, list/quote/table structure, grouped undo/redo/reset, mid-group failure and retry, cancel, DOM apply rollback, target swap, language shortcut, re-translation, multi-wrapper restore, paragraph/sentence selection, and Settings search); full harness 1,161 pass, 0 fail |
 | Automated v1.9.1 checks | 2026-11-27 | Chrome 156 headless on Windows, script-tag build with a fake Translator plus the real-extension settings regressions | 48 v1.9 checks pass, adding superseded-history cleanup, nested-translation restore and rollback, and Settings search reveal refresh to the v1.9 suite; full harness 1,166 pass, 0 fail |
 | Automated v2.0.0 milestone 1 checks | 2026-11-30 | Chrome 156 headless on Windows, real extension build with a same-origin iframe page | 22 context-menu and frame checks pass (menu tree, selection and paragraph scope, editable guard, child-frame routing, top-frame-only UI, subframe Read Aloud guard, site-rule gate); full harness 1,188 pass, 0 fail |
+| Automated v2.0.0 milestone 2 checks | 2026-11-30 | Chrome 156 headless on Windows, real extension build | 18 shortcut editor and SPA checks pass (defaults, recording, conflict and reserved rejection, rebinding drive commands and tooltips, reset, options parity, reload persistence, detached-entry pruning, surviving-entry undo); full harness 1,206 pass, 0 fail |
 | Packaged v1.7.0 verification | 2026-11-25 | Chrome 156 headless on Windows, extracted package | 28/28 package checks pass: manifest 1.7.0, in-place translation modules, Translate button, target settings, options and popup versions, fonts, reading aids, and no page errors |
 | Packaged v1.8.0 verification | 2026-11-26 | Chrome 156 headless on Windows, extracted package | 30/30 package checks pass: manifest 1.8.0, reading-profile module, reading presets, ruler source and focus dim in both settings surfaces, in-place translation, fonts, popup, and no page errors |
 | Packaged v1.8.1 verification | 2026-11-26 | Chrome 156 headless on Windows, extracted package | 31/31 package checks pass: manifest 1.8.1, GPLv3 LICENSE, reading presets, ruler source and focus dim, in-place translation, fonts, popup, and no page errors |

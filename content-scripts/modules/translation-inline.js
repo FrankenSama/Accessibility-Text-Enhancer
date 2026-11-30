@@ -2,7 +2,7 @@
 // translation, keep the original for the toggle/Undo/Reset, and show only a
 // compact language/progress/error bubble.
 
-import { CONFIG, SHORTCUT_LABELS, STATE } from './core.js';
+import { CONFIG, SHORTCUT_ARIA, SHORTCUT_LABELS, STATE } from './core.js';
 import { getMountNode } from './dom.js';
 import { showToast } from './toast.js';
 import {
@@ -877,6 +877,8 @@ export function syncTranslationButton() {
     const target = STATE.translationTarget
         ? normalizeTranslationTarget(STATE.translationTarget)
         : '';
+
+    button.setAttribute('aria-keyshortcuts', SHORTCUT_ARIA.translate);
 
     if (translated) {
         button.textContent = '↺';

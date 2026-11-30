@@ -222,8 +222,6 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
     });
 });
 
-ensureContextMenus();
-
 // Set default values on install/update and show the project page on first install.
 chrome.runtime.onInstalled.addListener((details) => {
     ensureContextMenus();

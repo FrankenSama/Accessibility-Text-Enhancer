@@ -74,6 +74,7 @@ function textCommandTooltips() {
         : `${name} ${style}`;
 
     return {
+        bold: `Bold (${SHORTCUT_LABELS.bold}) · Shift: paragraph`,
         fontStyle: `Font: ${font} · Shift: selection`,
         spacing: `Text spacing: ${preset.label} · Shift: selection`,
         highlight: `Highlight: ${highlight} (${SHORTCUT_LABELS.highlight}) · Shift: paragraph`
@@ -98,6 +99,46 @@ export function refreshTextCommandLabels() {
             button.setAttribute('aria-label', label);
         }
     });
+}
+
+/**
+ * Refresh the shortcut hints on an open toolbar after a binding changes.
+ */
+export function refreshShortcutTooltips() {
+    const toolbar = document.getElementById(CONFIG.toolbarId);
+    if (!toolbar) {
+        return;
+    }
+
+    refreshTextCommandLabels();
+
+    const updates = {
+        readAloud: {
+            tooltip: `Read Aloud (${SHORTCUT_LABELS.read}) · Shift: read to the end`,
+            label: `Read Aloud (${SHORTCUT_LABELS.read})`,
+            keyshortcuts: `${SHORTCUT_ARIA.read} ${SHORTCUT_ARIA.continueReading}`
+        },
+        focusMode: {
+            tooltip: `Focus mode (${SHORTCUT_LABELS.focusMode})`,
+            label: 'Focus mode',
+            keyshortcuts: SHORTCUT_ARIA.focusMode
+        },
+        readingRuler: {
+            tooltip: `Reading ruler (${SHORTCUT_LABELS.readingRuler})`,
+            label: 'Reading ruler',
+            keyshortcuts: SHORTCUT_ARIA.readingRuler
+        }
+    };
+
+    for (const [command, update] of Object.entries(updates)) {
+        const button = toolbar.querySelector(`[data-command="${command}"]`);
+        if (!button) {
+            continue;
+        }
+        button.dataset.tooltip = update.tooltip;
+        button.setAttribute('aria-label', update.label);
+        button.setAttribute('aria-keyshortcuts', update.keyshortcuts);
+    }
 }
 
 /**

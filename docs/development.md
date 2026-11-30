@@ -45,6 +45,8 @@ content-scripts/
     settings.js                In-page settings dialog
     settings-search.js         Shared label/help filter for both settings pages
     settings-transfer.js       Shared import, export, and download logic
+    shortcut-defs.js           Bindings, validation, capture, and labels
+    shortcut-editor.js         Shared shortcut editor for both settings surfaces
     reading.js                 Speech session, chunks, highlight, continuous read
     reading-aids.js            DOM-free ruler/spotlight geometry
     reading-aids-ui.js         Focus mode and reading-ruler overlays
@@ -52,7 +54,7 @@ content-scripts/
     translation.js             DOM-free Translator service and languages
     translation-targets.js     Block collection, source text, and the cap
     translation-apply.js       All-or-nothing apply, rollback, grouped history
-    translation-inline.js      In-place bubble, toggle, target, and shortcuts
+    translation-inline.js      In-place bubble, toggle, and target control
     toast.js                   Single polite live region
     feedback.js                Shared toast wording
 options/                       Options page
@@ -81,6 +83,8 @@ SECURITY.md                    Private reporting
 - **Settings search** (`settings-search.js`) filters cards and rows by visible label and help text on both settings surfaces. It only toggles a `data-atx-search-hidden` attribute and a polite result count; it never reads or writes a stored preference.
 - **Selection expansion** (`dom.js`) resolves the paragraph or sentence around a caret into a normal DOM range, so `Alt+Shift+Up`/`Down` reuse the existing toolbar, commands, and scope rules.
 - **Context menus and frames** (`background.js`, `app.js`, `core.js`, `toolbar.js`): the background builds one submenu for Bold, Highlight, Read Aloud, Fix contrast, and Text spacing, then relays the clicked item to the exact frame. Content scripts run in every frame; `STATE.isTopFrame` keeps the toolbar, settings, translation bubble, and reading aids in the top frame. Subframes accept styling commands for their own text, while Read Aloud explains that the page toolbar owns the transport. Menu clicks respect the global switch and the top page's site rule.
+- **Shortcuts** (`shortcut-defs.js`, `shortcut-editor.js`) keep a validated map of Alt+Shift bindings in synced storage. The defaults match the historical shortcuts; `core.js` exposes live labels so tooltips and ARIA hints follow the user's choices. The editor rejects reserved Chrome combinations and conflicts, and the global key handler matches physical key codes so Option-modified characters on macOS still work.
+- **SPA resilience** (`history.js`, `app.js`) observes structural DOM changes. After a debounce, it drops history entries and translation records whose targets a re-render detached, adjusts the undo index, and refreshes the toolbar, so Undo never offers a change it cannot reach.
 - **Settings** (`settings.js`, `options/options.js`, `settings-transfer.js`) share the same defaults, settings file shapes, and import/export helpers. The in-page dialog also owns the transient reading aids and translation target; the options page mirrors the persisted preferences.
 
 ### Invariants
@@ -94,8 +98,9 @@ SECURITY.md                    Private reporting
 
 ## Settings schema
 
-The current schema is **5**. `settings-io.js` builds and parses the file; `CONFIG.settingsSchemaVersion` is the source of truth.
+The current schema is **6**. `settings-io.js` builds and parses the file; `CONFIG.settingsSchemaVersion` is the source of truth.
 
+- Schema 6 adds `shortcutBindings`.
 - Schema 5 adds `rulerSource` and `focusDim`.
 - Older files import the keys they know and leave the current ruler/dim choices unchanged.
 - `translationTarget` participates in export/import; an empty target means “choose a language”.
@@ -128,6 +133,8 @@ Use [`docs/smoke-test.md`](smoke-test.md) for the release checklist. For a focus
 - For translation changes, use a real Chrome 138+ desktop build with the on-device pack, or the fake Translator used by the harness. Check a two-block selection, a list/quote/table selection, grouped Undo/Redo/Reset, a cancelled or failed block, target swap, and re-translating an existing wrapper.
 - For settings changes, check the search field on both surfaces: matching rows, "No settings match", Escape clearing without closing, and that no preference is written while filtering.
 - For context-menu or frame changes, right-click a selection and a plain paragraph, check the context-menu key, and repeat inside a same-origin and a cross-origin iframe. Confirm the toolbar, settings, translation bubble, and reading aids stay in the top frame, and that a site rule for the top page suppresses the menu action.
+- For shortcut changes, record a custom key in both settings surfaces, check conflicts and reserved combinations, confirm the toolbar tooltip and the command follow it, then reset all.
+- For SPA resilience, style two paragraphs, remove one from the DOM, and confirm Undo stays available for the connected one and drops the detached one.
 
 ### Automated harness
 

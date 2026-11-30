@@ -34,6 +34,8 @@ import {
 import { initTextStylingControls } from '../content-scripts/modules/text-styling-ui.js';
 import { initSiteRulesControls } from '../content-scripts/modules/site-rules-ui.js';
 import { initSettingsSearch } from '../content-scripts/modules/settings-search.js';
+import { initShortcutEditor } from '../content-scripts/modules/shortcut-editor.js';
+import { normalizeShortcutBindings } from '../content-scripts/modules/shortcut-defs.js';
 
 const DEFAULTS = {
     darkMode: true,
@@ -54,7 +56,8 @@ const LIMITS = {
 const state = {
     ...DEFAULTS,
     textDefaults: normalizeTextDefaults(),
-    siteRules: {}
+    siteRules: {},
+    shortcutBindings: normalizeShortcutBindings()
 };
 
 let voices = [];
@@ -264,6 +267,42 @@ function setupTextControls() {
 }
 
 /** @type {{sync: () => void}|null} */
+let shortcutEditor = null;
+
+/**
+ * Persist shortcut bindings, rolling the controls back if the write fails.
+ * @param {Object} bindings
+ * @param {(saved: boolean) => void} callback
+ */
+function saveShortcuts(bindings, callback) {
+    const previous = state.shortcutBindings;
+    state.shortcutBindings = normalizeShortcutBindings(bindings);
+
+    savePreferences(
+        { shortcutBindings: state.shortcutBindings },
+        (saved) => {
+            if (!saved) {
+                state.shortcutBindings = previous;
+                shortcutEditor?.sync();
+            }
+            callback(saved);
+        }
+    );
+}
+
+/**
+ * Build the shared shortcut editor.
+ */
+function setupShortcutEditor() {
+    shortcutEditor = initShortcutEditor({
+        root: document,
+        getBindings: () => state.shortcutBindings,
+        save: saveShortcuts,
+        announce: setStatus
+    });
+}
+
+/** @type {{sync: () => void}|null} */
 let siteRulesControls = null;
 
 /**
@@ -426,6 +465,11 @@ function importFileContents(file) {
             updates.translationTarget = state.translationTarget;
         }
 
+        if (parsed.preferences.shortcutBindings &&
+            typeof parsed.preferences.shortcutBindings === 'object') {
+            updates.shortcutBindings = state.shortcutBindings;
+        }
+
         if (hasRules) {
             state.siteRules = parsed.siteRules;
             updates.siteRules = state.siteRules;
@@ -441,6 +485,7 @@ function importFileContents(file) {
             syncTranslationControl();
             textControls.sync();
             siteRulesControls.sync();
+            shortcutEditor.sync();
             setStatus('Settings imported.');
         });
     };
@@ -455,6 +500,7 @@ function importFileContents(file) {
 // Load saved preferences.
 setupTextControls();
 setupSiteRules();
+setupShortcutEditor();
 
 initSettingsSearch({
     root: document,
@@ -488,6 +534,9 @@ loadSyncedPreferences().then((result) => {
     state.translationTarget = normalizeStoredTranslationTarget(
         result.translationTarget
     );
+    state.shortcutBindings = normalizeShortcutBindings(
+        result.shortcutBindings
+    );
     state.rulerSource = normalizeRulerSource(result.rulerSource);
     state.focusDim = clampFocusDim(result.focusDim);
 
@@ -498,6 +547,7 @@ loadSyncedPreferences().then((result) => {
     syncTranslationControl();
     textControls.sync();
     siteRulesControls.sync();
+    shortcutEditor.sync();
 }).catch(() => {
     setStatus('Could not load settings. Try reopening this page.');
 });
@@ -576,6 +626,13 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
             changes.translationTarget.newValue
         );
         syncTranslationControl();
+    }
+
+    if (changes.shortcutBindings) {
+        state.shortcutBindings = normalizeShortcutBindings(
+            changes.shortcutBindings.newValue
+        );
+        shortcutEditor.sync();
     }
 
     if (changed) {

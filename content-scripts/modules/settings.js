@@ -4,7 +4,7 @@ import { CONFIG, STATE } from './core.js';
 import { clampNumber } from './text.js';
 import { getMountNode } from './dom.js';
 import { showToast } from './toast.js';
-import { applyTheme, refreshTextCommandLabels } from './toolbar.js';
+import { applyTheme, refreshShortcutTooltips, refreshTextCommandLabels } from './toolbar.js';
 import { getPageLanguage, pickReadingVoice, populateVoiceSelect } from './reading.js';
 import { normalizeSiteRules, loadSyncedPreferences, saveSyncedPreferences } from './prefs.js';
 import { parseSettingsFile } from './settings-io.js';
@@ -35,6 +35,8 @@ import {
 import { initTextStylingControls } from './text-styling-ui.js';
 import { initSiteRulesControls } from './site-rules-ui.js';
 import { initSettingsSearch } from './settings-search.js';
+import { initShortcutEditor } from './shortcut-editor.js';
+import { normalizeShortcutBindings } from './shortcut-defs.js';
 import { closeTranslationBubble } from './translation-inline.js';
 import {
     normalizeStoredTranslationTarget,
@@ -47,6 +49,7 @@ let settingsReturnFocus = null;
 let textStylingControls = null;
 let siteRulesControls = null;
 let settingsSearch = null;
+let shortcutEditor = null;
 
 // ==================== SETTINGS PANEL ====================
 
@@ -267,6 +270,25 @@ export function showSettingsPanel() {
             </div>
         </div>
 
+        <div class="setting-item shortcut-settings">
+            <h4>Keyboard shortcuts</h4>
+            <p class="setting-help">
+                Select a shortcut, then press Alt+Shift (Option+Shift on macOS)
+                with a letter or an arrow key. Backspace or Delete resets one
+                command; Escape cancels.
+            </p>
+            <div id="atx-shortcut-list" class="shortcut-list"
+                role="group" aria-label="In-page keyboard shortcuts"></div>
+            <button type="button" id="atx-reset-shortcuts"
+                class="action-btn reset-btn">
+                Reset all shortcuts
+            </button>
+            <p class="setting-help">
+                Focus Toolbar and the global commands are changed at
+                chrome://extensions/shortcuts.
+            </p>
+        </div>
+
         <div class="setting-item site-rules-settings">
             <h4>Site rules</h4>
             <p class="setting-help">
@@ -319,6 +341,14 @@ export function showSettingsPanel() {
         itemSelector: '.setting-item',
         fieldSelector: '.setting-field',
         headingSelector: 'h4'
+    });
+
+    shortcutEditor = initShortcutEditor({
+        root: panel,
+        prefix: 'atx-',
+        getBindings: () => STATE.shortcutBindings,
+        save: savePanelShortcuts,
+        announce: showToast
     });
 
     textStylingControls = initTextStylingControls({
@@ -395,6 +425,35 @@ function savePanelTextDefaults(values) {
 
         showToast('Could not save text styling', { error: true });
     });
+}
+
+/**
+ * Persist shortcut bindings from the in-page dialog, rolling back on failure.
+ * The controller announces success; the storage listener refreshes tooltips.
+ * @param {Object} bindings
+ * @param {(saved: boolean) => void} callback
+ */
+function savePanelShortcuts(bindings, callback) {
+    const previous = STATE.shortcutBindings;
+    STATE.shortcutBindings = normalizeShortcutBindings(bindings);
+
+    saveSyncedPreferences(
+        { shortcutBindings: STATE.shortcutBindings },
+        (saved) => {
+            if (!saved) {
+                STATE.shortcutBindings = previous;
+                shortcutEditor?.sync();
+            }
+            callback(saved);
+        }
+    );
+}
+
+/**
+ * Refresh the shortcut editor if the settings dialog is open.
+ */
+export function syncShortcutEditor() {
+    shortcutEditor?.sync();
 }
 
 /**
@@ -774,6 +833,8 @@ export function removeSettingsPanel() {
     siteRulesControls = null;
     settingsSearch?.destroy();
     settingsSearch = null;
+    shortcutEditor?.destroy();
+    shortcutEditor = null;
 
     // Only move focus back when a dialog was actually open. This keeps a
     // storage-triggered cleanup from stealing focus on an unrelated page.
@@ -844,6 +905,11 @@ function importSettings() {
                     updates.translationTarget = STATE.translationTarget;
                 }
 
+                if (parsed.preferences.shortcutBindings &&
+                    typeof parsed.preferences.shortcutBindings === 'object') {
+                    updates.shortcutBindings = STATE.shortcutBindings;
+                }
+
                 if (hasRules) {
                     STATE.siteRules = parsed.siteRules;
                     updates.siteRules = STATE.siteRules;
@@ -853,6 +919,8 @@ function importSettings() {
                 applyTheme();
                 applyReadingAidSettings();
                 syncReadingSettingsControls();
+                syncShortcutEditor();
+                refreshShortcutTooltips();
                 showToast('Settings imported successfully');
                 removeSettingsPanel();
             } catch (error) {

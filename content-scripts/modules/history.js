@@ -101,7 +101,7 @@ function pruneTranslations() {
 
     for (const [wrapper, record] of STATE.translations) {
         const alive = wrapper.isConnected ||
-            record.originalNodes.some((node) => node.isConnected);
+            record.originalNodes?.some((node) => node.isConnected);
         if (!alive) {
             STATE.translations.delete(wrapper);
         }
@@ -307,6 +307,76 @@ export function removeTranslationHistory(records) {
         return [entry];
     });
     STATE.historyIndex = STATE.history.length - 1;
+}
+
+/**
+ * Whether a history entry still has at least one target on the page.
+ * @param {Object} entry
+ * @returns {boolean}
+ */
+function entryIsAlive(entry) {
+    if (entry.type === 'translationGroup') {
+        return entry.group.some((item) => {
+            const record = item.record;
+            return record?.wrapper?.isConnected ||
+                record?.originalNodes?.some((node) => node.isConnected);
+        });
+    }
+
+    return (entry.changes || []).some(
+        (change) => change.element.isConnected
+    );
+}
+
+/**
+ * Drop history and translation records whose targets a page re-render
+ * detached. Called on a debounced DOM mutation, so a long-lived single-page
+ * app does not keep dead entries or make Undo report changes it cannot reach.
+ * @returns {boolean} Whether anything was pruned
+ */
+export function pruneDetachedState() {
+    let changed = false;
+    const beforeIndex = STATE.historyIndex;
+    let removedBefore = 0;
+    const kept = [];
+
+    STATE.history.forEach((entry, index) => {
+        if (entryIsAlive(entry)) {
+            kept.push(entry);
+            return;
+        }
+
+        changed = true;
+        if (index <= beforeIndex) {
+            removedBefore++;
+        }
+    });
+
+    if (kept.length !== STATE.history.length) {
+        STATE.history = kept;
+        STATE.historyIndex = Math.min(
+            Math.max(-1, beforeIndex - removedBefore),
+            kept.length - 1
+        );
+    }
+
+    for (const element of STATE.originals.keys()) {
+        if (!element.isConnected) {
+            STATE.originals.delete(element);
+            changed = true;
+        }
+    }
+
+    for (const [wrapper, record] of STATE.translations) {
+        const alive = wrapper.isConnected ||
+            record.originalNodes?.some((node) => node.isConnected);
+        if (!alive) {
+            STATE.translations.delete(wrapper);
+            changed = true;
+        }
+    }
+
+    return changed;
 }
 
 /**

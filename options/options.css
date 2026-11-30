@@ -152,6 +152,55 @@ h2 {
     font-weight: 600;
 }
 
+.shortcut-list {
+    margin: 8px 0 18px;
+}
+
+.shortcut-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.shortcut-row:last-child {
+    border-bottom: 0;
+}
+
+.shortcut-name {
+    font-weight: 600;
+}
+
+.shortcut-button {
+    min-width: 130px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.shortcut-button:hover {
+    background: var(--secondary);
+}
+
+.shortcut-button.recording {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.shortcut-button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
 output {
     color: var(--muted);
     font-variant-numeric: tabular-nums;
@@ -450,6 +499,16 @@ input[type="search"]:focus-visible,
         background: ButtonFace;
         color: ButtonText;
         border-color: CanvasText;
+    }
+
+    .shortcut-button {
+        background: ButtonFace;
+        color: ButtonText;
+        border-color: CanvasText;
+    }
+
+    .shortcut-button.recording {
+        border: 2px solid Highlight;
     }
 
     .status {

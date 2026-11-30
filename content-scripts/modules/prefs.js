@@ -19,7 +19,8 @@ const SYNC_KEYS = [
     'siteRules',
     'translationTarget',
     'rulerSource',
-    'focusDim'
+    'focusDim',
+    'shortcutBindings'
 ];
 
 /**

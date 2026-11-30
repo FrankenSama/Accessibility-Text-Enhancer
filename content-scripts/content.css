@@ -653,6 +653,70 @@ span[data-atx-translation] {
     opacity: 0.8;
 }
 
+#accessibility-settings-panel .shortcut-list {
+    margin: 8px 0 12px 0;
+}
+
+#accessibility-settings-panel .shortcut-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#accessibility-settings-panel.light-mode .shortcut-row {
+    border-bottom-color: rgba(0, 0, 0, 0.12);
+}
+
+#accessibility-settings-panel .shortcut-row:last-child {
+    border-bottom: 0;
+}
+
+#accessibility-settings-panel .shortcut-name {
+    font-size: 13px;
+}
+
+#accessibility-settings-panel .shortcut-button {
+    min-height: 32px;
+    min-width: 110px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    background: #3a3a3a;
+    color: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#accessibility-settings-panel.light-mode .shortcut-button {
+    border-color: rgba(0, 0, 0, 0.25);
+    background: #ffffff;
+    color: #222222;
+}
+
+#accessibility-settings-panel .shortcut-button:hover {
+    background: rgba(90, 90, 90, 0.95);
+}
+
+#accessibility-settings-panel.light-mode .shortcut-button:hover {
+    background: rgba(230, 230, 230, 0.95);
+}
+
+#accessibility-settings-panel .shortcut-button.recording {
+    border-color: #4CAF50;
+    outline: 2px solid #4CAF50;
+    outline-offset: 1px;
+}
+
+#accessibility-settings-panel .shortcut-button:focus-visible {
+    outline: 2px solid #4CAF50;
+    outline-offset: 2px;
+}
+
 #accessibility-settings-panel .setting-select {
     width: 100%;
     padding: 9px 10px;
@@ -1213,6 +1277,16 @@ span[data-atx-translation] {
         background: ButtonFace;
         color: ButtonText;
         border-color: ButtonText;
+    }
+
+    #accessibility-settings-panel .shortcut-button {
+        background: ButtonFace;
+        color: ButtonText;
+        border-color: ButtonText;
+    }
+
+    #accessibility-settings-panel .shortcut-button.recording {
+        border: 2px solid Highlight;
     }
 
     #accessibility-settings-panel .settings-search-input:focus-visible,
