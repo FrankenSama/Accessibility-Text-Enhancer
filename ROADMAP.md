@@ -2,7 +2,7 @@
 
 This roadmap tracks the accessibility work planned for Accessibility Text Enhancer. It is a living document: items move between phases as the project learns from real use, and nothing here is a commitment to a date.
 
-**Latest GitHub release:** v1.9.1 · **Chrome Web Store:** v1.8.1 · **Last updated:** 2026-11-27
+**Latest GitHub release:** v2.0.0 · **Chrome Web Store:** v1.8.1 · **Last updated:** 2026-11-30
 
 ## Guiding principles
 
@@ -25,7 +25,7 @@ This roadmap tracks the accessibility work planned for Accessibility Text Enhanc
 | 6 | Comprehension | v1.7.0 | ✅ Released |
 | 7 | Reading flow | v1.8.0 | ✅ Released |
 | 8 | Translation and selection power | v1.9.0 | ✅ Released |
-| 9 | Platform and reach | v2.0.0 | 🚧 In progress |
+| 9 | Platform and reach | v2.0.0 | ✅ Released |
 
 **Status key:** ✅ Done · 🚧 In progress · 📋 Planned · 💡 Exploring · ⏸️ Deferred
 
@@ -49,9 +49,9 @@ This roadmap tracks the accessibility work planned for Accessibility Text Enhanc
 
 **v2.0.0 (platform and reach):** adds a context-menu submenu for Bold, Highlight, Read Aloud, Contrast, and Text spacing, with selection or paragraph scope, an editable guard, and commands routed into the frame that owns the text. Content scripts run in every frame while the toolbar, settings, translation bubble, and reading aids stay in the top frame. A shared shortcut editor remaps the in-page commands, refuses Chrome-reserved combinations and conflicts, and stores schema 6 bindings that follow the Chrome profile. The interface now ships English plus Portuguese (Portugal) and Brazilian Portuguese through `_locales`, with an English fallback. A debounced mutation observer prunes history and translation records whose targets a re-render detached. Adds the `contextMenus` permission; no host-permission change, no telemetry, and no extension-originated network requests.
 
-**Distribution:** v1.9.1 is the latest GitHub release: a hardening patch over v1.9.0 with the same GPLv3 package and no behavior changes beyond the fixes above. The v1.9.1 NVDA pass is recorded in [`docs/smoke-test.md`](docs/smoke-test.md) (15/15). The Chrome Web Store remains on v1.8.1 until the v1.9.1 package is uploaded.
+**Distribution:** v2.0.0 is the latest GitHub release: the platform and reach release with context-menu commands, frame routing, the shortcut editor, SPA history pruning, and English plus Portuguese interface catalogs. The v2.0.0 NVDA pass is recorded in [`docs/smoke-test.md`](docs/smoke-test.md) (15/15), the full harness is 1,251 pass, and the package verifies 27/27. The Chrome Web Store remains on v1.8.1 until the v2.0.0 package is uploaded.
 
-**Next:** v1.9.1 is released. v2.0.0 milestone 1 (context menu and frame foundation) is in progress. Release plans are working documents kept locally and are not tracked; this roadmap is the public summary.
+**Next:** v2.0.0 is released. Milestone 4, the Firefox and browser-API evaluation, remains a follow-up rather than a guaranteed 2.0.0 deliverable. Release plans are working documents kept locally and are not tracked; this roadmap is the public summary.
 
 ---
 
@@ -270,15 +270,16 @@ The toolbar already declares `role="toolbar"`, but it was not operable or unders
 
 ## Phase 9 - Platform and reach (v2.0.0) 🚧
 
-**Status:** milestones 1–3 are implemented in source. The context menu and
-frame foundation add the `contextMenus` permission, run content scripts in
-every frame, keep all extension UI in the top frame, and route styling commands
-to the frame that owns the selection. The menu respects the global switch and
-the top page's site rule; editable regions and subframe Read Aloud are guarded.
-SPA resilience prunes detached history and translation records, and the shared
-shortcut editor stores validated Alt+Shift bindings with live toolbar labels.
-English, Portuguese (Portugal), and Brazilian Portuguese ship through
-`_locales`, with an English fallback for any untranslated string.
+**Status:** released as v2.0.0. The context menu and frame foundation add the
+`contextMenus` permission, run content scripts in every frame, keep all
+extension UI in the top frame, and route styling commands to the frame that owns
+the selection. The menu respects the global switch and the top page's site rule;
+editable regions and subframe Read Aloud are guarded. SPA resilience prunes
+detached history and translation records, and the shared shortcut editor stores
+validated Alt+Shift bindings with live toolbar labels. English, Portuguese
+(Portugal), and Brazilian Portuguese ship through `_locales`, with an English
+fallback for any untranslated string. The Firefox and browser-API evaluation
+remains a follow-up.
 
 - **Context-menu commands.** A `chrome.contextMenus` submenu for Bold, Highlight, Read Aloud, Contrast, and Spacing, available on a selection or a right-clicked paragraph. Gives discoverability and a keyboard path through the context-menu key.
 - **Frame support.** Enable `all_frames`, keep the UI in the top frame, and coordinate commands with `chrome.runtime` messaging.
@@ -311,7 +312,7 @@ These are worth investigating but are not scheduled:
 
 ## Release checklist
 
-Use this list for every release. The v1.4.0, v1.4.1, v1.5.0, v1.5.1, v1.6.0, v1.7.0, v1.8.0, v1.8.1, v1.9.0, and v1.9.1 runs are recorded in the release notes and [`docs/smoke-test.md`](docs/smoke-test.md). The store step was last completed for v1.8.1 on 2026-11-27; the checklist stays unchecked as a template for the next release.
+Use this list for every release. The v1.4.0, v1.4.1, v1.5.0, v1.5.1, v1.6.0, v1.7.0, v1.8.0, v1.8.1, v1.9.0, v1.9.1, and v2.0.0 runs are recorded in the release notes and [`docs/smoke-test.md`](docs/smoke-test.md). The store step was last completed for v1.8.1 on 2026-11-27; the checklist stays unchecked as a template for the next release.
 
 - [ ] Browser harness green (all suites, including real-extension load and command smoke tests)
 - [ ] Keyboard-only harness checks: focus, traversal, apply, undo
