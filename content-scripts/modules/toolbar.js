@@ -88,7 +88,7 @@ function textCommandTooltips() {
         : t(
             HIGHLIGHT_STYLE_LABEL_KEYS[defaults.highlightStyle],
             defaults.highlightStyle
-        );
+        ).toLowerCase();
     const highlight = defaults.highlightStyle === 'auto'
         ? name
         : `${name} ${style}`;
