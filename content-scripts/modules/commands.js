@@ -131,7 +131,7 @@ function closeToolbar() {
  * @param {{scope?: 'block'|'selection'}} options - Scope override
  */
 export function enhanceSelection(command, options = {}) {
-    if (!STATE.isExtensionEnabled || !STATE.savedRange) {
+    if ((!STATE.isExtensionEnabled && !options.trusted) || !STATE.savedRange) {
         return;
     }
 

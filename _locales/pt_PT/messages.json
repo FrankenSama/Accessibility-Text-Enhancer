@@ -3,7 +3,7 @@
         "message": "Accessibility Text Enhancer"
     },
     "appDescription": {
-        "message": "Leia a web à sua maneira: negrito, realce, espaçamento, tipos de letra para dislexia, tradução e leitura em voz alta. Privado e local."
+        "message": "Leia a web à sua maneira: negrito, realce, espaçamento, letras para dislexia, tradução e leitura em voz alta. Privado e local."
     },
     "contextMenuTitle": {
         "message": "Accessibility Text Enhancer"
@@ -455,9 +455,6 @@
     "settingsShortcutsManagerHint": {
         "message": "A barra de ferramentas Foco e os comandos globais alteram-se em chrome://extensions/shortcuts."
     },
-    "settingsSiteRulesHint": {
-        "message": "Uma regra de site mantém a extensão sempre ativa ou desativada para um site e prevalece sobre o interruptor global. O interruptor global e a regra para o site atual estão na janela da extensão."
-    },
     "pageHeading": {
         "message": "Página"
     },
@@ -518,12 +515,6 @@
     "textStylingSaveFailed": {
         "message": "Não foi possível guardar o estilo do texto"
     },
-    "siteRulesSaveFailed": {
-        "message": "Não foi possível guardar as regras de sites"
-    },
-    "voicePreviewStopFirst": {
-        "message": "Pare a leitura antes de pré-visualizar uma voz"
-    },
     "chooseLanguage": {
         "message": "Escolher um idioma"
     },
@@ -577,9 +568,6 @@
     },
     "commandSpacing": {
         "message": "Espaçamento do texto"
-    },
-    "contextExtensionOff": {
-        "message": "A extensão está desativada neste site"
     },
     "contextNotInTextField": {
         "message": "Este comando não está disponível em campos de texto."
@@ -1099,5 +1087,38 @@
     },
     "toolbarDismissed": {
         "message": "Barra de ferramentas fechada"
+    },
+    "selectionParagraphSelected": {
+        "message": "Parágrafo selecionado"
+    },
+    "selectionSentenceSelected": {
+        "message": "Frase selecionada"
+    },
+    "extensionEnabled": {
+        "message": "Extensão ativada"
+    },
+    "extensionDisabled": {
+        "message": "Extensão desativada"
+    },
+    "readingFromHere": {
+        "message": "Leitura a partir daqui"
+    },
+    "readingAloud": {
+        "message": "Leitura em voz alta"
+    },
+    "themeSwitchToLight": {
+        "message": "Mudar para tema claro"
+    },
+    "themeSwitchToDark": {
+        "message": "Mudar para tema escuro"
+    },
+    "siteRulesOptionsHint": {
+        "message": "Gerir todas as regras de sites na página de definições da extensão."
+    },
+    "openSettingsPage": {
+        "message": "Abrir página de definições"
+    },
+    "settingsImportSaveFailed": {
+        "message": "Não foi possível guardar as definições importadas"
     }
 }

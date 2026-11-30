@@ -52,7 +52,7 @@ For architecture, the browser harness, and packaging, see **[docs/development.md
 - [ ] Keyboard and screen-reader paths still work; labels, roles, and pressed/expanded state are correct.
 - [ ] Forced-colors, dark/light, 320 px width, and 200% zoom do not hide controls or text.
 - [ ] Existing selection, undo/redo, Reset page, and site-rule behavior still work.
-- [ ] User-facing strings use `t()` or `data-i18n`, and every new key is added to `_locales/en`, `pt_PT`, and `pt_BR`.
+- [ ] User-facing strings use `t()` or `data-i18n`, the English source is passed as the fallback, and every new key is added to `_locales/pt_PT` and `_locales/pt_BR`.
 - [ ] Docs are updated when behavior, settings, or limitations change.
 - [ ] The pull request says what you tested and on which browser.
 

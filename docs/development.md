@@ -40,7 +40,7 @@ content-scripts/
     prefs.js                   Synced preferences and per-site rules
     style-defaults.js          Font, spacing, and highlight defaults
     text-styling-ui.js         Shared styling controls
-    site-rules-ui.js           Shared site-rule controls
+    site-rules-ui.js           Options-page site-rule controls
     settings-io.js             Versioned settings file build/parse
     settings.js                In-page settings dialog
     settings-search.js         Shared label/help filter for both settings pages
@@ -83,7 +83,8 @@ SECURITY.md                    Private reporting
 - **Reading presets** (`reading-profiles.js`) are code constants that write the existing text-default keys; they do not store a separate profile object.
 - **Translation** (`translation.js`, `translation-targets.js`, `translation-apply.js`, `translation-inline.js`) uses Chrome's on-device Translator API. The service handles language normalization, the 5,000-character cap, caching, signals, and error mapping. Target collection prepares one source text per block, substituting a wrapper's stored original when a block already contains a translation. Apply runs every block before touching the DOM, rolls back nested and replaced translations on failure, and records one grouped history entry. Superseded translations are removed from the map and history so Undo cannot resurrect a wrapper the page no longer tracks. The compact bubble carries language selection, **Swap languages**, progress/Cancel, and errors with Try again.
 - **Settings search** (`settings-search.js`) filters cards and rows by visible label and help text on both settings surfaces. It only toggles a `data-atx-search-hidden` attribute and a polite result count; it never reads or writes a stored preference.
-- **Localization** (`i18n.js`) uses Chrome's `_locales` catalogs through `chrome.i18n.getMessage`, with the English source string as a fallback for missing keys and for environments without the extension API. `applyTranslations()` localizes static markup marked with `data-i18n`, `data-i18n-aria-label`, `data-i18n-title`, and `data-i18n-placeholder`; dynamic strings call `t()`. English plus Portuguese (Portugal) and Brazilian Portuguese ship today. Add a key to every catalog when adding user-facing text; untranslated keys intentionally fall back to English rather than showing an empty label.
+- **Site rules** are listed and edited only on the options page. The in-page dialog links there instead of rendering stored origins into the host page's DOM.
+- **Localization** (`i18n.js`) uses Chrome's `_locales` catalogs through `chrome.i18n.getMessage`, with the English source string as a fallback for missing keys and for environments without the extension API. `applyTranslations()` localizes static markup marked with `data-i18n`, `data-i18n-aria-label`, `data-i18n-title`, and `data-i18n-tooltip`; dynamic strings call `t()`. English plus Portuguese (Portugal) and Brazilian Portuguese ship today. English is intentionally fallback-only: the `en` catalog carries manifest-bound strings, while `pt_PT` and `pt_BR` carry the translated UI keys. When adding user-facing text, add the key to both Portuguese catalogs and pass the English source as the `t()` fallback.
 - **Selection expansion** (`dom.js`) resolves the paragraph or sentence around a caret into a normal DOM range, so `Alt+Shift+Up`/`Down` reuse the existing toolbar, commands, and scope rules.
 - **Context menus and frames** (`background.js`, `app.js`, `core.js`, `toolbar.js`): the background builds one submenu for Bold, Highlight, Read Aloud, Fix contrast, and Text spacing, then relays the clicked item to the exact frame. Content scripts run in every frame; `STATE.isTopFrame` keeps the toolbar, settings, translation bubble, and reading aids in the top frame. Subframes accept styling commands for their own text, while Read Aloud explains that the page toolbar owns the transport. Menu clicks respect the global switch and the top page's site rule.
 - **Shortcuts** (`shortcut-defs.js`, `shortcut-editor.js`) keep a validated map of Alt+Shift bindings in synced storage. The defaults match the historical shortcuts; `core.js` exposes live labels so tooltips and ARIA hints follow the user's choices. The editor rejects reserved Chrome combinations and conflicts, and the global key handler matches physical key codes so Option-modified characters on macOS still work.
@@ -175,7 +176,7 @@ docs: simplify the contributor guide
 ## Packaging and release
 
 1. Run the fast checks, the full harness, and the manual NVDA rows for changed UI.
-2. Bump the version in `manifest.json`, `popup/popup.html`, and the README badge. The options page reads the manifest version.
+2. Bump the version in `manifest.json` and the README badge. The options page and popup read the manifest version.
 3. Update `README.md`, `ACCESSIBILITY.md`, `ROADMAP.md`, and `docs/smoke-test.md` with the release result.
 4. Build the zip from `_locales/`, `content-scripts/`, `fonts/`, `icons/`, `options/`, `popup/`, `background.js`, `LICENSE`, and `manifest.json`. Do not include repository docs, `.git`, or the harness.
 5. Verify the extracted package with a clean Chrome profile: manifest version, content script, toolbar, settings, options, popup, fonts, and no page errors.

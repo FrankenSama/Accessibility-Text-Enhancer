@@ -1,7 +1,8 @@
 // The single live-region notification used by every user-facing message.
 
-import { CONFIG } from './core.js';
+import { CONFIG, STATE } from './core.js';
 import { getMountNode } from './dom.js';
+import { uiLanguage } from './i18n.js';
 
 let toastElement = null;
 let toastShowTimer = null;
@@ -27,32 +28,40 @@ function getToastElement() {
     toastElement.setAttribute('role', 'status');
     toastElement.setAttribute('aria-live', 'polite');
     toastElement.setAttribute('aria-atomic', 'true');
+    toastElement.setAttribute('lang', uiLanguage());
+    toastElement.setAttribute('dir', 'auto');
     getMountNode().appendChild(toastElement);
 
     return toastElement;
 }
 
 /**
- * Show a temporary notification toast.
+ * Show a notification in this frame.
  * @param {string} message - Message to display
  * @param {object} [options]
  * @param {boolean} [options.error] - Keep the message on screen longer
  */
-export function showToast(message, options = {}) {
+function showLocalToast(message, options = {}) {
     const toast = getToastElement();
-    const duration = options.error
+    const isError = Boolean(options.error);
+    const duration = isError
         ? CONFIG.toastErrorDuration
         : CONFIG.toastDuration;
 
     clearTimeout(toastShowTimer);
     clearTimeout(toastHideTimer);
-    clearTimeout(toastClearTimer);
+    clearToastTimer();
+
+    // Errors are urgent; normal confirmations stay polite so they do not
+    // interrupt a screen reader reading the page.
+    toast.setAttribute('role', isError ? 'alert' : 'status');
+    toast.setAttribute('aria-live', isError ? 'assertive' : 'polite');
+    toast.classList.toggle('error', isError);
 
     // Clear the old message first so repeating the same text is announced
     // again instead of being treated as an unchanged live region.
     toast.textContent = '';
     toast.classList.remove('visible');
-    toast.classList.toggle('error', Boolean(options.error));
 
     toastShowTimer = setTimeout(() => {
         toast.textContent = message;
@@ -67,4 +76,36 @@ export function showToast(message, options = {}) {
             }, 300);
         }, duration);
     }, 0);
+}
+
+function clearToastTimer() {
+    clearTimeout(toastClearTimer);
+}
+
+/**
+ * Show a temporary notification toast. Subframes forward feedback to the
+ * top frame so one action never produces one announcement per iframe.
+ * @param {string} message - Message to display
+ * @param {object} [options]
+ * @param {boolean} [options.error] - Keep the message on screen longer
+ */
+export function showToast(message, options = {}) {
+    if (!STATE.isTopFrame) {
+        try {
+            chrome.runtime.sendMessage({
+                type: 'frame-toast',
+                message,
+                error: Boolean(options.error)
+            }, () => {
+                if (chrome.runtime.lastError) {
+                    showLocalToast(message, options);
+                }
+            });
+            return;
+        } catch (error) {
+            // Fall through to a local toast if the extension context is gone.
+        }
+    }
+
+    showLocalToast(message, options);
 }

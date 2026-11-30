@@ -36,7 +36,6 @@ import {
     removeSettingsPanel,
     syncReadingSettingsControls,
     syncShortcutEditor,
-    syncSiteRulesControls,
     syncTextStylingControls,
     syncTranslationSettingsControls
 } from './modules/settings.js';
@@ -236,10 +235,10 @@ function applyContextCommand(command) {
         return false;
     }
 
-    if (!STATE.isExtensionEnabled) {
-        showToast(t('contextExtensionOff', 'Extension is off for this site'));
-        return false;
-    }
+    // The background already checked the top page's global/site-rule state
+    // before sending this message. Do not re-check the frame's own origin:
+    // a cross-origin iframe can have a different origin from the page the
+    // user configured.
 
     // Speech transport controls live in the top frame. Starting speech in a
     // subframe without them would leave no visible way to pause or stop.
@@ -308,7 +307,11 @@ function applyContextCommand(command) {
 
     handleCommand(
         command,
-        hasSelection ? {} : { scope: 'block' }
+        {
+            ...(hasSelection ? {} : { scope: 'block' }),
+            // The background already authorized the top page's rule.
+            trusted: true
+        }
     );
     return true;
 }
@@ -352,6 +355,18 @@ function setupSpaObserver() {
 function setupMessageListener() {
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (!message) {
+            return false;
+        }
+
+        // Subframes forward their feedback here so one command produces one
+        // top-frame announcement (and one visible toast).
+        if (message.type === 'show-toast') {
+            if (!STATE.isTopFrame || typeof message.message !== 'string') {
+                sendResponse({ handled: false });
+                return false;
+            }
+            showToast(message.message, { error: Boolean(message.error) });
+            sendResponse({ handled: true });
             return false;
         }
 
@@ -604,7 +619,12 @@ function expandSelectionTo(kind) {
         syncTranslationButton();
     }
 
-    showToast(kind === 'paragraph' ? 'Paragraph selected' : 'Sentence selected');
+    showToast(t(
+        kind === 'paragraph'
+            ? 'selectionParagraphSelected'
+            : 'selectionSentenceSelected',
+        kind === 'paragraph' ? 'Paragraph selected' : 'Sentence selected'
+    ));
 }
 
 /**
@@ -803,7 +823,6 @@ function handleStorageChange(changes, areaName) {
     if (changes.siteRules) {
         STATE.siteRules = normalizeSiteRules(changes.siteRules.newValue);
         applyEnabledState();
-        syncSiteRulesControls();
     }
 
     if (changes.darkMode) {
@@ -916,7 +935,12 @@ function applyEnabledState() {
         removeSettingsPanel();
     }
 
-    showToast(next ? 'Extension enabled' : 'Extension disabled');
+    if (STATE.isTopFrame) {
+        showToast(t(
+            next ? 'extensionEnabled' : 'extensionDisabled',
+            next ? 'Extension enabled' : 'Extension disabled'
+        ));
+    }
 }
 
 /**

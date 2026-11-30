@@ -42,6 +42,14 @@ applyTranslations(document);
 document.documentElement.lang = uiLanguage();
 document.title = t('optionsTitle', 'Settings — Accessibility Text Enhancer');
 
+// Chrome blocks direct chrome:// navigation from an extension page, so open
+// the shortcut manager through the tabs API (the same workaround as the popup).
+document.querySelector('a[href="chrome://extensions/shortcuts"]')
+    ?.addEventListener('click', (event) => {
+        event.preventDefault();
+        chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+    });
+
 const DEFAULTS = {
     darkMode: true,
     ttsVoice: '',

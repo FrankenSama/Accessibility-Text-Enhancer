@@ -332,9 +332,44 @@ chrome.commands.onCommand.addListener((command) => {
     });
 });
 
-// Let the content script announce the shortcuts the user actually has bound.
+// Let the content script announce the shortcuts the user actually has bound,
+// and let subframes hand one toast to the top frame. The sender check keeps
+// these endpoints extension-only even if externally_connectable is added later.
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    if (!message || message.type !== 'get-shortcuts') {
+    if (!message || sender?.id !== chrome.runtime.id) {
+        return false;
+    }
+
+    if (message.type === 'frame-toast') {
+        const tabId = sender.tab?.id;
+        const text = typeof message.message === 'string'
+            ? message.message.slice(0, 1000)
+            : '';
+
+        if (typeof tabId !== 'number' || !text) {
+            sendResponse({ handled: false });
+            return false;
+        }
+
+        chrome.tabs.sendMessage(tabId, {
+            type: 'show-toast',
+            message: text,
+            error: Boolean(message.error)
+        }, { frameId: 0 }, () => {
+            void chrome.runtime.lastError;
+            sendResponse({ handled: true });
+        });
+        return true;
+    }
+
+    if (message.type === 'open-options') {
+        chrome.runtime.openOptionsPage(() => {
+            sendResponse({ handled: !chrome.runtime.lastError });
+        });
+        return true;
+    }
+
+    if (message.type !== 'get-shortcuts') {
         return false;
     }
 

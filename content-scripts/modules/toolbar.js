@@ -726,9 +726,14 @@ export function applyTheme() {
 
         const themeBtn = toolbar.querySelector('[data-command="toggleTheme"]');
         if (themeBtn) {
-            const label = STATE.isDarkMode
-                ? 'Switch to light theme'
-                : 'Switch to dark theme';
+            const label = t(
+                STATE.isDarkMode
+                    ? 'themeSwitchToLight'
+                    : 'themeSwitchToDark',
+                STATE.isDarkMode
+                    ? 'Switch to light theme'
+                    : 'Switch to dark theme'
+            );
             themeBtn.textContent = STATE.isDarkMode ? '☀️' : '🌙';
             themeBtn.dataset.tooltip = label;
             themeBtn.setAttribute('aria-label', label);

@@ -125,23 +125,24 @@
             The Extension uses Chrome's <code>storage.sync</code> API to remember
             your dark/light toolbar theme, your reading preferences (voice,
             speed, pitch, ruler source, and focus dim), your text styling
-            defaults (font, spacing, highlight colour, and highlight style), your
-            translation target language, and your per-site on/off rules. Reading
-            presets write the same text styling defaults. Chrome may sync this
-            data across the devices signed in to your Google account, under
-            Google's terms; it is never transmitted to the developer or any third
-            party. The extension's global on/off switch uses
-            <code>storage.local</code>, so it stays on the device where you set
-            it.
+            defaults (font, spacing, highlight colour, and highlight style),
+            your in-page shortcut bindings, your translation target language,
+            and your per-site on/off rules. Reading presets write the same text
+            styling defaults. Chrome may sync this data across the devices
+            signed in to your Google account, under Google's terms; it is never
+            transmitted to the developer or any third party. The extension's
+            global on/off switch uses <code>storage.local</code>, so it stays on
+            the device where you set it.
         </p>
 
         <h3>2. Website Access and User Interactions</h3>
         <p>
             To enhance pages, the Extension runs on the websites you visit and
             reads the text you select and the styles of the element containing
-            it. It also responds to text selection, toolbar clicks, and keyboard
-            shortcuts so it can show the toolbar and apply the enhancement you
-            request. This processing happens <strong>in your browser</strong>.
+            it. It also responds to text selection, toolbar clicks, keyboard
+            shortcuts, and context-menu commands so it can show the toolbar and
+            apply the enhancement you request. This processing happens
+            <strong>in your browser</strong>.
             Page content and interaction data are never sent to the developer or
             any third party, and the Extension does not run on browser-internal
             pages such as <code>chrome://</code> or the Chrome Web Store.

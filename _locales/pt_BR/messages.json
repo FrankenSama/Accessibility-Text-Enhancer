@@ -3,7 +3,7 @@
         "message": "Accessibility Text Enhancer"
     },
     "appDescription": {
-        "message": "Leia a web à sua maneira: negrito, realce, espaçamento, tipos de letra para dislexia, tradução e leitura em voz alta. Privado e local."
+        "message": "Leia a web do seu jeito: negrito, destaque, espaçamento, fontes para dislexia, tradução e leitura em voz alta. Privado e local."
     },
     "contextMenuTitle": {
         "message": "Accessibility Text Enhancer"
@@ -222,7 +222,7 @@
         "message": "Estilo do texto"
     },
     "textStylingHint": {
-        "message": "Estas escolhas aplicam-se ao próximo comando de fonte, espaçamento ou realce. As páginas que já alterou mantêm o estilo atual até desfazer ou redefinir."
+        "message": "Essas escolhas aplicam-se ao próximo comando de fonte, espaçamento ou realce. As páginas que já alterou mantêm o estilo atual até desfazer ou redefinir."
     },
     "fontLabel": {
         "message": "Fonte"
@@ -330,7 +330,7 @@
         "message": "Atalhos de teclado"
     },
     "shortcutsHint": {
-        "message": "Selecione um atalho e prima Alt+Shift (Option+Shift no macOS) com uma letra ou uma seta. Backspace ou Delete repõe um comando; Escape cancela."
+        "message": "Selecione um atalho e pressione Alt+Shift (Option+Shift no macOS) com uma letra ou uma seta. Backspace ou Delete restaura um comando; Escape cancela."
     },
     "resetShortcuts": {
         "message": "Redefinir todos os atalhos"
@@ -339,22 +339,22 @@
         "message": "A barra de ferramentas Foco e os comandos globais alteram-se no <a href=\"chrome://extensions/shortcuts\">gestor de atalhos do Chrome</a>."
     },
     "siteRulesHeading": {
-        "message": "Regras de sites"
+        "message": "Regras dos sites"
     },
     "siteRulesHint": {
         "message": "Uma regra do site mantém a extensão sempre ativa ou sempre desativada num site e prevalece sobre o interruptor global."
     },
     "noSiteRules": {
-        "message": "Ainda não há regras do sites."
+        "message": "Ainda não há regras dos sites."
     },
     "clearSiteRules": {
-        "message": "Limpar todas as regras do sites"
+        "message": "Limpar todas as regras dos sites"
     },
     "backupHeading": {
         "message": "Cópia de segurança e restauro"
     },
     "backupHint": {
-        "message": "Exporte o tema, as preferências de leitura, o estilo do texto e as regras do sites para um arquivo JSON, ou restaure-os noutro perfil. Os arquivos de versões anteriores continuam a importar."
+        "message": "Exporte o tema, as preferências de leitura, o estilo do texto e as regras dos sites para um arquivo JSON, ou restaure-os noutro perfil. Os arquivos de versões anteriores continuam a importar."
     },
     "exportSettings": {
         "message": "Exportar configurações"
@@ -441,7 +441,7 @@
         "message": "Configurações de acessibilidade"
     },
     "settingsTextStylingHint": {
-        "message": "Estas escolhas aplicam-se ao próximo comando de fonte, espaçamento ou realce."
+        "message": "Essas escolhas aplicam-se ao próximo comando de fonte, espaçamento ou realce."
     },
     "settingsReadingPresetHint": {
         "message": "<strong>Preconfigurações</strong> definem o estilo de texto e os auxílios de leitura usados a seguir. Não alteram a página atual por si só."
@@ -454,9 +454,6 @@
     },
     "settingsShortcutsManagerHint": {
         "message": "A barra de ferramentas Foco e os comandos globais alteram-se em chrome://extensions/shortcuts."
-    },
-    "settingsSiteRulesHint": {
-        "message": "Uma regra do site mantém a extensão sempre ativa ou desativada para um site e prevalece sobre o interruptor global. O interruptor global e a regra para o site atual estão na janela da extensão."
     },
     "pageHeading": {
         "message": "Página"
@@ -474,7 +471,7 @@
         "message": "Confirmar reposição"
     },
     "pageResetPrompt": {
-        "message": "Prima novamente Redefinir alterações da página para confirmar"
+        "message": "Pressione novamente Redefinir alterações da página para confirmar"
     },
     "nothingToReset": {
         "message": "Nada para redefinir"
@@ -517,12 +514,6 @@
     },
     "textStylingSaveFailed": {
         "message": "Não foi possível salvar o estilo do texto"
-    },
-    "siteRulesSaveFailed": {
-        "message": "Não foi possível salvar as regras do sites"
-    },
-    "voicePreviewStopFirst": {
-        "message": "Pare a leitura antes de pré-visualizar uma voz"
     },
     "chooseLanguage": {
         "message": "Escolher um idioma"
@@ -570,16 +561,13 @@
         "message": "Nada para alterar"
     },
     "commandSizeDown": {
-        "message": "Diminuir tamanho da letra"
+        "message": "Diminuir tamanho da fonte"
     },
     "commandSizeUp": {
-        "message": "Aumentar tamanho da letra"
+        "message": "Aumentar tamanho da fonte"
     },
     "commandSpacing": {
         "message": "Espaçamento do texto"
-    },
-    "contextExtensionOff": {
-        "message": "A extensão está desativada neste site"
     },
     "contextNotInTextField": {
         "message": "Este comando não está disponível em campos de texto."
@@ -756,7 +744,7 @@
         "message": "Frase seguinte"
     },
     "shortcutPressKeys": {
-        "message": "Prima as teclas…"
+        "message": "Pressione as teclas…"
     },
     "shortcutPreviousSentence": {
         "message": "Frase anterior"
@@ -831,7 +819,7 @@
         "message": "use o atalho Focar barra de ferramentas"
     },
     "toolbarFocusShortcutHint": {
-        "message": "prima {shortcut}"
+        "message": "pressione {shortcut}"
     },
     "toolbarFocused": {
         "message": "Barra de ferramentas focada — use as setas"
@@ -846,7 +834,7 @@
         "message": "Traduzidos {count} parágrafos para {language}. Desfazer restaura-os em conjunto."
     },
     "translationAppliedOne": {
-        "message": "Traduzido para {language}. Prima Alt+Shift+G novamente ou Desfazer para restaurar."
+        "message": "Traduzido para {language}. Pressione Alt+Shift+G novamente ou Desfazer para restaurar."
     },
     "translationApplyFailed": {
         "message": "Não foi possível aplicar a tradução à página."
@@ -996,7 +984,7 @@
         "message": "Automático ({language})"
     },
     "voiceDefaultSuffix": {
-        "message": " — predefinida"
+        "message": " — padrão"
     },
     "voicePreviewSample": {
         "message": "Esta é uma pré-visualização da voz de leitura."
@@ -1099,5 +1087,38 @@
     },
     "toolbarDismissed": {
         "message": "Barra de ferramentas fechada"
+    },
+    "selectionParagraphSelected": {
+        "message": "Parágrafo selecionado"
+    },
+    "selectionSentenceSelected": {
+        "message": "Frase selecionada"
+    },
+    "extensionEnabled": {
+        "message": "Extensão ativada"
+    },
+    "extensionDisabled": {
+        "message": "Extensão desativada"
+    },
+    "readingFromHere": {
+        "message": "Leitura a partir daqui"
+    },
+    "readingAloud": {
+        "message": "Leitura em voz alta"
+    },
+    "themeSwitchToLight": {
+        "message": "Mudar para tema claro"
+    },
+    "themeSwitchToDark": {
+        "message": "Mudar para tema escuro"
+    },
+    "siteRulesOptionsHint": {
+        "message": "Gerenciar todas as regras dos sites na página de configurações da extensão."
+    },
+    "openSettingsPage": {
+        "message": "Abrir página de configurações"
+    },
+    "settingsImportSaveFailed": {
+        "message": "Não foi possível salvar as configurações importadas"
     }
 }

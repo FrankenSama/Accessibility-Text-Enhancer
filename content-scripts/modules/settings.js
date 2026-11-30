@@ -6,7 +6,7 @@ import { getMountNode } from './dom.js';
 import { showToast } from './toast.js';
 import { applyTheme, refreshShortcutTooltips, refreshTextCommandLabels } from './toolbar.js';
 import { getPageLanguage, pickReadingVoice, populateVoiceSelect } from './reading.js';
-import { normalizeSiteRules, loadSyncedPreferences, saveSyncedPreferences } from './prefs.js';
+import { loadSyncedPreferences, saveSyncedPreferences } from './prefs.js';
 import { parseSettingsFile } from './settings-io.js';
 import {
     applyImportedPreferencesToState,
@@ -33,7 +33,6 @@ import {
     normalizeTextDefaults
 } from './style-defaults.js';
 import { initTextStylingControls } from './text-styling-ui.js';
-import { initSiteRulesControls } from './site-rules-ui.js';
 import { initSettingsSearch } from './settings-search.js';
 import { initShortcutEditor } from './shortcut-editor.js';
 import { normalizeShortcutBindings } from './shortcut-defs.js';
@@ -48,7 +47,6 @@ import { hasPageChanges, resetPageChanges } from './history.js';
 
 let settingsReturnFocus = null;
 let textStylingControls = null;
-let siteRulesControls = null;
 let settingsSearch = null;
 let shortcutEditor = null;
 
@@ -231,14 +229,13 @@ export function showSettingsPanel() {
                     step="5" value="${STATE.focusDim}">
             </div>
 
-            <p class="setting-help" data-i18n="settingsTextStylingHint">
-                These choices apply to the next font, spacing, or highlight
-                command.
-            </p>
-
             <div class="setting-field">
                 <label for="tts-voice" data-i18n="voiceLabel">Voice</label>
                 <select id="tts-voice" class="setting-select"></select>
+                <p class="setting-help" data-i18n="voiceHint">
+                    Automatic chooses a voice that matches the language of the
+                    page you are reading.
+                </p>
             </div>
 
             <div class="setting-field">
@@ -307,17 +304,12 @@ export function showSettingsPanel() {
 
         <div class="setting-item site-rules-settings">
             <h4 data-i18n="siteRulesHeading">Site rules</h4>
-            <p class="setting-help" data-i18n="settingsSiteRulesHint">
-                A site rule keeps the extension always on or off for one site,
-                and wins over the global switch. The global switch and the
-                rule for the current site are in the extension popup.
+            <p class="setting-help" data-i18n="siteRulesOptionsHint">
+                Manage every site rule on the extension's settings page.
             </p>
-            <p id="atx-site-rule-count" class="setting-help"></p>
-            <ul id="atx-site-rule-list" class="setting-rule-list"></ul>
-            <p id="atx-site-rule-empty" class="setting-help" data-i18n="noSiteRules">No site rules yet.</p>
-            <button type="button" id="atx-clear-site-rules"
-                class="action-btn reset-btn" data-i18n="clearSiteRules">
-                Clear all site rules
+            <button type="button" id="atx-open-options"
+                class="action-btn export-btn" data-i18n="openSettingsPage">
+                Open settings page
             </button>
         </div>
 
@@ -379,16 +371,13 @@ export function showSettingsPanel() {
         announce: showToast
     });
 
-    siteRulesControls = initSiteRulesControls({
-        root: panel,
-        prefix: 'atx-',
-        getRules: () => STATE.siteRules,
-        save: savePanelSiteRules,
-        announce: showToast
-    });
-
     const closeBtn = panel.querySelector('.close-btn');
     closeBtn.addEventListener('click', removeSettingsPanel);
+    panel.querySelector('#atx-open-options').addEventListener('click', () => {
+        chrome.runtime.sendMessage({ type: 'open-options' }, () => {
+            void chrome.runtime.lastError;
+        });
+    });
     panel.querySelector('#export-settings').addEventListener('click', exportSettings);
     panel.querySelector('#import-settings').addEventListener('click', importSettings);
     setupReadingSettings(panel);
@@ -482,37 +471,6 @@ export function syncShortcutEditor() {
 export function syncTextStylingControls() {
     if (textStylingControls) {
         textStylingControls.sync();
-    }
-}
-
-/**
- * Persist a site-rule change from the in-page dialog, rolling the list back
- * if the write fails.
- * @param {Object<string, 'on'|'off'>} rules
- * @param {string} message
- */
-function savePanelSiteRules(rules, message) {
-    const previous = STATE.siteRules;
-    STATE.siteRules = normalizeSiteRules(rules);
-    siteRulesControls?.sync();
-
-    saveSyncedPreferences({ siteRules: STATE.siteRules }, (saved) => {
-        if (!saved) {
-            STATE.siteRules = previous;
-            siteRulesControls?.sync();
-            showToast(t('siteRulesSaveFailed', 'Could not save site rules'), { error: true });
-            return;
-        }
-        showToast(message);
-    });
-}
-
-/**
- * Refresh the site-rule list if the settings dialog is open.
- */
-export function syncSiteRulesControls() {
-    if (siteRulesControls) {
-        siteRulesControls.sync();
     }
 }
 
@@ -852,7 +810,6 @@ export function removeSettingsPanel() {
     }
 
     textStylingControls = null;
-    siteRulesControls = null;
     settingsSearch?.destroy();
     settingsSearch = null;
     shortcutEditor?.destroy();
@@ -874,8 +831,13 @@ function exportSettings() {
         STATE,
         chrome.runtime.getManifest().version
     );
-    downloadSettingsFile(settings);
-    showToast(t('settingsExported', 'Settings exported'));
+    try {
+        downloadSettingsFile(settings);
+        showToast(t('settingsExported', 'Settings exported'));
+    } catch (error) {
+        console.error('Export error:', error);
+        showToast(t('settingsExportFailed', 'Could not export settings'), { error: true });
+    }
 }
 
 /**
@@ -901,6 +863,19 @@ function importSettings() {
                     showToast(t('settingsImportEmpty', 'No settings found in file'), { error: true });
                     return;
                 }
+
+                const previousState = {
+                    isDarkMode: STATE.isDarkMode,
+                    ttsVoice: STATE.ttsVoice,
+                    ttsRate: STATE.ttsRate,
+                    ttsPitch: STATE.ttsPitch,
+                    rulerSource: STATE.rulerSource,
+                    focusDim: STATE.focusDim,
+                    translationTarget: STATE.translationTarget,
+                    textDefaults: { ...STATE.textDefaults },
+                    shortcutBindings: { ...STATE.shortcutBindings },
+                    siteRules: { ...STATE.siteRules }
+                };
 
                 const hasSettings = applyImportedPreferencesToState(
                     STATE,
@@ -937,14 +912,31 @@ function importSettings() {
                     updates.siteRules = STATE.siteRules;
                 }
 
-                saveSyncedPreferences(updates);
-                applyTheme();
-                applyReadingAidSettings();
-                syncReadingSettingsControls();
-                syncShortcutEditor();
-                refreshShortcutTooltips();
-                showToast(t('settingsImportSuccess', 'Settings imported successfully'));
-                removeSettingsPanel();
+                saveSyncedPreferences(updates, (saved) => {
+                    if (!saved) {
+                        Object.assign(STATE, previousState);
+                        applyTheme();
+                        applyReadingAidSettings();
+                        syncReadingSettingsControls();
+                        syncTextStylingControls();
+                        syncTranslationSettingsControls();
+                        syncShortcutEditor();
+                        refreshShortcutTooltips();
+                        showToast(t(
+                            'settingsImportSaveFailed',
+                            'Could not save the imported settings'
+                        ), { error: true });
+                        return;
+                    }
+
+                    applyTheme();
+                    applyReadingAidSettings();
+                    syncReadingSettingsControls();
+                    syncShortcutEditor();
+                    refreshShortcutTooltips();
+                    showToast(t('settingsImportSuccess', 'Settings imported successfully'));
+                    removeSettingsPanel();
+                });
             } catch (error) {
                 showToast(t('settingsImportError', 'Error importing settings'), { error: true });
                 console.error('Import error:', error);

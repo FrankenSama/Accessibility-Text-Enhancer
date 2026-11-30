@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.1-blue.svg)
 ![License](https://img.shields.io/badge/license-GPLv3-blue.svg)
 ![Chrome](https://img.shields.io/badge/Chrome-91%2B-yellow.svg)
 [![Downloads](https://img.shields.io/github/downloads/FrankenSama/Accessibility-Text-Enhancer/total.svg)](https://tooomm.github.io/github-release-stats/?username=FrankenSama&repository=Accessibility-Text-Enhancer)
@@ -76,11 +76,11 @@ The symbols match the toolbar buttons:
 | 文A / ↺ | Translate / Show original | Replaces the selected text with its translation in place; Shift-click translates the paragraph, and a multi-paragraph selection translates every block as one undoable change. Pressing the button again restores the original. Needs Chrome 138+ desktop on an HTTPS page. |
 | 🔊 | Read Aloud | Reads the selection; a caret continues to the end of the article. Shift-click continues from a selection. Turns into pause/resume while reading. |
 | ⏹️ | Stop Reading | Stops speech; appears only while reading. |
-| ⚙️ | Settings | Opens the in-page dialog for text styling, reading, site rules, page reset, and backup. |
+| ⚙️ | Settings | Opens the in-page dialog for text styling, reading, shortcuts, page reset, and backup. Site rules live on the options page. |
 | ☀️ / 🌙 | Toggle theme | Switches the toolbar and dialog between dark and light. |
 | ✕ | Dismiss | Closes the toolbar; if a reading aid is active, it turns the aids off too. |
 
-The popup's **This site** menu can keep the extension **Always on** or **Always off** for the current site. A site rule wins over the global switch, and the toolbar shows an `OFF` badge on sites you turned off. **Settings** (⚙️) in the toolbar lists every site rule with a remove button and a two-step clear-all action; the popup keeps the global switch and the rule for the current site. To undo the extension's changes to the current page, choose **Reset page changes** in the toolbar's settings dialog — the button asks for a second click — which removes every change and clears the undo history, leaving the page as it was found.
+The popup's **This site** menu can keep the extension **Always on** or **Always off** for the current site. A site rule wins over the global switch, and the toolbar shows an `OFF` badge on sites you turned off. The options page lists every site rule with a remove button and a two-step clear-all action, while the popup keeps the global switch and the rule for the current site. The in-page Settings dialog links to that page instead of rendering the rule list inside the page. To undo the extension's changes to the current page, choose **Reset page changes** in the toolbar's settings dialog — the button asks for a second click — which removes every change and clears the undo history, leaving the page as it was found.
 
 Theme, reading preferences, text styling, reading-aid settings, the translation target, and site rules are stored with `chrome.storage.sync`, so they follow your Chrome profile to other devices signed in to the same account. The on/off switch itself stays on this device.
 

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release receives security fixes. That is currently **1.8.x** on GitHub; the Chrome Web Store version follows the published package.
+Only the latest release receives security fixes. That is currently **2.0.x** on GitHub; the Chrome Web Store version follows the published package.
 
 Unpacked developer builds from `main` are useful for testing, but they are not
 supported releases. If you are testing one, confirm the issue still reproduces

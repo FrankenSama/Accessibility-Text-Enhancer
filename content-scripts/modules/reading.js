@@ -366,7 +366,10 @@ function beginReading(reading) {
     ensureReadingToolbar(reading.range);
     queueSpeechChunk(session, 0);
     if (!reading.silent) {
-        showToast(session.continuous ? 'Reading from here' : 'Reading aloud');
+        showToast(t(
+            session.continuous ? 'readingFromHere' : 'readingAloud',
+            session.continuous ? 'Reading from here' : 'Reading aloud'
+        ));
     }
 }
 
