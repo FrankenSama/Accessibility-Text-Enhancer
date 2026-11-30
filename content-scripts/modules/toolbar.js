@@ -105,7 +105,7 @@ export function refreshTextCommandLabels() {
  * @returns {HTMLElement|null} The created toolbar element
  */
 export function createToolbar() {
-    if (!STATE.isExtensionEnabled) {
+    if (!STATE.isExtensionEnabled || !STATE.isTopFrame) {
         return null;
     }
     removeToolbar();

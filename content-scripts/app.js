@@ -72,6 +72,14 @@ import {
 } from './modules/style-defaults.js';
 import { loadOpenDyslexicFonts } from './modules/fonts.js';
 
+const CONTEXT_COMMANDS = new Set([
+    'bold',
+    'highlight',
+    'readAloud',
+    'contrast',
+    'spacing'
+]);
+
 /**
  * Promise wrapper around chrome.storage.local.get for older Chrome versions.
  * Only the per-device on/off switch lives here; synced preferences and site
@@ -100,9 +108,14 @@ async function initialize() {
     try {
         await loadExtensionState();
         setupVoiceListener();
+        setupMessageListener();
+
+        if (!STATE.isTopFrame) {
+            return;
+        }
+
         setupEventListeners();
         setupKeyboardShortcuts();
-        setupMessageListener();
         syncShortcutLabels();
 
         if (!STATE.isExtensionEnabled) {
@@ -202,13 +215,114 @@ function setupEventListeners() {
 }
 
 /**
+ * Apply a context-menu command to the text the user right-clicked. A real
+ * selection keeps its scope; a collapsed caret becomes the whole paragraph.
+ * @param {string} command
+ * @returns {boolean} Whether the command was accepted
+ */
+function applyContextCommand(command) {
+    if (!CONTEXT_COMMANDS.has(command)) {
+        return false;
+    }
+
+    if (!STATE.isExtensionEnabled) {
+        showToast('Extension is off for this site');
+        return false;
+    }
+
+    // Speech transport controls live in the top frame. Starting speech in a
+    // subframe without them would leave no visible way to pause or stop.
+    if (command === 'readAloud' && !STATE.isTopFrame) {
+        showToast('Read Aloud is available from the page toolbar.');
+        return false;
+    }
+
+    const selection = window.getSelection();
+    const live = selection && selection.rangeCount > 0
+        ? selection.getRangeAt(0)
+        : null;
+    const range = live && live.startContainer.isConnected
+        ? live
+        : STATE.savedRange;
+
+    if (!range || !range.startContainer.isConnected) {
+        showToast('Select text or place the cursor in a paragraph.');
+        return false;
+    }
+
+    const node = range.startContainer;
+    const element = node.nodeType === Node.ELEMENT_NODE
+        ? node
+        : node.parentElement;
+    if (isEditableTarget(element)) {
+        showToast('This command is not available in text fields.');
+        return false;
+    }
+
+    const hasSelection = !range.collapsed && Boolean(range.toString().trim());
+    const target = hasSelection
+        ? range.cloneRange()
+        : getParagraphRange(range.startContainer);
+
+    if (!target) {
+        showToast('Place the cursor in a paragraph or select text.');
+        return false;
+    }
+
+    STATE.savedRange = target.cloneRange();
+
+    if (command === 'readAloud') {
+        // Give Read Aloud a real selection so it reads this paragraph or
+        // selection instead of treating the caret as a request to continue to
+        // the end of the article.
+        if (selection) {
+            selection.removeAllRanges();
+            selection.addRange(target);
+        }
+        toggleReadAloud();
+        return true;
+    }
+
+    handleCommand(
+        command,
+        hasSelection ? {} : { scope: 'block' }
+    );
+    return true;
+}
+
+/**
  * Handle commands relayed from the background worker. Manifest commands
  * cannot run inside a content script, so Focus Toolbar arrives as a
- * message.
+ * message. Context-menu commands arrive for the frame that was clicked.
  */
 function setupMessageListener() {
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-        if (!message || message.type !== 'focus-toolbar') {
+        if (!message) {
+            return false;
+        }
+
+        if (message.type === 'context-command') {
+            const handled = applyContextCommand(message.command);
+            sendResponse({ handled });
+            return false;
+        }
+
+        // A small handshake for frame-aware callers and the browser harness.
+        if (message.type === 'context-ping') {
+            sendResponse({
+                handled: true,
+                top: STATE.isTopFrame,
+                href: location.href
+            });
+            return false;
+        }
+
+        if (message.type !== 'focus-toolbar') {
+            return false;
+        }
+
+        if (!STATE.isTopFrame) {
+            sendResponse({ handled: false });
             return false;
         }
 

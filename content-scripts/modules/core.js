@@ -9,6 +9,15 @@ const IS_MAC = /mac/i.test(
 );
 
 export const STATE = {
+    // The toolbar, settings dialog, translation bubble, and reading aids are
+    // top-frame UI. Subframes only accept commands for their own text.
+    isTopFrame: (() => {
+        try {
+            return window.top === window;
+        } catch (error) {
+            return false;
+        }
+    })(),
     savedRange: null,
     // The on/off switch as the user set it. The effective state for this page
     // also depends on the site rule, so it lives in isExtensionEnabled.

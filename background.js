@@ -4,6 +4,53 @@ const BADGE_COLOR_ON = '#4CAF50';
 const BADGE_COLOR_OFF = '#F44336';
 const PREFERENCE_KEYS = ['darkMode', 'ttsVoice', 'ttsRate', 'ttsPitch'];
 
+const CONTEXT_MENU_ROOT = 'atx-root';
+const CONTEXT_MENU_PATTERNS = ['http://*/*', 'https://*/*'];
+const CONTEXT_MENU_CONTEXTS = ['page', 'selection', 'link'];
+const CONTEXT_MENU_ITEMS = [
+    { id: 'atx-bold', title: 'Bold', command: 'bold' },
+    { id: 'atx-highlight', title: 'Highlight', command: 'highlight' },
+    { id: 'atx-read', title: 'Read Aloud', command: 'readAloud' },
+    { id: 'atx-contrast', title: 'Fix Contrast', command: 'contrast' },
+    { id: 'atx-spacing', title: 'Text Spacing', command: 'spacing' }
+];
+
+let contextMenusCreated = false;
+
+/**
+ * Create the context-menu tree once per service-worker lifetime. Recreating it
+ * on a worker restart keeps the menu in step with the manifest after an
+ * extension reload; Chrome fires lastError for duplicate ids, which the
+ * create callbacks consume.
+ */
+function ensureContextMenus() {
+    if (contextMenusCreated) {
+        return;
+    }
+    contextMenusCreated = true;
+
+    chrome.contextMenus.removeAll(() => {
+        void chrome.runtime.lastError;
+
+        chrome.contextMenus.create({
+            id: CONTEXT_MENU_ROOT,
+            title: 'Accessibility Text Enhancer',
+            contexts: CONTEXT_MENU_CONTEXTS,
+            documentUrlPatterns: CONTEXT_MENU_PATTERNS
+        }, () => void chrome.runtime.lastError);
+
+        for (const item of CONTEXT_MENU_ITEMS) {
+            chrome.contextMenus.create({
+                id: item.id,
+                parentId: CONTEXT_MENU_ROOT,
+                title: item.title,
+                contexts: CONTEXT_MENU_CONTEXTS,
+                documentUrlPatterns: CONTEXT_MENU_PATTERNS
+            }, () => void chrome.runtime.lastError);
+        }
+    });
+}
+
 /**
  * The effective on/off state for a URL, taking the site rule into account.
  * @param {boolean} globalEnabled
@@ -144,8 +191,42 @@ function migratePreferences(callback) {
     });
 }
 
+// Context-menu clicks are relayed to the frame the user right-clicked. The
+// content script resolves the live selection or the paragraph under the caret,
+// so the menu uses the same command path as the toolbar.
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+    const id = typeof info.menuItemId === 'string' ? info.menuItemId : '';
+    const item = CONTEXT_MENU_ITEMS.find((entry) => entry.id === id);
+    if (!item || !tab || typeof tab.id !== 'number') {
+        return;
+    }
+
+    const frameId = Number.isInteger(info.frameId) ? info.frameId : 0;
+    readBadgeState((state) => {
+        if (!isEnabledForUrl(
+            state.globalEnabled,
+            state.siteRules,
+            info.pageUrl || tab.url
+        )) {
+            return;
+        }
+
+        chrome.tabs.sendMessage(tab.id, {
+            type: 'context-command',
+            command: item.command
+        }, { frameId }, () => {
+            // Pages without a content script, or a frame that navigated away,
+            // reject the message; consume lastError so the log stays clean.
+            void chrome.runtime.lastError;
+        });
+    });
+});
+
+ensureContextMenus();
+
 // Set default values on install/update and show the project page on first install.
 chrome.runtime.onInstalled.addListener((details) => {
+    ensureContextMenus();
     migratePreferences(() => {
         chrome.storage.local.get(['extensionEnabled'], (result) => {
             if (result.extensionEnabled === undefined) {

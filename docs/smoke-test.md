@@ -185,6 +185,19 @@ Turn on Windows High Contrast (or emulate `forced-colors: active` in DevTools) a
 
 The translation rows were added with v1.7.0; the 2026-11-26 in-place pass covered them (13/13).
 
+## Context menu and frames
+
+| # | Step | Expected |
+|---|------|----------|
+| CM1 | Select text, open the browser context menu with the keyboard context-menu key, and choose **Accessibility Text Enhancer → Bold**. | The selected words become bold and "Text bolded" is announced; a toolbar is not required. |
+| CM2 | Right-click a plain paragraph with no selection and choose **Bold** or **Text Spacing**. | The nearest paragraph changes and the result is announced. |
+| CM3 | Right-click inside an input, textarea, or `contenteditable` region. | The commands do not modify the field; if invoked, "This command is not available in text fields" is announced. |
+| CM4 | Select text inside a link and choose **Highlight**. | The highlight applies without losing the link. |
+| CM5 | Set the top page to **Always off**, then choose a context-menu command. | Nothing on the page changes and no extension UI appears. |
+| CM6 | Select text inside a same-origin or cross-origin iframe and choose **Bold** from the context menu. | The iframe text changes, its top paragraph is untouched, and no toolbar or dialog appears inside the iframe. |
+| CM7 | Choose **Read Aloud** for a selection inside an iframe. | "Read Aloud is available from the page toolbar" is announced; speech and toolbar controls stay in the top frame. |
+| CM8 | Select text in the top frame after using commands in an iframe. | The top-frame toolbar appears normally, and no duplicate toolbar exists in any frame. |
+
 ## Page integrity
 
 | # | Step | Expected |
@@ -224,6 +237,7 @@ Use **Pass**, **Pass with notes**, or **Fail** for each section.
 | Automated v1.8.0 checks | 2026-11-26 | Chrome 156 headless on Windows, script-tag build plus the real-extension settings regressions | 17 continuous-reading checks (caret and shift-click continuation, article boundary, sentence navigation, auto-scroll, Space pause/resume, focus follow), 56 in-page settings checks (presets, ruler source, focus dim, reset), and 104 options checks; full harness 1,109 pass, 0 fail |
 | Automated v1.9.0 checks | 2026-11-27 | Chrome 156 headless on Windows, script-tag build with a fake Translator plus the real-extension settings regressions | 43 v1.9 checks pass (two-block and seven-block translation, list/quote/table structure, grouped undo/redo/reset, mid-group failure and retry, cancel, DOM apply rollback, target swap, language shortcut, re-translation, multi-wrapper restore, paragraph/sentence selection, and Settings search); full harness 1,161 pass, 0 fail |
 | Automated v1.9.1 checks | 2026-11-27 | Chrome 156 headless on Windows, script-tag build with a fake Translator plus the real-extension settings regressions | 48 v1.9 checks pass, adding superseded-history cleanup, nested-translation restore and rollback, and Settings search reveal refresh to the v1.9 suite; full harness 1,166 pass, 0 fail |
+| Automated v2.0.0 milestone 1 checks | 2026-11-30 | Chrome 156 headless on Windows, real extension build with a same-origin iframe page | 22 context-menu and frame checks pass (menu tree, selection and paragraph scope, editable guard, child-frame routing, top-frame-only UI, subframe Read Aloud guard, site-rule gate); full harness 1,188 pass, 0 fail |
 | Packaged v1.7.0 verification | 2026-11-25 | Chrome 156 headless on Windows, extracted package | 28/28 package checks pass: manifest 1.7.0, in-place translation modules, Translate button, target settings, options and popup versions, fonts, reading aids, and no page errors |
 | Packaged v1.8.0 verification | 2026-11-26 | Chrome 156 headless on Windows, extracted package | 30/30 package checks pass: manifest 1.8.0, reading-profile module, reading presets, ruler source and focus dim in both settings surfaces, in-place translation, fonts, popup, and no page errors |
 | Packaged v1.8.1 verification | 2026-11-26 | Chrome 156 headless on Windows, extracted package | 31/31 package checks pass: manifest 1.8.1, GPLv3 LICENSE, reading presets, ruler source and focus dim, in-place translation, fonts, popup, and no page errors |

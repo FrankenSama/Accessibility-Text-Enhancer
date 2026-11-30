@@ -25,7 +25,7 @@ This roadmap tracks the accessibility work planned for Accessibility Text Enhanc
 | 6 | Comprehension | v1.7.0 | ✅ Released |
 | 7 | Reading flow | v1.8.0 | ✅ Released |
 | 8 | Translation and selection power | v1.9.0 | ✅ Released |
-| 9 | Platform and reach | v2.0.0 | 💡 Exploring |
+| 9 | Platform and reach | v2.0.0 | 🚧 In progress |
 
 **Status key:** ✅ Done · 🚧 In progress · 📋 Planned · 💡 Exploring · ⏸️ Deferred
 
@@ -49,7 +49,7 @@ This roadmap tracks the accessibility work planned for Accessibility Text Enhanc
 
 **Distribution:** v1.9.1 is the latest GitHub release: a hardening patch over v1.9.0 with the same GPLv3 package and no behavior changes beyond the fixes above. The v1.9.1 NVDA pass is recorded in [`docs/smoke-test.md`](docs/smoke-test.md) (15/15). The Chrome Web Store remains on v1.8.1 until the v1.9.1 package is uploaded.
 
-**Next:** v1.9.1 is released. v2.0.0 remains the platform and reach phase. Release plans are working documents kept locally and are not tracked; this roadmap is the public summary.
+**Next:** v1.9.1 is released. v2.0.0 milestone 1 (context menu and frame foundation) is in progress. Release plans are working documents kept locally and are not tracked; this roadmap is the public summary.
 
 ---
 
@@ -266,7 +266,13 @@ The toolbar already declares `role="toolbar"`, but it was not operable or unders
 
 ---
 
-## Phase 9 - Platform and reach (v2.0.0) 💡
+## Phase 9 - Platform and reach (v2.0.0) 🚧
+
+**Status:** milestone 1 is implemented in source. The context menu and frame
+foundation add the `contextMenus` permission, run content scripts in every
+frame, keep all extension UI in the top frame, and route styling commands to
+the frame that owns the selection. The menu respects the global switch and the
+top page's site rule; editable regions and subframe Read Aloud are guarded.
 
 - **Context-menu commands.** A `chrome.contextMenus` submenu for Bold, Highlight, Read Aloud, Contrast, and Spacing, available on a selection or a right-clicked paragraph. Gives discoverability and a keyboard path through the context-menu key.
 - **Frame support.** Enable `all_frames`, keep the UI in the top frame, and coordinate commands with `chrome.runtime` messaging.
