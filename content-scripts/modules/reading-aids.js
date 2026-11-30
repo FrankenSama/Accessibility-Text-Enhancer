@@ -1,6 +1,8 @@
 // Geometry and messages for the v1.6.0 reading aids. This module is kept
 // free of DOM and chrome APIs so Node can import a copy directly.
 
+import { t } from './i18n.js';
+
 // The spotlight hole is grown by a couple of pixels so descenders, focus
 // outlines, and italic overhangs are not dimmed at the edge.
 export const FOCUS_INSET = 2;
@@ -176,8 +178,12 @@ export function rectIntersectsViewport(rect, viewportWidth, viewportHeight) {
  */
 export function aidToggleMessage(aid, on) {
     if (aid === 'focusMode') {
-        return on ? 'Focus mode on' : 'Focus mode off';
+        return on
+            ? t('focusModeOn', 'Focus mode on')
+            : t('focusModeOff', 'Focus mode off');
     }
 
-    return on ? 'Reading ruler on' : 'Reading ruler off';
+    return on
+        ? t('readingRulerOn', 'Reading ruler on')
+        : t('readingRulerOff', 'Reading ruler off');
 }

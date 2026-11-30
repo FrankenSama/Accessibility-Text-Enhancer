@@ -9,6 +9,7 @@ export const READING_PRESETS = Object.freeze([
     Object.freeze({
         id: 'comfortable',
         name: 'Comfortable',
+        descriptionKey: 'presetComfortableDescription',
         description: 'Sans font, comfortable spacing, no forced highlight.',
         textDefaults: Object.freeze({ ...BASE }),
         focusMode: false,
@@ -17,6 +18,7 @@ export const READING_PRESETS = Object.freeze([
     Object.freeze({
         id: 'dyslexia',
         name: 'Dyslexia-friendly',
+        descriptionKey: 'presetDyslexiaDescription',
         description: 'OpenDyslexic with comfortable spacing.',
         textDefaults: Object.freeze({
             ...BASE,
@@ -28,6 +30,7 @@ export const READING_PRESETS = Object.freeze([
     Object.freeze({
         id: 'low-vision',
         name: 'Low vision',
+        descriptionKey: 'presetLowVisionDescription',
         description: 'Sans font, WCAG spacing, and an underline highlight.',
         textDefaults: Object.freeze({
             ...BASE,
@@ -45,6 +48,7 @@ export const READING_PRESETS = Object.freeze([
     Object.freeze({
         id: 'focus',
         name: 'Focus',
+        descriptionKey: 'presetFocusDescription',
         description: 'Serif font, WCAG spacing, and focus mode on.',
         textDefaults: Object.freeze({
             ...BASE,

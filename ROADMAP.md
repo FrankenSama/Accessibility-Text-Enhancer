@@ -47,6 +47,8 @@ This roadmap tracks the accessibility work planned for Accessibility Text Enhanc
 
 **v1.9.1 (hardening, released):** fixes translation-history and rollback loose ends and refreshes Settings search when a collapsed group appears. Re-translating a wrapper, or translating a block that already contains one, now replaces the superseded history entry, so one Undo returns to the original text and the Translate button and Reset page stay in sync. Block translation prepares its source from the stored originals instead of translating the translation, a failed apply restores nested translations, and a failure between extraction and insertion reinserts the original block. Search no longer treats hidden Custom-spacing labels as matches and re-runs when the group is revealed. Splits the translation hotspot into target, apply, and bubble modules and extracts shared settings transfer logic. No new permissions, network requests, or schema changes. Full harness 1,166 pass; NVDA 15/15; package 31/31.
 
+**v2.0.0 (platform and reach):** adds a context-menu submenu for Bold, Highlight, Read Aloud, Contrast, and Text spacing, with selection or paragraph scope, an editable guard, and commands routed into the frame that owns the text. Content scripts run in every frame while the toolbar, settings, translation bubble, and reading aids stay in the top frame. A shared shortcut editor remaps the in-page commands, refuses Chrome-reserved combinations and conflicts, and stores schema 6 bindings that follow the Chrome profile. The interface now ships English plus Portuguese (Portugal) and Brazilian Portuguese through `_locales`, with an English fallback. A debounced mutation observer prunes history and translation records whose targets a re-render detached. Adds the `contextMenus` permission; no host-permission change, no telemetry, and no extension-originated network requests.
+
 **Distribution:** v1.9.1 is the latest GitHub release: a hardening patch over v1.9.0 with the same GPLv3 package and no behavior changes beyond the fixes above. The v1.9.1 NVDA pass is recorded in [`docs/smoke-test.md`](docs/smoke-test.md) (15/15). The Chrome Web Store remains on v1.8.1 until the v1.9.1 package is uploaded.
 
 **Next:** v1.9.1 is released. v2.0.0 milestone 1 (context menu and frame foundation) is in progress. Release plans are working documents kept locally and are not tracked; this roadmap is the public summary.
@@ -268,13 +270,15 @@ The toolbar already declares `role="toolbar"`, but it was not operable or unders
 
 ## Phase 9 - Platform and reach (v2.0.0) 🚧
 
-**Status:** milestones 1 and 2 are implemented in source. The context menu and
+**Status:** milestones 1–3 are implemented in source. The context menu and
 frame foundation add the `contextMenus` permission, run content scripts in
 every frame, keep all extension UI in the top frame, and route styling commands
 to the frame that owns the selection. The menu respects the global switch and
 the top page's site rule; editable regions and subframe Read Aloud are guarded.
 SPA resilience prunes detached history and translation records, and the shared
 shortcut editor stores validated Alt+Shift bindings with live toolbar labels.
+English, Portuguese (Portugal), and Brazilian Portuguese ship through
+`_locales`, with an English fallback for any untranslated string.
 
 - **Context-menu commands.** A `chrome.contextMenus` submenu for Bold, Highlight, Read Aloud, Contrast, and Spacing, available on a selection or a right-clicked paragraph. Gives discoverability and a keyboard path through the context-menu key.
 - **Frame support.** Enable `all_frames`, keep the UI in the top frame, and coordinate commands with `chrome.runtime` messaging.

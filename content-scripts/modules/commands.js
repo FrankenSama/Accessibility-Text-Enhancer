@@ -38,6 +38,7 @@ import {
 } from './style-defaults.js';
 import { loadOpenDyslexicFonts } from './fonts.js';
 import { captureElementState, pushHistory, redo, undo } from './history.js';
+import { t } from './i18n.js';
 import {
     clearWrapperOverride,
     commandLabel,
@@ -46,6 +47,19 @@ import {
     isCommandApplied,
     resolveScope
 } from './scope.js';
+
+const FONT_LABEL_KEYS = {
+    sans: 'fontSans',
+    serif: 'fontSerif',
+    mono: 'fontMono',
+    opendyslexic: 'fontOpenDyslexic'
+};
+
+const SPACING_LABEL_KEYS = {
+    comfortable: 'spacingComfortable',
+    wcag: 'spacingWcag',
+    custom: 'spacingCustom'
+};
 
 // ==================== COMMAND HANDLING ====================
 
@@ -106,7 +120,9 @@ function closeToolbar() {
     disableReadingAids({ silent: true });
     STATE.savedRange = null;
     removeToolbar();
-    showToast(hadAids ? 'Reading aids off' : 'Toolbar dismissed');
+    showToast(hadAids
+        ? t('readingAidsOff', 'Reading aids off')
+        : t('toolbarDismissed', 'Toolbar dismissed'));
 }
 
 /**
@@ -134,7 +150,7 @@ export function enhanceSelection(command, options = {}) {
 
     const resolved = resolveScope(range, command, options);
     if (resolved.targets.length === 0) {
-        showToast('Nothing to change');
+        showToast(t('commandNothingToChange', 'Nothing to change'));
         return;
     }
 
@@ -212,7 +228,7 @@ export function enhanceSelection(command, options = {}) {
         // A grouped command that changed nothing (for example, every
         // target is already at the size limit) would otherwise be silent.
         if (commandOptions.silent) {
-            showToast('Nothing to change');
+            showToast(t('commandNothingToChange', 'Nothing to change'));
         }
         return;
     }
@@ -268,7 +284,9 @@ function applyCommand(element, command, options = {}) {
 function toggleBold(element, options = {}) {
     const isBold = options.toggleOff ?? isCommandApplied(element, 'bold');
     element.style.setProperty('font-weight', isBold ? 'normal' : 'bold', 'important');
-    notify(options, isBold ? 'Text unbolded' : 'Text bolded');
+    notify(options, isBold
+        ? t('commandTextUnbolded', 'Text unbolded')
+        : t('commandTextBolded', 'Text bolded'));
 }
 
 const HIGHLIGHT_PROPERTIES = COMMAND_PROPERTIES.highlight;
@@ -338,10 +356,10 @@ function toggleHighlight(element, options = {}) {
 
     if (shouldRemove) {
         const message = mode === 'outline'
-            ? 'Outline removed'
+            ? t('commandOutlineRemoved', 'Outline removed')
             : mode === 'underline'
-                ? 'Underline removed'
-                : 'Highlight removed';
+                ? t('commandUnderlineRemoved', 'Underline removed')
+                : t('commandHighlightRemoved', 'Highlight removed');
 
         removeHighlightStyles(element);
         notify(options, message);
@@ -353,8 +371,10 @@ function toggleHighlight(element, options = {}) {
     if (mode) {
         notify(options,
             mode === 'background'
-                ? 'Text highlighted'
-                : mode === 'outline' ? 'Outline applied' : 'Underlined');
+                ? t('commandTextHighlighted', 'Text highlighted')
+                : mode === 'outline'
+                    ? t('commandOutlineApplied', 'Outline applied')
+                    : t('commandUnderlined', 'Underlined'));
         return;
     }
 
@@ -364,10 +384,16 @@ function toggleHighlight(element, options = {}) {
     if (forcedColorsActive()) {
         if (values.style === 'underline') {
             applyUnderlineHighlight(element, 'Highlight');
-            notify(options, 'Underlined (system highlight)');
+            notify(options, t(
+                'commandUnderlinedSystem',
+                'Underlined (system highlight)'
+            ));
         } else {
             applyOutlineHighlight(element, 'Highlight');
-            notify(options, 'Outline applied (system highlight)');
+            notify(options, t(
+                'commandOutlineSystem',
+                'Outline applied (system highlight)'
+            ));
         }
         return;
     }
@@ -391,17 +417,20 @@ function toggleHighlight(element, options = {}) {
 
     if (values.style === 'underline') {
         applyUnderlineHighlight(element, readableLineColor(element, values.line));
-        notify(options, 'Underlined');
+        notify(options, t('commandUnderlined', 'Underlined'));
         return;
     }
 
     if (forceBackground) {
         if (canPaintBackground) {
             applyBackgroundHighlight(element, values.background);
-            notify(options, 'Text highlighted');
+            notify(options, t('commandTextHighlighted', 'Text highlighted'));
         } else {
             applyUnderlineHighlight(element, readableLineColor(element, values.line));
-            notify(options, 'Underlined: the page background hides a fill');
+            notify(options, t(
+                'commandUnderlinedBackgroundHides',
+                'Underlined: the page background hides a fill'
+            ));
         }
         return;
     }
@@ -409,20 +438,23 @@ function toggleHighlight(element, options = {}) {
     if (values.style === 'background') {
         if (canPaintBackground) {
             applyBackgroundHighlight(element, values.background);
-            notify(options, 'Text highlighted');
+            notify(options, t('commandTextHighlighted', 'Text highlighted'));
         } else {
             applyUnderlineHighlight(element, readableLineColor(element, values.line));
-            notify(options, 'Underlined: background would hide the text');
+            notify(options, t(
+                'commandUnderlinedBackgroundWouldHide',
+                'Underlined: background would hide the text'
+            ));
         }
         return;
     }
 
     if (canPaintBackground) {
         applyBackgroundHighlight(element, values.background);
-        notify(options, 'Text highlighted');
+        notify(options, t('commandTextHighlighted', 'Text highlighted'));
     } else {
         applyOutlineHighlight(element, readableLineColor(element, values.line));
-        notify(options, 'Outline applied');
+        notify(options, t('commandOutlineApplied', 'Outline applied'));
     }
 }
 
@@ -438,9 +470,17 @@ function adjustFontSize(element, change, options = {}) {
 
     if (newSize >= CONFIG.fontSizeMin && newSize <= CONFIG.fontSizeMax) {
         element.style.setProperty('font-size', `${newSize}px`, 'important');
-        notify(options, `Font size: ${newSize}px`);
+        notify(options, t(
+            'commandFontSize',
+            'Font size: {size}px',
+            { size: newSize }
+        ));
     } else {
-        notify(options, `Size limit reached (${CONFIG.fontSizeMin}-${CONFIG.fontSizeMax}px)`);
+        notify(options, t(
+            'commandSizeLimit',
+            'Size limit reached ({min}-{max}px)',
+            { min: CONFIG.fontSizeMin, max: CONFIG.fontSizeMax }
+        ));
     }
 }
 
@@ -455,7 +495,7 @@ function toggleFontStyle(element, options = {}) {
     if (isApplied) {
         element.style.removeProperty('font-family');
         element.removeAttribute(CONFIG.fontAttr);
-        notify(options, 'Font reset');
+        notify(options, t('commandFontReset', 'Font reset'));
         return;
     }
 
@@ -465,7 +505,16 @@ function toggleFontStyle(element, options = {}) {
     }
     element.style.setProperty('font-family', fontStackFor(fontFamily), 'important');
     element.setAttribute(CONFIG.fontAttr, fontFamily);
-    notify(options, `Font: ${FONT_LABELS[fontFamily] || FONT_LABELS.sans}`);
+    notify(options, t(
+        'commandFontApplied',
+        'Font: {font}',
+        {
+            font: t(
+                FONT_LABEL_KEYS[fontFamily] || FONT_LABEL_KEYS.sans,
+                FONT_LABELS[fontFamily] || FONT_LABELS.sans
+            )
+        }
+    ));
 }
 
 /**
@@ -497,7 +546,7 @@ function adjustTextSpacing(element, options = {}) {
             element.style.removeProperty(property);
         });
         element.removeAttribute(CONFIG.spacingAttr);
-        notify(options, 'Spacing reset');
+        notify(options, t('commandSpacingReset', 'Spacing reset'));
         return;
     }
 
@@ -519,7 +568,16 @@ function adjustTextSpacing(element, options = {}) {
 
     const preset = STATE.textDefaults.spacingPreset;
     element.setAttribute(CONFIG.spacingAttr, preset);
-    notify(options, `Text spacing: ${SPACING_PRESETS[preset].label}`);
+    notify(options, t(
+        'commandSpacingApplied',
+        'Text spacing: {preset}',
+        {
+            preset: t(
+                SPACING_LABEL_KEYS[preset] || SPACING_LABEL_KEYS.comfortable,
+                SPACING_PRESETS[preset].label
+            )
+        }
+    ));
 }
 
 /**

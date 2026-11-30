@@ -36,6 +36,11 @@ import { initSiteRulesControls } from '../content-scripts/modules/site-rules-ui.
 import { initSettingsSearch } from '../content-scripts/modules/settings-search.js';
 import { initShortcutEditor } from '../content-scripts/modules/shortcut-editor.js';
 import { normalizeShortcutBindings } from '../content-scripts/modules/shortcut-defs.js';
+import { applyTranslations, t, uiLanguage } from '../content-scripts/modules/i18n.js';
+
+applyTranslations(document);
+document.documentElement.lang = uiLanguage();
+document.title = t('optionsTitle', 'Settings — Accessibility Text Enhancer');
 
 const DEFAULTS = {
     darkMode: true,
@@ -51,6 +56,13 @@ const LIMITS = {
     maxRate: CONFIG.maxTtsRate,
     minPitch: CONFIG.minTtsPitch,
     maxPitch: CONFIG.maxTtsPitch
+};
+
+const PRESET_LABEL_KEYS = {
+    comfortable: 'presetComfortable',
+    dyslexia: 'presetDyslexia',
+    'low-vision': 'presetLowVision',
+    focus: 'presetFocus'
 };
 
 const state = {
@@ -104,7 +116,7 @@ function setStatus(message) {
 function savePreferences(values, callback) {
     saveSyncedPreferences(values, (saved) => {
         if (!saved) {
-            setStatus('Could not save settings. Try again.');
+            setStatus(t('optionsSaveFailed', 'Could not save settings. Try again.'));
         }
         if (callback) {
             callback(saved);
@@ -146,7 +158,10 @@ function populateVoiceSelect() {
 
     const automatic = document.createElement('option');
     automatic.value = '';
-    automatic.textContent = 'Automatic (match page language)';
+    automatic.textContent = t(
+        'voiceAutomatic',
+        'Automatic (match page language)'
+    );
     voiceSelect.appendChild(automatic);
 
     voices
@@ -156,7 +171,7 @@ function populateVoiceSelect() {
             const option = document.createElement('option');
             option.value = voice.voiceURI;
             option.textContent = `${voice.name} (${voice.lang})` +
-                (voice.default ? ' — default' : '');
+                (voice.default ? t('voiceDefaultSuffix', ' — default') : '');
             voiceSelect.appendChild(option);
         });
 
@@ -211,7 +226,7 @@ function populateTranslationSelect() {
 
     const placeholder = document.createElement('option');
     placeholder.value = '';
-    placeholder.textContent = 'Choose a language';
+    placeholder.textContent = t('chooseLanguage', 'Choose a language');
     translationSelect.appendChild(placeholder);
 
     TRANSLATION_LANGUAGES.forEach(({ code, name }) => {
@@ -342,7 +357,7 @@ function setupSiteRules() {
  */
 function previewVoice() {
     if (!('speechSynthesis' in window)) {
-        setStatus('Speech is not available in this browser.');
+        setStatus(t('optionsSpeechUnavailable', 'Speech is not available in this browser.'));
         return;
     }
 
@@ -350,7 +365,7 @@ function previewVoice() {
 
     const voice = findSelectedVoice();
     const utterance = new SpeechSynthesisUtterance(
-        'This is a preview of the reading voice.'
+        t('voicePreviewSample', 'This is a preview of the reading voice.')
     );
 
     if (voice) {
@@ -361,21 +376,21 @@ function previewVoice() {
     utterance.pitch = state.ttsPitch;
 
     utterance.onend = () => {
-        setStatus('Preview finished.');
+        setStatus(t('optionsPreviewFinished', 'Preview finished.'));
     };
 
     utterance.onerror = (event) => {
         if (event.error !== 'canceled' && event.error !== 'interrupted') {
-            setStatus('The preview voice could not play.');
+            setStatus(t('optionsPreviewFailed', 'The preview voice could not play.'));
         }
     };
 
     try {
         window.speechSynthesis.speak(utterance);
-        setStatus('Playing voice preview…');
+        setStatus(t('optionsPreviewPlaying', 'Playing voice preview…'));
     } catch (error) {
         console.warn('Voice preview threw:', error);
-        setStatus('The preview voice could not play.');
+        setStatus(t('optionsPreviewFailed', 'The preview voice could not play.'));
     }
 }
 
@@ -402,7 +417,7 @@ function resetReadingSettings() {
     });
 
     syncControls();
-    setStatus('Reading settings reset to defaults.');
+    setStatus(t('optionsReadingResetDone', 'Reading settings reset to defaults.'));
 }
 
 /**
@@ -414,7 +429,7 @@ function exportSettings() {
         chrome.runtime.getManifest().version
     );
     downloadSettingsFile(settings);
-    setStatus('Settings exported.');
+    setStatus(t('optionsSettingsExported', 'Settings exported.'));
 }
 
 /**
@@ -431,12 +446,12 @@ function importFileContents(file) {
             parsed = parseSettingsFile(event.target.result);
         } catch (error) {
             console.warn('Import error:', error);
-            setStatus('That file is not valid settings JSON.');
+            setStatus(t('optionsInvalidJson', 'That file is not valid settings JSON.'));
             return;
         }
 
         if (!parsed) {
-            setStatus('No settings found in that file.');
+            setStatus(t('optionsNoSettingsFound', 'No settings found in that file.'));
             return;
         }
 
@@ -447,7 +462,7 @@ function importFileContents(file) {
         const hasRules = parsed.hasRules;
 
         if (!hasSettings && !hasRules) {
-            setStatus('No settings found in that file.');
+            setStatus(t('optionsNoSettingsFound', 'No settings found in that file.'));
             return;
         }
 
@@ -486,12 +501,12 @@ function importFileContents(file) {
             textControls.sync();
             siteRulesControls.sync();
             shortcutEditor.sync();
-            setStatus('Settings imported.');
+            setStatus(t('optionsSettingsImported', 'Settings imported.'));
         });
     };
 
     reader.onerror = () => {
-        setStatus('Could not read that settings file.');
+        setStatus(t('optionsReadFailed', 'Could not read that settings file.'));
     };
 
     reader.readAsText(file);
@@ -549,7 +564,7 @@ loadSyncedPreferences().then((result) => {
     siteRulesControls.sync();
     shortcutEditor.sync();
 }).catch(() => {
-    setStatus('Could not load settings. Try reopening this page.');
+    setStatus(t('optionsLoadFailed', 'Could not load settings. Try reopening this page.'));
 });
 
 // Keep the page in sync if the same settings are changed from the in-page
@@ -659,8 +674,10 @@ translationSelect.addEventListener('change', () => {
     state.translationTarget = value;
     savePreferences({ translationTarget: value });
     setStatus(value
-        ? `Translation target: ${translationLanguageName(value)}`
-        : 'Translation target cleared.');
+        ? t('translationTargetSet', 'Translation target: {language}', {
+            language: translationLanguageName(value)
+        })
+        : t('translationTargetCleared', 'Translation target cleared.'));
 });
 
 voiceSelect.addEventListener('change', () => {
@@ -678,14 +695,16 @@ readingPresets?.addEventListener('click', (event) => {
     state.textDefaults = normalizeTextDefaults(preset.textDefaults);
     saveTextDefaults(state.textDefaults);
     textControls.sync();
-    setStatus(`Reading preset: ${preset.name} (text styling).`);
+    setStatus(t('optionsPresetApplied', 'Reading preset: {preset} (text styling).', {
+        preset: t(PRESET_LABEL_KEYS[preset.id] || 'presetComfortable', preset.name)
+    }));
 });
 
 rulerSourceSelect.addEventListener('change', () => {
     state.rulerSource = normalizeRulerSource(rulerSourceSelect.value);
     savePreferences({ rulerSource: state.rulerSource });
     const label = rulerSourceSelect.selectedOptions[0]?.textContent || '';
-    setStatus(`Ruler follows: ${label}`);
+    setStatus(t('rulerFollowsSet', 'Ruler follows: {source}', { source: label }));
 });
 
 focusDimInput.addEventListener('input', () => {

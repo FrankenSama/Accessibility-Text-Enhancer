@@ -15,6 +15,7 @@ import {
 } from './style-defaults.js';
 import { isTranslationAvailable } from './translation.js';
 import { showToast } from './toast.js';
+import { t, uiLanguage } from './i18n.js';
 
 let runCommand = () => {};
 let resolveCommandScope = () => null;
@@ -60,24 +61,63 @@ export function configureToolbar(handlers = {}) {
  */
 function textCommandTooltips() {
     const defaults = STATE.textDefaults || {};
-    const font = FONT_LABELS[defaults.fontFamily] || FONT_LABELS.sans;
-    const preset = SPACING_PRESETS[defaults.spacingPreset] ||
-        SPACING_PRESETS.comfortable;
-    const color = HIGHLIGHT_COLORS[defaults.highlightColor] ||
-        HIGHLIGHT_COLORS.yellow;
-    const name = color.label.toLowerCase();
+    const fontValue = defaults.fontFamily in FONT_LABELS
+        ? defaults.fontFamily
+        : 'sans';
+    const presetValue = defaults.spacingPreset in SPACING_PRESETS
+        ? defaults.spacingPreset
+        : 'comfortable';
+    const colorValue = defaults.highlightColor in HIGHLIGHT_COLORS
+        ? defaults.highlightColor
+        : 'yellow';
+    const font = t({
+        sans: 'fontSans',
+        serif: 'fontSerif',
+        mono: 'fontMono',
+        opendyslexic: 'fontOpenDyslexic'
+    }[fontValue], FONT_LABELS[fontValue]);
+    const preset = {
+        label: t({
+            comfortable: 'spacingComfortable',
+            wcag: 'spacingWcag',
+            custom: 'spacingCustom'
+        }[presetValue], SPACING_PRESETS[presetValue].label)
+    };
+    const color = HIGHLIGHT_COLORS[colorValue];
+    const name = t({
+        yellow: 'highlightYellow',
+        green: 'highlightGreen',
+        blue: 'highlightBlue',
+        pink: 'highlightPink',
+        orange: 'highlightOrange'
+    }[colorValue], color.label).toLowerCase();
     const style = defaults.highlightStyle === 'force-background'
-        ? 'forced background'
-        : defaults.highlightStyle;
+        ? t('highlightStyleForceBackground', 'forced background')
+        : t({
+            auto: 'highlightStyleAuto',
+            background: 'highlightStyleBackground',
+            underline: 'highlightStyleUnderline'
+        }[defaults.highlightStyle], defaults.highlightStyle);
     const highlight = defaults.highlightStyle === 'auto'
         ? name
         : `${name} ${style}`;
 
     return {
-        bold: `Bold (${SHORTCUT_LABELS.bold}) · Shift: paragraph`,
-        fontStyle: `Font: ${font} · Shift: selection`,
-        spacing: `Text spacing: ${preset.label} · Shift: selection`,
-        highlight: `Highlight: ${highlight} (${SHORTCUT_LABELS.highlight}) · Shift: paragraph`
+        bold: t('toolbarBoldTooltip', 'Bold ({shortcut}) · Shift: paragraph', {
+            shortcut: SHORTCUT_LABELS.bold
+        }),
+        fontStyle: t('toolbarFontTooltip', 'Font: {font} · Shift: selection', {
+            font
+        }),
+        spacing: t('toolbarSpacingTooltip',
+            'Text spacing: {preset} · Shift: selection', {
+                preset: preset.label
+            }),
+        highlight: t('toolbarHighlightTooltip',
+            'Highlight: {highlight} ({shortcut}) · Shift: paragraph', {
+                highlight,
+                shortcut: SHORTCUT_LABELS.highlight
+            })
     };
 }
 
@@ -114,18 +154,27 @@ export function refreshShortcutTooltips() {
 
     const updates = {
         readAloud: {
-            tooltip: `Read Aloud (${SHORTCUT_LABELS.read}) · Shift: read to the end`,
-            label: `Read Aloud (${SHORTCUT_LABELS.read})`,
+            tooltip: t('toolbarReadTooltip',
+                'Read Aloud ({shortcut}) · Shift: read to the end', {
+                    shortcut: SHORTCUT_LABELS.read
+                }),
+            label: t('toolbarReadLabel', 'Read Aloud ({shortcut})', {
+                shortcut: SHORTCUT_LABELS.read
+            }),
             keyshortcuts: `${SHORTCUT_ARIA.read} ${SHORTCUT_ARIA.continueReading}`
         },
         focusMode: {
-            tooltip: `Focus mode (${SHORTCUT_LABELS.focusMode})`,
-            label: 'Focus mode',
+            tooltip: t('toolbarFocusTooltip', 'Focus mode ({shortcut})', {
+                shortcut: SHORTCUT_LABELS.focusMode
+            }),
+            label: t('toolbarFocusLabel', 'Focus mode'),
             keyshortcuts: SHORTCUT_ARIA.focusMode
         },
         readingRuler: {
-            tooltip: `Reading ruler (${SHORTCUT_LABELS.readingRuler})`,
-            label: 'Reading ruler',
+            tooltip: t('toolbarRulerTooltip', 'Reading ruler ({shortcut})', {
+                shortcut: SHORTCUT_LABELS.readingRuler
+            }),
+            label: t('toolbarRulerLabel', 'Reading ruler'),
             keyshortcuts: SHORTCUT_ARIA.readingRuler
         }
     };
@@ -153,12 +202,13 @@ export function createToolbar() {
 
     const tooltips = textCommandTooltips();
     const translateButton = isTranslationAvailable()
-        ? `<button type="button" data-command="translate" class="icon-btn translate-btn" data-tooltip="Translate selection (${SHORTCUT_LABELS.translate}) · Shift-click: paragraph" data-aria-label="Translate" aria-keyshortcuts="${SHORTCUT_ARIA.translate}" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">文A</button>`
+        ? `<button type="button" data-command="translate" class="icon-btn translate-btn" data-tooltip="${t('toolbarTranslateTooltip', 'Translate selection ({shortcut}) · Shift-click: paragraph', { shortcut: SHORTCUT_LABELS.translate })}" data-aria-label="${t('toolbarTranslateLabel', 'Translate')}" aria-keyshortcuts="${SHORTCUT_ARIA.translate}" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">文A</button>`
         : '';
     const toolbar = document.createElement('div');
     toolbar.id = CONFIG.toolbarId;
     toolbar.setAttribute('role', 'toolbar');
-    toolbar.setAttribute('aria-label', 'Accessibility text enhancement');
+    toolbar.setAttribute('lang', uiLanguage());
+    toolbar.setAttribute('aria-label', t('toolbarAriaLabel', 'Accessibility text enhancement'));
     toolbar.setAttribute('aria-orientation', 'horizontal');
     if (STATE.focusToolbarAriaShortcut) {
         toolbar.setAttribute('aria-keyshortcuts', STATE.focusToolbarAriaShortcut);
@@ -170,35 +220,35 @@ export function createToolbar() {
 
     toolbar.innerHTML = `
         <div class="button-group">
-            <button type="button" data-command="undo" class="history-btn" data-tooltip="Undo (${SHORTCUT_LABELS.undo})" ${STATE.historyIndex < 0 ? 'disabled' : ''}>↶</button>
-            <button type="button" data-command="redo" class="history-btn" data-tooltip="Redo (${SHORTCUT_LABELS.redo})" ${STATE.historyIndex >= STATE.history.length - 1 ? 'disabled' : ''}>↷</button>
+            <button type="button" data-command="undo" class="history-btn" data-tooltip="${t('toolbarUndoTooltip', 'Undo ({shortcut})', { shortcut: SHORTCUT_LABELS.undo })}" ${STATE.historyIndex < 0 ? 'disabled' : ''}>↶</button>
+            <button type="button" data-command="redo" class="history-btn" data-tooltip="${t('toolbarRedoTooltip', 'Redo ({shortcut})', { shortcut: SHORTCUT_LABELS.redo })}" ${STATE.historyIndex >= STATE.history.length - 1 ? 'disabled' : ''}>↷</button>
         </div>
 
         <div class="button-group">
-            <button type="button" data-command="bold" data-tooltip="Bold (${SHORTCUT_LABELS.bold}) · Shift: paragraph">Bold</button>
-            <button type="button" data-command="highlight" data-tooltip="${tooltips.highlight}">Highlight</button>
+            <button type="button" data-command="bold" data-tooltip="${tooltips.bold}">${t('toolbarBoldButton', 'Bold')}</button>
+            <button type="button" data-command="highlight" data-tooltip="${tooltips.highlight}">${t('toolbarHighlightButton', 'Highlight')}</button>
         </div>
 
         <div class="button-group">
-            <button type="button" data-command="sizeDown" class="size-btn" data-tooltip="Decrease Size · Shift: selection">A-</button>
-            <button type="button" data-command="sizeUp" class="size-btn" data-tooltip="Increase Size · Shift: selection">A+</button>
+            <button type="button" data-command="sizeDown" class="size-btn" data-tooltip="${t('toolbarSizeDownTooltip', 'Decrease Size · Shift: selection')}">A-</button>
+            <button type="button" data-command="sizeUp" class="size-btn" data-tooltip="${t('toolbarSizeUpTooltip', 'Increase Size · Shift: selection')}">A+</button>
         </div>
 
         <div class="button-group reading-group">
             <button type="button" data-command="fontStyle" class="icon-btn" data-tooltip="${tooltips.fontStyle}">A</button>
             <button type="button" data-command="spacing" class="icon-btn" data-tooltip="${tooltips.spacing}">↔️</button>
-            <button type="button" data-command="contrast" class="icon-btn" data-tooltip="Fix Contrast · Shift: selection">🎨</button>
-            <button type="button" data-command="focusMode" class="icon-btn aids-btn" data-tooltip="Focus mode (${SHORTCUT_LABELS.focusMode})" data-aria-label="Focus mode" aria-keyshortcuts="${SHORTCUT_ARIA.focusMode}" aria-pressed="false">🎯</button>
-            <button type="button" data-command="readingRuler" class="icon-btn aids-btn" data-tooltip="Reading ruler (${SHORTCUT_LABELS.readingRuler})" data-aria-label="Reading ruler" aria-keyshortcuts="${SHORTCUT_ARIA.readingRuler}" aria-pressed="false">📏</button>
+            <button type="button" data-command="contrast" class="icon-btn" data-tooltip="${t('toolbarContrastTooltip', 'Fix Contrast · Shift: selection')}">🎨</button>
+            <button type="button" data-command="focusMode" class="icon-btn aids-btn" data-tooltip="${t('toolbarFocusTooltip', 'Focus mode ({shortcut})', { shortcut: SHORTCUT_LABELS.focusMode })}" data-aria-label="${t('toolbarFocusLabel', 'Focus mode')}" aria-keyshortcuts="${SHORTCUT_ARIA.focusMode}" aria-pressed="false">🎯</button>
+            <button type="button" data-command="readingRuler" class="icon-btn aids-btn" data-tooltip="${t('toolbarRulerTooltip', 'Reading ruler ({shortcut})', { shortcut: SHORTCUT_LABELS.readingRuler })}" data-aria-label="${t('toolbarRulerLabel', 'Reading ruler')}" aria-keyshortcuts="${SHORTCUT_ARIA.readingRuler}" aria-pressed="false">📏</button>
             ${translateButton}
-            <button type="button" data-command="readAloud" class="icon-btn" data-tooltip="Read Aloud (${SHORTCUT_LABELS.read}) · Shift: read to the end" data-aria-label="Read Aloud (${SHORTCUT_LABELS.read})" aria-keyshortcuts="${SHORTCUT_ARIA.read} ${SHORTCUT_ARIA.continueReading}">🔊</button>
-            <button type="button" data-command="stopReading" class="icon-btn" data-tooltip="Stop Reading" tabindex="-1" hidden>⏹️</button>
+            <button type="button" data-command="readAloud" class="icon-btn" data-tooltip="${t('toolbarReadTooltip', 'Read Aloud ({shortcut}) · Shift: read to the end', { shortcut: SHORTCUT_LABELS.read })}" data-aria-label="${t('toolbarReadLabel', 'Read Aloud ({shortcut})', { shortcut: SHORTCUT_LABELS.read })}" aria-keyshortcuts="${SHORTCUT_ARIA.read} ${SHORTCUT_ARIA.continueReading}">🔊</button>
+            <button type="button" data-command="stopReading" class="icon-btn" data-tooltip="${t('toolbarStopTooltip', 'Stop Reading')}" tabindex="-1" hidden>⏹️</button>
         </div>
 
         <div class="button-group">
-            <button type="button" data-command="settings" class="settings-btn" data-tooltip="Settings">⚙️</button>
-            <button type="button" data-command="toggleTheme" class="settings-btn" data-tooltip="Toggle Theme">${STATE.isDarkMode ? '☀️' : '🌙'}</button>
-            <button type="button" data-command="close" class="settings-btn dismiss-btn" data-tooltip="Dismiss toolbar (Esc)">✕</button>
+            <button type="button" data-command="settings" class="settings-btn" data-tooltip="${t('toolbarSettingsTooltip', 'Settings')}">⚙️</button>
+            <button type="button" data-command="toggleTheme" class="settings-btn" data-tooltip="${t('toolbarThemeTooltip', 'Toggle Theme')}">${STATE.isDarkMode ? '☀️' : '🌙'}</button>
+            <button type="button" data-command="close" class="settings-btn dismiss-btn" data-tooltip="${t('toolbarDismissTooltip', 'Dismiss toolbar (Esc)')}">✕</button>
         </div>
     `;
 
@@ -380,9 +430,20 @@ export function focusToolbarForSelection() {
 
     if (!STATE.savedRange) {
         const hint = STATE.focusToolbarShortcut
-            ? `press ${STATE.focusToolbarShortcut}`
-            : 'use the Focus Toolbar shortcut';
-        showToast(`Select text first, then ${hint}`);
+            ? t(
+                'toolbarFocusShortcutHint',
+                'press {shortcut}',
+                { shortcut: STATE.focusToolbarShortcut }
+            )
+            : t(
+                'toolbarFocusShortcutFallback',
+                'use the Focus Toolbar shortcut'
+            );
+        showToast(t(
+            'toolbarSelectTextFirst',
+            'Select text first, then {hint}',
+            { hint }
+        ));
         return;
     }
 
@@ -401,7 +462,10 @@ export function focusToolbarForSelection() {
         buttons[0].focus({ preventScroll: true });
     }
 
-    showToast('Toolbar focused — use arrow keys');
+    showToast(t(
+        'toolbarFocused',
+        'Toolbar focused — use arrow keys'
+    ));
 }
 
 /**
@@ -548,14 +612,22 @@ export function updateToolbarReadingState() {
     const paused = Boolean(reading && reading.paused);
 
     if (readButton) {
+        const readLabel = t('toolbarReadLabel', 'Read Aloud ({shortcut})', {
+            shortcut: SHORTCUT_LABELS.read
+        });
         const label = reading
-            ? (paused ? 'Resume Reading' : 'Pause Reading')
-            : `Read Aloud (${SHORTCUT_LABELS.read})`;
+            ? (paused
+                ? t('toolbarResumeReading', 'Resume Reading')
+                : t('toolbarPauseReading', 'Pause Reading'))
+            : readLabel;
 
         readButton.textContent = reading ? (paused ? '▶️' : '⏸️') : '🔊';
         readButton.dataset.tooltip = reading
             ? label
-            : `${label} · Shift: read to the end`;
+            : t('toolbarReadTooltip',
+                'Read Aloud ({shortcut}) · Shift: read to the end', {
+                    shortcut: SHORTCUT_LABELS.read
+                });
         readButton.setAttribute('aria-label', label);
         readButton.setAttribute('aria-pressed', reading ? 'true' : 'false');
     }

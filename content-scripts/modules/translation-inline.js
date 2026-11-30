@@ -5,6 +5,7 @@
 import { CONFIG, SHORTCUT_ARIA, SHORTCUT_LABELS, STATE } from './core.js';
 import { getMountNode } from './dom.js';
 import { showToast } from './toast.js';
+import { applyTranslations, t, uiLanguage } from './i18n.js';
 import {
     createToolbar,
     positionToolbar
@@ -96,7 +97,10 @@ export function translateSelection(scope = 'selection') {
         !saved.commonAncestorContainer.isConnected ||
         saved.collapsed ||
         !saved.toString().trim()) {
-        showToast('Select text or a paragraph to translate.');
+        showToast(t(
+            'translationSelectToTranslate',
+            'Select text or a paragraph to translate.'
+        ));
         return;
     }
 
@@ -113,8 +117,14 @@ export function translateSelection(scope = 'selection') {
     const targets = translationTargetsFor(saved, scope);
     if (!targets) {
         showToast(scope === 'block'
-            ? 'Select text within a paragraph to translate.'
-            : 'Select text to translate.');
+            ? t(
+                'translationSelectWithinParagraph',
+                'Select text within a paragraph to translate.'
+            )
+            : t(
+                'translationSelectTextToTranslate',
+                'Select text to translate.'
+            ));
         return;
     }
 
@@ -205,14 +215,20 @@ export function openTranslationLanguage() {
         !saved.commonAncestorContainer.isConnected ||
         saved.collapsed ||
         !saved.toString().trim()) {
-        showToast('Select text or a paragraph to set the translation language.');
+        showToast(t(
+            'translationSelectToSetLanguage',
+            'Select text or a paragraph to set the translation language.'
+        ));
         return;
     }
 
     const retranslation = retranslationTargetsFor(saved);
     const targets = retranslation || translationTargetsFor(saved, 'selection');
     if (!targets) {
-        showToast('Select text to set the translation language.');
+        showToast(t(
+            'translationSelectTextToSetLanguage',
+            'Select text to set the translation language.'
+        ));
         return;
     }
 
@@ -267,7 +283,7 @@ function openBubble(options) {
     bubble.setAttribute('role', 'dialog');
     bubble.setAttribute('aria-modal', 'false');
     bubble.setAttribute('aria-labelledby', 'accessibility-translate-title');
-    bubble.setAttribute('lang', 'en');
+    bubble.setAttribute('lang', uiLanguage());
     bubble.setAttribute('dir', 'ltr');
     bubble.tabIndex = -1;
 
@@ -276,31 +292,37 @@ function openBubble(options) {
     }
 
     bubble.innerHTML = `
-        <h3 id="accessibility-translate-title">Translate</h3>
-        <p class="translation-note">
+        <h3 id="accessibility-translate-title" data-i18n="translationAction">Translate</h3>
+        <p class="translation-note" data-i18n="translationNote">
             Machine translation by Chrome. The text is not uploaded.
         </p>
         <div class="translation-languages">
             <div class="translation-field">
-                <label for="atx-translate-source">From</label>
+                <label for="atx-translate-source" data-i18n="translationFrom">From</label>
                 <select id="atx-translate-source" class="translation-select"></select>
             </div>
-            <button type="button" class="translation-swap" aria-label="Swap languages"
-                data-tooltip="Swap languages">⇄</button>
+            <button type="button" class="translation-swap"
+                aria-label="Swap languages" data-i18n-aria-label="translationSwap"
+                title="Swap languages" data-i18n-title="translationSwap"
+                data-tooltip="Swap languages" data-i18n-tooltip="translationSwap">⇄</button>
             <div class="translation-field">
-                <label for="atx-translate-target">To</label>
+                <label for="atx-translate-target" data-i18n="translationTo">To</label>
                 <select id="atx-translate-target" class="translation-select"></select>
             </div>
         </div>
         <div class="translation-status" role="status" aria-live="polite"></div>
         <div class="translation-error" role="alert" hidden></div>
         <div class="translation-actions">
-            <button type="button" class="translation-submit">Translate</button>
-            <button type="button" class="translation-cancel" hidden>Cancel</button>
+            <button type="button" class="translation-submit"
+                data-i18n="translationAction">Translate</button>
+            <button type="button" class="translation-cancel" hidden
+                data-i18n="cancel">Cancel</button>
         </div>
         <button type="button" class="translation-close"
-            aria-label="Close translation">✕</button>
+            aria-label="Close translation"
+            data-i18n-aria-label="translationClose">✕</button>
     `;
+    applyTranslations(bubble);
 
     bubbleState = {
         bubble,
@@ -364,8 +386,15 @@ function fillSourceSelect(select, detected) {
     const auto = document.createElement('option');
     auto.value = 'auto';
     auto.textContent = detected
-        ? `Auto (${translationLanguageName(detected)})`
-        : 'Choose the source language';
+        ? t(
+            'translationAutoDetected',
+            'Auto ({language})',
+            { language: translationLanguageName(detected) }
+        )
+        : t(
+            'translationChooseSource',
+            'Choose the source language'
+        );
     select.appendChild(auto);
 
     TRANSLATION_LANGUAGES.forEach(({ code, name }) => {
@@ -438,7 +467,10 @@ function swapLanguages() {
     const target = normalizeTranslationTarget(state.targetSelect.value);
 
     if (!source) {
-        showBubbleError('Choose the source language before swapping.', false);
+        showBubbleError(t(
+            'translationChooseSourceBeforeSwap',
+            'Choose the source language before swapping.'
+        ), false);
         return;
     }
 
@@ -451,10 +483,14 @@ function swapLanguages() {
     state.sourceMode = target;
     state.sourceSelect.value = target;
     state.targetSelect.value = source;
-    setStatus(
-        `Swapped to ${translationLanguageName(target)} from ` +
-        `${translationLanguageName(source)}.`
-    );
+    setStatus(t(
+        'translationSwapped',
+        'Swapped to {target} from {source}.',
+        {
+            target: translationLanguageName(target),
+            source: translationLanguageName(source)
+        }
+    ));
 }
 
 /**
@@ -476,10 +512,13 @@ function requestTranslation() {
     const target = normalizeTranslationTarget(state.targetSelect.value);
 
     hideBubbleError();
-    state.submit.textContent = 'Translate';
+    state.submit.textContent = t('translationAction', 'Translate');
 
     if (!source) {
-        showBubbleError('Choose the source language to translate.', false);
+        showBubbleError(t(
+            'translationChooseSourceToTranslate',
+            'Choose the source language to translate.'
+        ), false);
         return;
     }
 
@@ -509,7 +548,7 @@ function requestTranslation() {
     state.submit.hidden = true;
     state.cancel.hidden = false;
     setBusy(true);
-    setStatus('Preparing language pack…');
+    setStatus(t('translationPreparingPack', 'Preparing language pack…'));
     positionTranslationBubble();
 
     translateGroup(state, source, target, createController, requestController)
@@ -567,7 +606,11 @@ async function translateGroup(
         }
 
         if (total > 1) {
-            setStatus(`Translating paragraph ${index + 1} of ${total}…`);
+            setStatus(t(
+                'translationParagraphProgress',
+                'Translating paragraph {index} of {total}…',
+                { index: index + 1, total }
+            ));
         }
 
         const result = await service.translate({
@@ -588,7 +631,11 @@ async function translateGroup(
                     return;
                 }
                 lastProgressBucket = bucket;
-                setStatus(`Preparing language pack… ${percent}%`);
+                setStatus(t(
+                    'translationPreparingPackPercent',
+                    'Preparing language pack… {percent}%',
+                    { percent }
+                ));
             },
             onReady() {
                 if (bubbleState !== state ||
@@ -597,7 +644,7 @@ async function translateGroup(
                 }
                 state.creating = false;
                 if (total === 1) {
-                    setStatus('Translating…');
+                    setStatus(t('translationTranslating', 'Translating…'));
                 }
             }
         });
@@ -606,7 +653,15 @@ async function translateGroup(
             return {
                 ...result,
                 message: total > 1 && result.message
-                    ? `Paragraph ${index + 1} of ${total}: ${result.message}`
+                    ? t(
+                        'translationParagraphError',
+                        'Paragraph {index} of {total}: {message}',
+                        {
+                            index: index + 1,
+                            total,
+                            message: result.message
+                        }
+                    )
                     : result.message
             };
         }
@@ -682,10 +737,16 @@ function finishRequest(result) {
             const name = translationLanguageName(result.results[0].target);
             showToast(
                 applied > 1
-                    ? `Translated ${applied} paragraphs to ${name}. ` +
-                        'Undo restores them together.'
-                    : `Translated to ${name}. ` +
-                        'Press Alt+Shift+G again or Undo to restore.'
+                    ? t(
+                        'translationAppliedMany',
+                        'Translated {count} paragraphs to {language}. Undo restores them together.',
+                        { count: applied, language: name }
+                    )
+                    : t(
+                        'translationAppliedOne',
+                        'Translated to {language}. Press Alt+Shift+G again or Undo to restore.',
+                        { language: name }
+                    )
             );
         }
         return;
@@ -697,7 +758,9 @@ function finishRequest(result) {
     }
 
     state.submit.hidden = false;
-    state.submit.textContent = result.retry ? 'Try again' : 'Translate';
+    state.submit.textContent = result.retry
+        ? t('translationTryAgain', 'Try again')
+        : t('translationAction', 'Translate');
     showBubbleError(result.message, Boolean(result.retry));
     positionTranslationBubble();
 }
@@ -712,7 +775,7 @@ function cancelTranslation() {
 
     abortCurrent();
     closeTranslationBubble();
-    showToast('Translation cancelled');
+    showToast(t('translationCancelled', 'Translation cancelled'));
 }
 
 /**
@@ -737,7 +800,9 @@ function showBubbleError(message, retry) {
     bubbleState.error.hidden = false;
     bubbleState.languages.hidden = false;
     bubbleState.submit.hidden = false;
-    bubbleState.submit.textContent = retry ? 'Try again' : 'Translate';
+    bubbleState.submit.textContent = retry
+        ? t('translationTryAgain', 'Try again')
+        : t('translationAction', 'Translate');
     if (retry) {
         bubbleState.submit.focus({ preventScroll: true });
     }
@@ -883,13 +948,28 @@ export function syncTranslationButton() {
     if (translated) {
         button.textContent = '↺';
         button.dataset.tooltip = wrappers.length > 1
-            ? `Restore ${wrappers.length} translations (${SHORTCUT_LABELS.translate})`
-            : `Show original (${SHORTCUT_LABELS.translate})`;
+            ? t(
+                'translationRestoreManyTooltip',
+                'Restore {count} translations ({shortcut})',
+                {
+                    count: wrappers.length,
+                    shortcut: SHORTCUT_LABELS.translate
+                }
+            )
+            : t(
+                'translationShowOriginalTooltip',
+                'Show original ({shortcut})',
+                { shortcut: SHORTCUT_LABELS.translate }
+            );
         button.setAttribute(
             'aria-label',
             wrappers.length > 1
-                ? `Restore ${wrappers.length} translations`
-                : 'Show original'
+                ? t(
+                    'translationRestoreMany',
+                    'Restore {count} translations',
+                    { count: wrappers.length }
+                )
+                : t('translationShowOriginal', 'Show original')
         );
         button.setAttribute('aria-pressed', 'true');
         button.removeAttribute('aria-haspopup');
@@ -898,19 +978,27 @@ export function syncTranslationButton() {
     }
 
     button.textContent = '文A';
-    button.setAttribute('aria-label', 'Translate');
+    button.setAttribute(
+        'aria-label',
+        t('translationAction', 'Translate')
+    );
     button.setAttribute('aria-pressed', 'false');
 
     if (target) {
         const name = translationLanguageName(target);
-        button.dataset.tooltip =
-            `Translate to ${name} (${SHORTCUT_LABELS.translate}) · ` +
-            'Shift-click: paragraph';
+        button.dataset.tooltip = t(
+            'translationTooltipTarget',
+            'Translate to {language} ({shortcut}) · Shift-click: paragraph',
+            { language: name, shortcut: SHORTCUT_LABELS.translate }
+        );
         button.removeAttribute('aria-haspopup');
         button.removeAttribute('aria-expanded');
     } else {
-        button.dataset.tooltip =
-            `Translate (${SHORTCUT_LABELS.translate}) · Choose a language`;
+        button.dataset.tooltip = t(
+            'translationTooltipChoose',
+            'Translate ({shortcut}) · Choose a language',
+            { shortcut: SHORTCUT_LABELS.translate }
+        );
         button.setAttribute('aria-haspopup', 'dialog');
         if (bubbleState) {
             button.setAttribute('aria-expanded', 'true');

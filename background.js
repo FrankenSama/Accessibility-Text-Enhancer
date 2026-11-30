@@ -8,14 +8,29 @@ const CONTEXT_MENU_ROOT = 'atx-root';
 const CONTEXT_MENU_PATTERNS = ['http://*/*', 'https://*/*'];
 const CONTEXT_MENU_CONTEXTS = ['page', 'selection', 'link'];
 const CONTEXT_MENU_ITEMS = [
-    { id: 'atx-bold', title: 'Bold', command: 'bold' },
-    { id: 'atx-highlight', title: 'Highlight', command: 'highlight' },
-    { id: 'atx-read', title: 'Read Aloud', command: 'readAloud' },
-    { id: 'atx-contrast', title: 'Fix Contrast', command: 'contrast' },
-    { id: 'atx-spacing', title: 'Text Spacing', command: 'spacing' }
+    { id: 'atx-bold', titleKey: 'contextMenuBold', title: 'Bold', command: 'bold' },
+    { id: 'atx-highlight', titleKey: 'contextMenuHighlight', title: 'Highlight', command: 'highlight' },
+    { id: 'atx-read', titleKey: 'contextMenuReadAloud', title: 'Read Aloud', command: 'readAloud' },
+    { id: 'atx-contrast', titleKey: 'contextMenuContrast', title: 'Fix Contrast', command: 'contrast' },
+    { id: 'atx-spacing', titleKey: 'contextMenuSpacing', title: 'Text Spacing', command: 'spacing' }
 ];
 
 let contextMenusCreated = false;
+
+/**
+ * Read a localized message with an English fallback. The service worker
+ * cannot import the content i18n module, so keep this tiny helper local.
+ * @param {string} key
+ * @param {string} fallback
+ * @returns {string}
+ */
+function menuText(key, fallback) {
+    try {
+        return chrome.i18n.getMessage(key) || fallback;
+    } catch (error) {
+        return fallback;
+    }
+}
 
 /**
  * Create the context-menu tree once per service-worker lifetime. Recreating it
@@ -34,7 +49,7 @@ function ensureContextMenus() {
 
         chrome.contextMenus.create({
             id: CONTEXT_MENU_ROOT,
-            title: 'Accessibility Text Enhancer',
+            title: menuText('contextMenuTitle', 'Accessibility Text Enhancer'),
             contexts: CONTEXT_MENU_CONTEXTS,
             documentUrlPatterns: CONTEXT_MENU_PATTERNS
         }, () => void chrome.runtime.lastError);
@@ -43,7 +58,7 @@ function ensureContextMenus() {
             chrome.contextMenus.create({
                 id: item.id,
                 parentId: CONTEXT_MENU_ROOT,
-                title: item.title,
+                title: menuText(item.titleKey, item.title),
                 contexts: CONTEXT_MENU_CONTEXTS,
                 documentUrlPatterns: CONTEXT_MENU_PATTERNS
             }, () => void chrome.runtime.lastError);

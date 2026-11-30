@@ -1,6 +1,7 @@
 // Toast wording shared by commands that report their scope.
 
 import { showToast } from './toast.js';
+import { t } from './i18n.js';
 
 /**
  * Describe the applied scope in a toast message.
@@ -9,10 +10,10 @@ import { showToast } from './toast.js';
  */
 function scopeSuffix(options) {
     if (options.scope === 'block') {
-        return ' (paragraph)';
+        return t('feedbackParagraphSuffix', ' (paragraph)');
     }
     if (options.scope === 'selection') {
-        return ' (selection)';
+        return t('feedbackSelectionSuffix', ' (selection)');
     }
     return '';
 }

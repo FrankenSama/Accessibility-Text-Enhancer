@@ -37,6 +37,7 @@ import { initSiteRulesControls } from './site-rules-ui.js';
 import { initSettingsSearch } from './settings-search.js';
 import { initShortcutEditor } from './shortcut-editor.js';
 import { normalizeShortcutBindings } from './shortcut-defs.js';
+import { applyTranslations, t, uiLanguage } from './i18n.js';
 import { closeTranslationBubble } from './translation-inline.js';
 import {
     normalizeStoredTranslationTarget,
@@ -50,6 +51,13 @@ let textStylingControls = null;
 let siteRulesControls = null;
 let settingsSearch = null;
 let shortcutEditor = null;
+
+const PRESET_LABEL_KEYS = {
+    comfortable: 'presetComfortable',
+    dyslexia: 'presetDyslexia',
+    'low-vision': 'presetLowVision',
+    focus: 'presetFocus'
+};
 
 // ==================== SETTINGS PANEL ====================
 
@@ -73,6 +81,7 @@ export function showSettingsPanel() {
     panel.id = CONFIG.settingsPanelId;
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('lang', uiLanguage());
     panel.setAttribute('aria-labelledby', 'accessibility-settings-title');
 
     if (!STATE.isDarkMode) {
@@ -80,42 +89,43 @@ export function showSettingsPanel() {
     }
 
     panel.innerHTML = `
-        <h3 id="accessibility-settings-title">Accessibility Settings</h3>
+        <h3 id="accessibility-settings-title" data-i18n="settingsTitle">Accessibility Settings</h3>
 
         <div class="settings-search" role="search">
-            <label for="atx-settings-search">Search settings</label>
+            <label for="atx-settings-search" data-i18n="settingsSearchLabel">Search settings</label>
             <div class="settings-search-row">
                 <input type="search" id="atx-settings-search"
                     class="settings-search-input" autocomplete="off"
                     spellcheck="false">
                 <button type="button" id="atx-settings-search-clear"
-                    class="settings-search-clear" hidden>Clear</button>
+                    class="settings-search-clear" hidden
+                    data-i18n="settingsSearchClear">Clear</button>
             </div>
             <p id="atx-settings-search-status" class="settings-search-status"
                 role="status" aria-live="polite"></p>
         </div>
 
         <div class="setting-item text-styling-settings">
-            <h4>Text styling</h4>
-            <p class="setting-help">
+            <h4 data-i18n="textStylingHeading">Text styling</h4>
+            <p class="setting-help" data-i18n="settingsTextStylingHint">
                 These choices apply to the next font, spacing, or highlight
                 command.
             </p>
 
             <div class="setting-field">
-                <label for="atx-text-font">Font</label>
+                <label for="atx-text-font" data-i18n="fontLabel">Font</label>
                 <select id="atx-text-font" class="setting-select"></select>
             </div>
 
             <div class="setting-field">
-                <label for="atx-text-spacing-preset">Spacing preset</label>
+                <label for="atx-text-spacing-preset" data-i18n="spacingPresetLabel">Spacing preset</label>
                 <select id="atx-text-spacing-preset" class="setting-select"></select>
             </div>
 
             <div id="atx-custom-spacing" class="custom-spacing" hidden>
                 <div class="setting-field">
                     <label for="atx-text-letter-spacing">
-                        Letter spacing
+                        <span data-i18n="letterSpacingLabel">Letter spacing</span>
                         <output id="atx-text-letter-spacing-value"
                             for="atx-text-letter-spacing">0.125em</output>
                     </label>
@@ -124,7 +134,7 @@ export function showSettingsPanel() {
 
                 <div class="setting-field">
                     <label for="atx-text-word-spacing">
-                        Word spacing
+                        <span data-i18n="wordSpacingLabel">Word spacing</span>
                         <output id="atx-text-word-spacing-value"
                             for="atx-text-word-spacing">0.25em</output>
                     </label>
@@ -133,7 +143,7 @@ export function showSettingsPanel() {
 
                 <div class="setting-field">
                     <label for="atx-text-line-height">
-                        Line height
+                        <span data-i18n="lineHeightLabel">Line height</span>
                         <output id="atx-text-line-height-value"
                             for="atx-text-line-height">1.5</output>
                     </label>
@@ -142,7 +152,7 @@ export function showSettingsPanel() {
 
                 <div class="setting-field">
                     <label for="atx-text-paragraph-spacing">
-                        Paragraph spacing
+                        <span data-i18n="paragraphSpacingLabel">Paragraph spacing</span>
                         <output id="atx-text-paragraph-spacing-value"
                             for="atx-text-paragraph-spacing">1em</output>
                     </label>
@@ -151,7 +161,7 @@ export function showSettingsPanel() {
             </div>
 
             <div class="setting-field">
-                <label for="atx-text-highlight-color">Highlight colour</label>
+                <label for="atx-text-highlight-color" data-i18n="highlightColourLabel">Highlight colour</label>
                 <div class="color-control">
                     <span id="atx-text-highlight-swatch" class="swatch"
                         aria-hidden="true"></span>
@@ -160,9 +170,9 @@ export function showSettingsPanel() {
             </div>
 
             <div class="setting-field">
-                <label for="atx-text-highlight-style">Highlight style</label>
+                <label for="atx-text-highlight-style" data-i18n="highlightStyleLabel">Highlight style</label>
                 <select id="atx-text-highlight-style" class="setting-select"></select>
-                <p class="setting-help">
+                <p class="setting-help" data-i18n="highlightStyleHint">
                     Auto paints a background when the text stays readable and
                     outlines it otherwise. Background falls back to an
                     underline rather than hiding the text. Force background
@@ -172,22 +182,22 @@ export function showSettingsPanel() {
             </div>
 
             <div class="preview-field">
-                <p class="preview-label">Preview</p>
+                <p class="preview-label" data-i18n="previewLabel">Preview</p>
                 <div id="atx-text-preview" class="text-preview" aria-hidden="true">
-                    <p>The quick brown fox jumps over the lazy dog.</p>
+                    <p data-i18n="previewSentence">The quick brown fox jumps over the lazy dog.</p>
                 </div>
             </div>
 
             <button type="button" id="atx-reset-text-styling"
-                class="action-btn reset-btn">
+                class="action-btn reset-btn" data-i18n="resetTextStyling">
                 Reset text styling
             </button>
         </div>
 
         <div class="setting-item reading-settings">
-            <h4>Reading aloud</h4>
+            <h4 data-i18n="readingHeading">Reading aloud</h4>
 
-            <p class="setting-help">
+            <p class="setting-help" data-i18n="settingsReadingPresetHint" data-i18n-html="true">
                 <strong>Presets</strong> set the text styling and reading aids
                 used next. They do not change the current page on their own.
             </p>
@@ -195,22 +205,25 @@ export function showSettingsPanel() {
                 ${READING_PRESETS.map((preset) => `
                     <button type="button" class="action-btn preset-btn"
                         data-preset="${preset.id}"
-                        title="${preset.description}">${preset.name}</button>
+                        title="${t(preset.descriptionKey, preset.description)}">${t(
+                            PRESET_LABEL_KEYS[preset.id] || 'presetComfortable',
+                            preset.name
+                        )}</button>
                 `).join('')}
             </div>
 
             <div class="setting-field">
-                <label for="atx-ruler-source">Ruler follows</label>
+                <label for="atx-ruler-source" data-i18n="rulerFollowsLabel">Ruler follows</label>
                 <select id="atx-ruler-source" class="setting-select">
-                    <option value="both">Pointer and caret</option>
-                    <option value="pointer">Pointer</option>
-                    <option value="caret">Caret</option>
+                    <option value="both" data-i18n="rulerBoth">Pointer and caret</option>
+                    <option value="pointer" data-i18n="rulerPointer">Pointer</option>
+                    <option value="caret" data-i18n="rulerCaret">Caret</option>
                 </select>
             </div>
 
             <div class="setting-field">
                 <label for="atx-focus-dim">
-                    Focus dim
+                    <span data-i18n="focusDimLabel">Focus dim</span>
                     <output id="atx-focus-dim-value" for="atx-focus-dim">${STATE.focusDim}%</output>
                 </label>
                 <input type="range" id="atx-focus-dim"
@@ -218,19 +231,19 @@ export function showSettingsPanel() {
                     step="5" value="${STATE.focusDim}">
             </div>
 
-            <p class="setting-help">
+            <p class="setting-help" data-i18n="settingsTextStylingHint">
                 These choices apply to the next font, spacing, or highlight
                 command.
             </p>
 
             <div class="setting-field">
-                <label for="tts-voice">Voice</label>
+                <label for="tts-voice" data-i18n="voiceLabel">Voice</label>
                 <select id="tts-voice" class="setting-select"></select>
             </div>
 
             <div class="setting-field">
                 <label for="tts-rate">
-                    Speed
+                    <span data-i18n="speedLabel">Speed</span>
                     <output id="tts-rate-value" for="tts-rate">${STATE.ttsRate.toFixed(1)}</output>
                 </label>
                 <input type="range" id="tts-rate"
@@ -240,7 +253,7 @@ export function showSettingsPanel() {
 
             <div class="setting-field">
                 <label for="tts-pitch">
-                    Pitch
+                    <span data-i18n="pitchLabel">Pitch</span>
                     <output id="tts-pitch-value" for="tts-pitch">${STATE.ttsPitch.toFixed(1)}</output>
                 </label>
                 <input type="range" id="tts-pitch"
@@ -249,89 +262,96 @@ export function showSettingsPanel() {
             </div>
 
             <div class="setting-actions">
-                <button type="button" id="preview-voice" class="action-btn preview-btn">
+                <button type="button" id="preview-voice" class="action-btn preview-btn"
+                    data-i18n="previewVoice">
                     Preview voice
                 </button>
-                <button type="button" id="reset-reading" class="action-btn reset-btn">
+                <button type="button" id="reset-reading" class="action-btn reset-btn"
+                    data-i18n="settingsResetReading">
                     Reset to defaults
                 </button>
             </div>
         </div>
 
         <div class="setting-item translation-settings">
-            <h4>Translation</h4>
-            <p class="setting-help">
+            <h4 data-i18n="translationHeading">Translation</h4>
+            <p class="setting-help" data-i18n="settingsTranslationHint">
                 The target language for the Translate button. The source is
                 detected from the page.
             </p>
             <div class="setting-field">
-                <label for="atx-translation-target">Target language</label>
+                <label for="atx-translation-target" data-i18n="targetLanguageLabel">Target language</label>
                 <select id="atx-translation-target" class="setting-select"></select>
             </div>
         </div>
 
         <div class="setting-item shortcut-settings">
-            <h4>Keyboard shortcuts</h4>
-            <p class="setting-help">
+            <h4 data-i18n="shortcutsHeading">Keyboard shortcuts</h4>
+            <p class="setting-help" data-i18n="shortcutsHint">
                 Select a shortcut, then press Alt+Shift (Option+Shift on macOS)
                 with a letter or an arrow key. Backspace or Delete resets one
                 command; Escape cancels.
             </p>
             <div id="atx-shortcut-list" class="shortcut-list"
-                role="group" aria-label="In-page keyboard shortcuts"></div>
+                role="group" aria-label="In-page keyboard shortcuts"
+                data-i18n-aria-label="shortcutsGroupAria"></div>
             <button type="button" id="atx-reset-shortcuts"
-                class="action-btn reset-btn">
+                class="action-btn reset-btn" data-i18n="resetShortcuts">
                 Reset all shortcuts
             </button>
-            <p class="setting-help">
+            <p class="setting-help" data-i18n="settingsShortcutsManagerHint">
                 Focus Toolbar and the global commands are changed at
                 chrome://extensions/shortcuts.
             </p>
         </div>
 
         <div class="setting-item site-rules-settings">
-            <h4>Site rules</h4>
-            <p class="setting-help">
+            <h4 data-i18n="siteRulesHeading">Site rules</h4>
+            <p class="setting-help" data-i18n="settingsSiteRulesHint">
                 A site rule keeps the extension always on or off for one site,
                 and wins over the global switch. The global switch and the
                 rule for the current site are in the extension popup.
             </p>
             <p id="atx-site-rule-count" class="setting-help"></p>
             <ul id="atx-site-rule-list" class="setting-rule-list"></ul>
-            <p id="atx-site-rule-empty" class="setting-help">No site rules yet.</p>
+            <p id="atx-site-rule-empty" class="setting-help" data-i18n="noSiteRules">No site rules yet.</p>
             <button type="button" id="atx-clear-site-rules"
-                class="action-btn reset-btn">
+                class="action-btn reset-btn" data-i18n="clearSiteRules">
                 Clear all site rules
             </button>
         </div>
 
         <div class="setting-item page-reset">
-            <h4>Page</h4>
-            <p class="setting-help">
+            <h4 data-i18n="pageHeading">Page</h4>
+            <p class="setting-help" data-i18n="pageResetHint">
                 Remove every change this extension made to the current page,
                 including the undo history.
             </p>
-            <button type="button" id="reset-page" class="action-btn reset-btn">
+            <button type="button" id="reset-page" class="action-btn reset-btn"
+                data-i18n="resetPageChanges">
                 Reset page changes
             </button>
         </div>
 
         <div class="setting-item">
-            <button type="button" id="export-settings" class="action-btn export-btn">
+            <button type="button" id="export-settings" class="action-btn export-btn"
+                data-i18n="exportSettings">
                 Export Settings
             </button>
         </div>
 
         <div class="setting-item">
-            <button type="button" id="import-settings" class="action-btn import-btn">
+            <button type="button" id="import-settings" class="action-btn import-btn"
+                data-i18n="importSettings">
                 Import Settings
             </button>
         </div>
 
-        <button type="button" class="close-btn">Close</button>
+        <button type="button" class="close-btn" data-i18n="close">Close</button>
     `;
 
     getMountNode().appendChild(panel);
+    applyTranslations(panel);
 
     settingsSearch = initSettingsSearch({
         root: panel,
@@ -423,7 +443,7 @@ function savePanelTextDefaults(values) {
             syncTextStylingControls();
         }).catch(() => {});
 
-        showToast('Could not save text styling', { error: true });
+        showToast(t('textStylingSaveFailed', 'Could not save text styling'), { error: true });
     });
 }
 
@@ -480,7 +500,7 @@ function savePanelSiteRules(rules, message) {
         if (!saved) {
             STATE.siteRules = previous;
             siteRulesControls?.sync();
-            showToast('Could not save site rules', { error: true });
+            showToast(t('siteRulesSaveFailed', 'Could not save site rules'), { error: true });
             return;
         }
         showToast(message);
@@ -517,7 +537,7 @@ function setupReadingSettings(panel) {
             saveSyncedPreferences({ rulerSource: STATE.rulerSource });
             applyReadingAidSettings();
             const label = rulerSelect.selectedOptions[0]?.textContent || '';
-            showToast(`Ruler follows: ${label}`);
+            showToast(t('rulerFollowsSet', 'Ruler follows: {source}', { source: label }));
         });
     }
 
@@ -607,7 +627,7 @@ function applyReadingPreset(id) {
 
     refreshTextCommandLabels();
     syncTextStylingControls();
-    showToast(`Reading preset: ${preset.name}`);
+    showToast(t('readingPresetApplied', 'Reading preset: {preset}', { preset: t(PRESET_LABEL_KEYS[preset.id] || 'presetComfortable', preset.name) }));
 }
 
 /**
@@ -622,7 +642,7 @@ function setupPageReset(panel) {
 
     const disarm = () => {
         armed = false;
-        button.textContent = 'Reset page changes';
+        button.textContent = t('resetPageChanges', 'Reset page changes');
         button.classList.remove('armed');
         if (timer) {
             clearTimeout(timer);
@@ -632,15 +652,15 @@ function setupPageReset(panel) {
 
     button.addEventListener('click', () => {
         if (!hasPageChanges()) {
-            showToast('Nothing to reset');
+            showToast(t('nothingToReset', 'Nothing to reset'));
             return;
         }
 
         if (!armed) {
             armed = true;
-            button.textContent = 'Confirm reset';
+            button.textContent = t('pageResetConfirm', 'Confirm reset');
             button.classList.add('armed');
-            showToast('Press Reset page changes again to confirm');
+            showToast(t('pageResetPrompt', 'Press Reset page changes again to confirm'));
             timer = setTimeout(disarm, 5000);
             return;
         }
@@ -667,7 +687,7 @@ function setupTranslationSettings(panel) {
     select.textContent = '';
     const placeholder = document.createElement('option');
     placeholder.value = '';
-    placeholder.textContent = 'Choose a language';
+    placeholder.textContent = t('chooseLanguage', 'Choose a language');
     select.appendChild(placeholder);
 
     TRANSLATION_LANGUAGES.forEach(({ code, name }) => {
@@ -683,8 +703,10 @@ function setupTranslationSettings(panel) {
         STATE.translationTarget = value;
         saveSyncedPreferences({ translationTarget: value });
         showToast(value
-            ? `Translation target: ${translationLanguageName(value)}`
-            : 'Translation target cleared');
+            ? t('translationTargetSet', 'Translation target: {language}', {
+                language: translationLanguageName(value)
+            })
+            : t('translationTargetCleared', 'Translation target cleared'));
     });
 }
 
@@ -746,12 +768,12 @@ export function syncReadingSettingsControls() {
  */
 function previewReadingVoice() {
     if (!('speechSynthesis' in window)) {
-        showToast('Speech is not available in this browser', { error: true });
+        showToast(t('speechUnavailable', 'Speech is not available in this browser'), { error: true });
         return;
     }
 
     if (STATE.speech) {
-        showToast('Stop reading before previewing a voice');
+        showToast(t('stopReadingBeforePreview', 'Stop reading before previewing a voice'));
         return;
     }
 
@@ -759,7 +781,7 @@ function previewReadingVoice() {
 
     const voice = pickReadingVoice();
     const utterance = new SpeechSynthesisUtterance(
-        'This is a preview of the reading voice.'
+        t('voicePreviewSample', 'This is a preview of the reading voice.')
     );
 
     if (voice) {
@@ -771,7 +793,7 @@ function previewReadingVoice() {
 
     utterance.onerror = (event) => {
         if (event.error !== 'canceled' && event.error !== 'interrupted') {
-            showToast('Voice preview could not play', { error: true });
+            showToast(t('voicePreviewFailed', 'Voice preview could not play'), { error: true });
         }
     };
 
@@ -779,7 +801,7 @@ function previewReadingVoice() {
         window.speechSynthesis.speak(utterance);
     } catch (error) {
         console.warn('Voice preview threw:', error);
-        showToast('Voice preview could not play', { error: true });
+        showToast(t('voicePreviewFailed', 'Voice preview could not play'), { error: true });
     }
 }
 
@@ -811,7 +833,7 @@ function resetReadingSettings() {
 
     populateVoiceSelect();
     syncReadingSettingsControls();
-    showToast('Reading settings reset to defaults');
+    showToast(t('readingResetDone', 'Reading settings reset to defaults'));
 }
 
 /**
@@ -853,7 +875,7 @@ function exportSettings() {
         chrome.runtime.getManifest().version
     );
     downloadSettingsFile(settings);
-    showToast('Settings exported');
+    showToast(t('settingsExported', 'Settings exported'));
 }
 
 /**
@@ -876,7 +898,7 @@ function importSettings() {
                 const parsed = parseSettingsFile(loadEvent.target.result);
 
                 if (!parsed) {
-                    showToast('No settings found in file', { error: true });
+                    showToast(t('settingsImportEmpty', 'No settings found in file'), { error: true });
                     return;
                 }
 
@@ -887,7 +909,7 @@ function importSettings() {
                 const hasRules = parsed.hasRules;
 
                 if (!hasSettings && !hasRules) {
-                    showToast('No settings found in file', { error: true });
+                    showToast(t('settingsImportEmpty', 'No settings found in file'), { error: true });
                     return;
                 }
 
@@ -921,15 +943,15 @@ function importSettings() {
                 syncReadingSettingsControls();
                 syncShortcutEditor();
                 refreshShortcutTooltips();
-                showToast('Settings imported successfully');
+                showToast(t('settingsImportSuccess', 'Settings imported successfully'));
                 removeSettingsPanel();
             } catch (error) {
-                showToast('Error importing settings', { error: true });
+                showToast(t('settingsImportError', 'Error importing settings'), { error: true });
                 console.error('Import error:', error);
             }
         };
         reader.onerror = () => {
-            showToast('Error reading settings file', { error: true });
+            showToast(t('settingsImportReadError', 'Error reading settings file'), { error: true });
         };
         reader.readAsText(file);
     });
@@ -946,5 +968,8 @@ export function toggleToolbarTheme() {
     applyTheme();
     // The preview's contrast fallback depends on the panel's text colour.
     syncTextStylingControls();
-    showToast(`${STATE.isDarkMode ? 'Dark' : 'Light'} mode activated`);
+    showToast(t(
+        STATE.isDarkMode ? 'darkModeActivated' : 'lightModeActivated',
+        STATE.isDarkMode ? 'Dark mode activated' : 'Light mode activated'
+    ));
 }

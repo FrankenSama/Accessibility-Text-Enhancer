@@ -1,6 +1,8 @@
 // Configurable in-page shortcuts: definitions, normalization, validation, and
 // key matching. Kept free of DOM and chrome APIs so both surfaces share it.
 
+import { t } from './i18n.js';
+
 const IS_MAC = (() => {
     try {
         return /mac/i.test(navigator.userAgentData?.platform || navigator.platform || '');
@@ -10,19 +12,31 @@ const IS_MAC = (() => {
 })();
 
 export const SHORTCUT_COMMANDS = Object.freeze([
-    Object.freeze({ id: 'bold', label: 'Bold', defaultBinding: 'Alt+Shift+KeyB' }),
-    Object.freeze({ id: 'highlight', label: 'Highlight', defaultBinding: 'Alt+Shift+KeyH' }),
-    Object.freeze({ id: 'read', label: 'Read Aloud', defaultBinding: 'Alt+Shift+KeyR' }),
-    Object.freeze({ id: 'continueReading', label: 'Continue Reading', defaultBinding: 'Alt+Shift+KeyC' }),
-    Object.freeze({ id: 'previousSentence', label: 'Previous Sentence', defaultBinding: 'Alt+Shift+ArrowLeft' }),
-    Object.freeze({ id: 'nextSentence', label: 'Next Sentence', defaultBinding: 'Alt+Shift+ArrowRight' }),
-    Object.freeze({ id: 'translate', label: 'Translate', defaultBinding: 'Alt+Shift+KeyG' }),
-    Object.freeze({ id: 'language', label: 'Translation Language', defaultBinding: 'Alt+Shift+KeyS' }),
-    Object.freeze({ id: 'focusMode', label: 'Focus Mode', defaultBinding: 'Alt+Shift+KeyD' }),
-    Object.freeze({ id: 'readingRuler', label: 'Reading Ruler', defaultBinding: 'Alt+Shift+KeyL' }),
-    Object.freeze({ id: 'selectParagraph', label: 'Select Paragraph', defaultBinding: 'Alt+Shift+ArrowUp' }),
-    Object.freeze({ id: 'selectSentence', label: 'Select Sentence', defaultBinding: 'Alt+Shift+ArrowDown' })
+    Object.freeze({ id: 'bold', label: 'Bold', labelKey: 'shortcutBold', defaultBinding: 'Alt+Shift+KeyB' }),
+    Object.freeze({ id: 'highlight', label: 'Highlight', labelKey: 'shortcutHighlight', defaultBinding: 'Alt+Shift+KeyH' }),
+    Object.freeze({ id: 'read', label: 'Read Aloud', labelKey: 'shortcutRead', defaultBinding: 'Alt+Shift+KeyR' }),
+    Object.freeze({ id: 'continueReading', label: 'Continue Reading', labelKey: 'shortcutContinueReading', defaultBinding: 'Alt+Shift+KeyC' }),
+    Object.freeze({ id: 'previousSentence', label: 'Previous Sentence', labelKey: 'shortcutPreviousSentence', defaultBinding: 'Alt+Shift+ArrowLeft' }),
+    Object.freeze({ id: 'nextSentence', label: 'Next Sentence', labelKey: 'shortcutNextSentence', defaultBinding: 'Alt+Shift+ArrowRight' }),
+    Object.freeze({ id: 'translate', label: 'Translate', labelKey: 'shortcutTranslate', defaultBinding: 'Alt+Shift+KeyG' }),
+    Object.freeze({ id: 'language', label: 'Translation Language', labelKey: 'shortcutTranslationLanguage', defaultBinding: 'Alt+Shift+KeyS' }),
+    Object.freeze({ id: 'focusMode', label: 'Focus Mode', labelKey: 'shortcutFocusMode', defaultBinding: 'Alt+Shift+KeyD' }),
+    Object.freeze({ id: 'readingRuler', label: 'Reading Ruler', labelKey: 'shortcutReadingRuler', defaultBinding: 'Alt+Shift+KeyL' }),
+    Object.freeze({ id: 'selectParagraph', label: 'Select Paragraph', labelKey: 'shortcutSelectParagraph', defaultBinding: 'Alt+Shift+ArrowUp' }),
+    Object.freeze({ id: 'selectSentence', label: 'Select Sentence', labelKey: 'shortcutSelectSentence', defaultBinding: 'Alt+Shift+ArrowDown' })
 ]);
+
+/**
+ * The user-facing name for one command definition.
+ * @param {{label?: string, labelKey?: string}|null} item
+ * @returns {string}
+ */
+export function shortcutCommandLabel(item) {
+    if (!item) {
+        return t('shortcutFallback', 'Shortcut');
+    }
+    return t(item.labelKey, item.label);
+}
 
 export const DEFAULT_SHORTCUT_BINDINGS = Object.freeze(
     Object.fromEntries(SHORTCUT_COMMANDS.map((item) => [item.id, item.defaultBinding]))
@@ -185,7 +199,10 @@ export function validateShortcut(bindings, command, binding) {
     if (typeof binding !== 'string') {
         return {
             ok: false,
-            reason: 'Use Alt+Shift with a letter or an arrow key.'
+            reason: t(
+                'shortcutUseModifiers',
+                'Use Alt+Shift with a letter or an arrow key.'
+            )
         };
     }
 
@@ -195,13 +212,19 @@ export function validateShortcut(bindings, command, binding) {
             if (RESERVED_CODES.has(code)) {
                 return {
                     ok: false,
-                    reason: 'That shortcut is reserved by Chrome.'
+                    reason: t(
+                        'shortcutReserved',
+                        'That shortcut is reserved by Chrome.'
+                    )
                 };
             }
         }
         return {
             ok: false,
-            reason: 'Use Alt+Shift with a letter or an arrow key.'
+            reason: t(
+                'shortcutUseModifiers',
+                'Use Alt+Shift with a letter or an arrow key.'
+            )
         };
     }
 
@@ -209,7 +232,11 @@ export function validateShortcut(bindings, command, binding) {
     if (conflict) {
         return {
             ok: false,
-            reason: `That shortcut is already used by ${conflict.label}.`,
+            reason: t(
+                'shortcutConflict',
+                'That shortcut is already used by {command}.',
+                { command: shortcutCommandLabel(conflict) }
+            ),
             conflict
         };
     }

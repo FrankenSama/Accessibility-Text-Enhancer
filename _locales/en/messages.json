@@ -1,0 +1,14 @@
+{
+    "appName": {
+        "message": "Accessibility Text Enhancer"
+    },
+    "appDescription": {
+        "message": "Read the web on your terms: bold, highlight, spacing, dyslexia-friendly fonts, translation, and read aloud. Private and local."
+    },
+    "commandToggleExtension": {
+        "message": "Toggle extension on/off"
+    },
+    "commandFocusToolbar": {
+        "message": "Focus the accessibility toolbar for the selected text"
+    }
+}

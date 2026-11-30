@@ -4,6 +4,7 @@
 import { CONFIG, SKIP_SELECTOR, STATE } from './core.js';
 import { closestBlock, getMountNode, isEditableTarget } from './dom.js';
 import { showToast } from './toast.js';
+import { t } from './i18n.js';
 import { updateToolbarState } from './toolbar.js';
 import {
     FOCUS_INSET,
@@ -232,7 +233,10 @@ export function enableFocusMode() {
 
     const block = resolveFocusBlock(false);
     if (!block) {
-        showToast('Place the cursor in a paragraph or select text');
+        showToast(t(
+            'focusNeedsParagraph',
+            'Place the cursor in a paragraph or select text'
+        ));
         return false;
     }
 
@@ -586,6 +590,6 @@ export function disableReadingAids(options = {}) {
     updateToolbarState();
 
     if (wasOn && !options.silent) {
-        showToast('Reading aids off');
+        showToast(t('readingAidsOff', 'Reading aids off'));
     }
 }

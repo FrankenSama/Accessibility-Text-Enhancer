@@ -4,6 +4,8 @@
 // the same way. Filtering only hides controls; it never reads or writes a
 // saved setting.
 
+import { t } from './i18n.js';
+
 const HIDDEN_ATTR = 'data-atx-search-hidden';
 
 /**
@@ -132,11 +134,21 @@ export function initSettingsSearch(options) {
         if (!query) {
             status.textContent = '';
         } else if (matches === 0) {
-            status.textContent = 'No settings match';
+            status.textContent = t(
+                'settingsSearchNoMatches',
+                'No settings match'
+            );
+        } else if (matches === 1) {
+            status.textContent = t(
+                'settingsSearchMatchOne',
+                '1 setting matches'
+            );
         } else {
-            status.textContent = matches === 1
-                ? '1 setting matches'
-                : `${matches} settings match`;
+            status.textContent = t(
+                'settingsSearchMatchOther',
+                '{count} settings match',
+                { count: matches }
+            );
         }
     };
 

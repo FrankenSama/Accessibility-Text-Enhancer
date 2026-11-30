@@ -35,7 +35,7 @@ That is a target, not a certification:
 | Orca on Linux | Not tested - no Linux environment available |
 | Browser zoom and reflow | The toolbar is repositioned to stay inside the viewport, but 400% reflow has not been formally tested |
 | Right-to-left layouts | Translated text follows `dir="auto"`. Page-level RTL layouts are not formally tested |
-| Interface language | English only |
+| Interface language | English, Portuguese (Portugal), and Brazilian Portuguese. Other locales fall back to English |
 
 [`docs/smoke-test.md`](docs/smoke-test.md) holds the manual screen-reader
 checklist and the current coverage table. Do not describe the extension as
@@ -197,7 +197,8 @@ exercises accessible names, roles, and states; keyboard paths; forced-colors
 rendering; the toolbar, popup, options page, settings dialog, and the in-place
 translation wrapper and language bubble; the focus-mode and reading-ruler
 overlays; translation cache, progress, cancel, and error paths with a fake
-translator; settings import and export; and undo, redo, and Reset page.
+translator; settings import and export; undo, redo, and Reset page; and locale
+catalog parity, placeholders, and fallback behaviour.
 
 The harness cannot hear what a screen reader announces. A manual NVDA pass
 against `docs/smoke-test.md` is required after any change to the toolbar, the

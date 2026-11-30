@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Accessibility Text Enhancer",
-  "version": "1.9.1",
-  "description": "Real-time, user-driven web accessibility enhancement tool with intelligent text modifications and personalization.",
+  "name": "__MSG_appName__",
+  "version": "2.0.0",
+  "description": "__MSG_appDescription__",
+  "default_locale": "en",
   "minimum_chrome_version": "91",
   "icons": {
     "16": "icons/icon16.png",
@@ -45,7 +46,7 @@
   ],
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "Accessibility Text Enhancer"
+    "default_title": "__MSG_appName__"
   },
   "options_ui": {
     "page": "options/options.html",
@@ -66,14 +67,14 @@
         "default": "Ctrl+Shift+E",
         "mac": "Command+Shift+E"
       },
-      "description": "Toggle extension on/off"
+      "description": "__MSG_commandToggleExtension__"
     },
     "focus-toolbar": {
       "suggested_key": {
         "default": "Ctrl+Shift+F",
         "mac": "Command+Shift+F"
       },
-      "description": "Focus the accessibility toolbar for the selected text"
+      "description": "__MSG_commandFocusToolbar__"
     }
   }
 }

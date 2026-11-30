@@ -2,6 +2,8 @@
 // Kept free of DOM, chrome, and navigator access so the Node unit test can
 // import this module directly and drive it with a fake translator.
 
+import { t } from './i18n.js';
+
 // Chrome's published supported-language list (39 tags), checked 2026-11-25:
 // https://developer.chrome.com/docs/ai/translator-api#supported-languages
 // There is no API to enumerate pairs, so this table is the source of truth.
@@ -294,30 +296,58 @@ export function prepareTranslationText(text, maxChars = DEFAULT_TRANSLATION_MAX_
  * @returns {string}
  */
 export function translationMessage(code, context = {}) {
-    const source = translationLanguageName(context.source) || 'this language';
-    const target = translationLanguageName(context.target) || 'the target language';
+    const source = translationLanguageName(context.source) ||
+        t('translationThisLanguage', 'this language');
+    const target = translationLanguageName(context.target) ||
+        t('translationTargetLanguage', 'the target language');
 
     switch (code) {
         case TRANSLATION_ERROR_CODES.missing:
-            return 'Translation needs Chrome 138 or newer on desktop, on an HTTPS page.';
+            return t(
+                'translationNeedsChrome',
+                'Translation needs Chrome 138 or newer on desktop, on an HTTPS page.'
+            );
         case TRANSLATION_ERROR_CODES.blocked:
-            return 'Chrome blocked translation. Click Translate again.';
+            return t(
+                'translationBlocked',
+                'Chrome blocked translation. Click Translate again.'
+            );
         case TRANSLATION_ERROR_CODES.unsupported:
-            return `Chrome can't translate ${source} to ${target} yet.`;
+            return t(
+                'translationUnsupported',
+                "Chrome can't translate {source} to {target} yet.",
+                { source, target }
+            );
         case TRANSLATION_ERROR_CODES.network:
-            return "The language pack couldn't download. Check your connection and try again.";
+            return t(
+                'translationNetwork',
+                "The language pack couldn't download. Check your connection and try again."
+            );
         case TRANSLATION_ERROR_CODES.inactive:
-            return 'Translation paused because the tab was in the background. Try again.';
+            return t(
+                'translationInactive',
+                'Translation paused because the tab was in the background. Try again.'
+            );
         case TRANSLATION_ERROR_CODES.tooLong:
-            return 'That text is too long to translate. Select less text and try again.';
+            return t(
+                'translationTooLong',
+                'That text is too long to translate. Select less text and try again.'
+            );
         case TRANSLATION_ERROR_CODES.empty:
-            return 'The translation came back empty. Try again.';
+            return t(
+                'translationEmpty',
+                'The translation came back empty. Try again.'
+            );
         case TRANSLATION_ERROR_CODES.same:
-            return `This text is already in ${target}.`;
+            return t(
+                'translationSameLanguage',
+                'This text is already in {target}.',
+                { target }
+            );
         case TRANSLATION_ERROR_CODES.cancelled:
             return '';
         default:
-            return 'Translation failed. Try again.';
+            return t('translationFailed', 'Translation failed. Try again.');
     }
 }
 

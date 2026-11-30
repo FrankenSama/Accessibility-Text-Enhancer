@@ -1,0 +1,1103 @@
+{
+    "appName": {
+        "message": "Accessibility Text Enhancer"
+    },
+    "appDescription": {
+        "message": "Leia a web à sua maneira: negrito, realce, espaçamento, tipos de letra para dislexia, tradução e leitura em voz alta. Privado e local."
+    },
+    "contextMenuTitle": {
+        "message": "Accessibility Text Enhancer"
+    },
+    "contextMenuBold": {
+        "message": "Negrito"
+    },
+    "contextMenuHighlight": {
+        "message": "Realçar"
+    },
+    "contextMenuReadAloud": {
+        "message": "Ler em voz alta"
+    },
+    "contextMenuContrast": {
+        "message": "Corrigir contraste"
+    },
+    "contextMenuSpacing": {
+        "message": "Espaçamento do texto"
+    },
+    "toolbarAriaLabel": {
+        "message": "Melhoramento de texto de acessibilidade"
+    },
+    "toolbarUndoTooltip": {
+        "message": "Desfazer ({shortcut})"
+    },
+    "toolbarRedoTooltip": {
+        "message": "Refazer ({shortcut})"
+    },
+    "toolbarBoldButton": {
+        "message": "Negrito"
+    },
+    "toolbarHighlightButton": {
+        "message": "Realçar"
+    },
+    "toolbarBoldTooltip": {
+        "message": "Negrito ({shortcut}) · Shift: parágrafo"
+    },
+    "toolbarHighlightTooltip": {
+        "message": "Realce: {highlight} ({shortcut}) · Shift: parágrafo"
+    },
+    "toolbarFontTooltip": {
+        "message": "Tipo de letra: {font} · Shift: seleção"
+    },
+    "toolbarSpacingTooltip": {
+        "message": "Espaçamento do texto: {preset} · Shift: seleção"
+    },
+    "toolbarSizeDownTooltip": {
+        "message": "Diminuir tamanho · Shift: seleção"
+    },
+    "toolbarSizeUpTooltip": {
+        "message": "Aumentar tamanho · Shift: seleção"
+    },
+    "toolbarContrastTooltip": {
+        "message": "Corrigir contraste · Shift: seleção"
+    },
+    "toolbarFocusTooltip": {
+        "message": "Modo de foco ({shortcut})"
+    },
+    "toolbarFocusLabel": {
+        "message": "Modo de foco"
+    },
+    "toolbarRulerTooltip": {
+        "message": "Régua de leitura ({shortcut})"
+    },
+    "toolbarRulerLabel": {
+        "message": "Régua de leitura"
+    },
+    "toolbarTranslateTooltip": {
+        "message": "Traduzir seleção ({shortcut}) · Shift-clique: parágrafo"
+    },
+    "toolbarTranslateLabel": {
+        "message": "Traduzir"
+    },
+    "toolbarReadTooltip": {
+        "message": "Ler em voz alta ({shortcut}) · Shift: ler até ao fim"
+    },
+    "toolbarReadLabel": {
+        "message": "Ler em voz alta ({shortcut})"
+    },
+    "toolbarStopTooltip": {
+        "message": "Parar leitura"
+    },
+    "toolbarSettingsTooltip": {
+        "message": "Definições"
+    },
+    "toolbarThemeTooltip": {
+        "message": "Alternar tema"
+    },
+    "toolbarDismissTooltip": {
+        "message": "Fechar barra de ferramentas (Esc)"
+    },
+    "toolbarResumeReading": {
+        "message": "Retomar leitura"
+    },
+    "toolbarPauseReading": {
+        "message": "Pausar leitura"
+    },
+    "highlightStyleForceBackground": {
+        "message": "fundo forçado"
+    },
+    "popupTitle": {
+        "message": "Accessibility Text Enhancer"
+    },
+    "popupTagline": {
+        "message": "Melhoramento de texto em tempo real para todos"
+    },
+    "popupStatusLabel": {
+        "message": "Estado da extensão"
+    },
+    "popupSettings": {
+        "message": "Definições"
+    },
+    "popupEnable": {
+        "message": "Ativar Accessibility Text Enhancer"
+    },
+    "popupLoading": {
+        "message": "A carregar..."
+    },
+    "popupCurrentDomain": {
+        "message": "Domínio atual"
+    },
+    "popupThisSite": {
+        "message": "Este site"
+    },
+    "popupUseGlobal": {
+        "message": "Usar definição global"
+    },
+    "popupAlwaysOn": {
+        "message": "Sempre ativa"
+    },
+    "popupAlwaysOff": {
+        "message": "Sempre desativada"
+    },
+    "popupQuickStart": {
+        "message": "💡 Início rápido"
+    },
+    "popupQuickStartText": {
+        "message": "Selecione texto numa página para abrir a barra de ferramentas e use os botões para melhorar o texto."
+    },
+    "popupShortcuts": {
+        "message": "⌨️ Atalhos de teclado"
+    },
+    "popupOpenExtension": {
+        "message": "Abrir extensão"
+    },
+    "popupToggleExtension": {
+        "message": "Ativar/desativar extensão"
+    },
+    "popupFocusToolbar": {
+        "message": "Focar barra de ferramentas"
+    },
+    "popupBold": {
+        "message": "Negrito"
+    },
+    "popupHighlight": {
+        "message": "Realçar"
+    },
+    "popupReadAloud": {
+        "message": "Ler em voz alta"
+    },
+    "popupUndo": {
+        "message": "Desfazer"
+    },
+    "popupRedo": {
+        "message": "Refazer"
+    },
+    "popupManageShortcuts": {
+        "message": "Gerir atalhos"
+    },
+    "popupViewGithub": {
+        "message": "Ver no GitHub"
+    },
+    "popupNotSet": {
+        "message": "Não definido"
+    },
+    "popupActive": {
+        "message": "✓ Ativa"
+    },
+    "popupDisabled": {
+        "message": "✗ Desativada"
+    },
+    "popupAlwaysOnHere": {
+        "message": " — sempre ativa aqui"
+    },
+    "popupAlwaysOffHere": {
+        "message": " — sempre desativada aqui"
+    },
+    "popupSiteRuleLimit": {
+        "message": "Limite de regras de site atingido ({limit})"
+    },
+    "popupSiteRuleSaveFailed": {
+        "message": "Não foi possível guardar esta regra de site"
+    },
+    "optionsTitle": {
+        "message": "Definições — Accessibility Text Enhancer"
+    },
+    "optionsSubtitle": {
+        "message": "Definições sobre o aspeto da extensão e a leitura em voz alta. As alterações são guardadas automaticamente e aplicadas às páginas abertas."
+    },
+    "appearanceHeading": {
+        "message": "Aparência"
+    },
+    "toolbarThemeLabel": {
+        "message": "Tema da barra de ferramentas"
+    },
+    "themeDark": {
+        "message": "Escuro"
+    },
+    "themeLight": {
+        "message": "Claro"
+    },
+    "appearanceHint": {
+        "message": "Aplica-se à barra de ferramentas na página e à respetiva caixa de definições."
+    },
+    "textStylingHeading": {
+        "message": "Estilo do texto"
+    },
+    "textStylingHint": {
+        "message": "Estas escolhas aplicam-se ao próximo comando de tipo de letra, espaçamento ou realce. As páginas que já alterou mantêm o estilo atual até desfazer ou repor."
+    },
+    "fontLabel": {
+        "message": "Tipo de letra"
+    },
+    "spacingPresetLabel": {
+        "message": "Predefinição de espaçamento"
+    },
+    "spacingPresetHint": {
+        "message": "Confortável corresponde ao espaçamento original da extensão. WCAG 1.4.12 também aumenta a altura da linha e o espaçamento entre parágrafos em blocos."
+    },
+    "letterSpacingLabel": {
+        "message": "Espaçamento entre letras"
+    },
+    "wordSpacingLabel": {
+        "message": "Espaçamento entre palavras"
+    },
+    "lineHeightLabel": {
+        "message": "Altura da linha"
+    },
+    "paragraphSpacingLabel": {
+        "message": "Espaçamento entre parágrafos"
+    },
+    "highlightColourLabel": {
+        "message": "Cor do realce"
+    },
+    "highlightStyleLabel": {
+        "message": "Estilo do realce"
+    },
+    "highlightStyleHint": {
+        "message": "Automático pinta um fundo quando o texto continua legível e contorna-o caso contrário. Fundo recorre a um sublinhado em vez de esconder o texto. Forçar fundo pinta sempre o preenchimento, mesmo que o texto perca contraste."
+    },
+    "previewLabel": {
+        "message": "Pré-visualização"
+    },
+    "resetTextStyling": {
+        "message": "Repor estilo do texto"
+    },
+    "textStylingReset": {
+        "message": "Estilo do texto reposto nas predefinições."
+    },
+    "readingHeading": {
+        "message": "Leitura em voz alta"
+    },
+    "readingPresetHint": {
+        "message": "<strong>Predefinições</strong> definem o estilo de texto usado pelo próximo comando Tipo de letra, Espaçamento ou Realce. Os auxílios de leitura são alternados na barra de ferramentas da página."
+    },
+    "presetComfortable": {
+        "message": "Confortável"
+    },
+    "presetDyslexia": {
+        "message": "Adequada à dislexia"
+    },
+    "presetLowVision": {
+        "message": "Baixa visão"
+    },
+    "presetFocus": {
+        "message": "Foco"
+    },
+    "rulerFollowsLabel": {
+        "message": "A régua segue"
+    },
+    "rulerBoth": {
+        "message": "Ponteiro e cursor"
+    },
+    "rulerPointer": {
+        "message": "Ponteiro"
+    },
+    "rulerCaret": {
+        "message": "Cursor"
+    },
+    "rulerHint": {
+        "message": "A opção cursor mantém a linha de leitura sob o cursor do teclado."
+    },
+    "focusDimLabel": {
+        "message": "Escurecimento do foco"
+    },
+    "voiceLabel": {
+        "message": "Voz"
+    },
+    "voiceHint": {
+        "message": "Automático escolhe uma voz que corresponde ao idioma da página que está a ler."
+    },
+    "speedLabel": {
+        "message": "Velocidade"
+    },
+    "pitchLabel": {
+        "message": "Tom"
+    },
+    "previewVoice": {
+        "message": "Pré-visualizar voz"
+    },
+    "resetReading": {
+        "message": "Repor definições de leitura"
+    },
+    "translationHeading": {
+        "message": "Tradução"
+    },
+    "targetLanguageLabel": {
+        "message": "Idioma de destino"
+    },
+    "translationHint": {
+        "message": "O destino do botão Traduzir da barra de ferramentas. A origem é detetada a partir da página."
+    },
+    "shortcutsHeading": {
+        "message": "Atalhos de teclado"
+    },
+    "shortcutsHint": {
+        "message": "Selecione um atalho e prima Alt+Shift (Option+Shift no macOS) com uma letra ou uma seta. Backspace ou Delete repõe um comando; Escape cancela."
+    },
+    "resetShortcuts": {
+        "message": "Repor todos os atalhos"
+    },
+    "shortcutsManagerHint": {
+        "message": "A barra de ferramentas Foco e os comandos globais alteram-se no <a href=\"chrome://extensions/shortcuts\">gestor de atalhos do Chrome</a>."
+    },
+    "siteRulesHeading": {
+        "message": "Regras de sites"
+    },
+    "siteRulesHint": {
+        "message": "Uma regra de site mantém a extensão sempre ativa ou sempre desativada num site e prevalece sobre o interruptor global."
+    },
+    "noSiteRules": {
+        "message": "Ainda não há regras de sites."
+    },
+    "clearSiteRules": {
+        "message": "Limpar todas as regras de sites"
+    },
+    "backupHeading": {
+        "message": "Cópia de segurança e restauro"
+    },
+    "backupHint": {
+        "message": "Exporte o tema, as preferências de leitura, o estilo do texto e as regras de sites para um ficheiro JSON, ou restaure-os noutro perfil. Os ficheiros de versões anteriores continuam a importar."
+    },
+    "exportSettings": {
+        "message": "Exportar definições"
+    },
+    "importSettings": {
+        "message": "Importar definições"
+    },
+    "footerSync": {
+        "message": "As preferências sincronizam através do seu perfil Chrome. O interruptor de ativação fica neste dispositivo."
+    },
+    "settingsSearchLabel": {
+        "message": "Pesquisar definições"
+    },
+    "settingsSearchClear": {
+        "message": "Limpar"
+    },
+    "settingsSearchNoMatches": {
+        "message": "Nenhuma definição corresponde"
+    },
+    "settingsSearchMatchOne": {
+        "message": "1 definição corresponde"
+    },
+    "settingsSearchMatchOther": {
+        "message": "{count} definições correspondem"
+    },
+    "fontSans": {
+        "message": "Sem serifa"
+    },
+    "fontSerif": {
+        "message": "Com serifa"
+    },
+    "fontMono": {
+        "message": "Monoespaçado"
+    },
+    "fontOpenDyslexic": {
+        "message": "OpenDyslexic"
+    },
+    "spacingComfortable": {
+        "message": "Confortável"
+    },
+    "spacingWcag": {
+        "message": "WCAG 1.4.12"
+    },
+    "spacingCustom": {
+        "message": "Personalizado"
+    },
+    "highlightYellow": {
+        "message": "Amarelo"
+    },
+    "highlightGreen": {
+        "message": "Verde"
+    },
+    "highlightBlue": {
+        "message": "Azul"
+    },
+    "highlightPink": {
+        "message": "Rosa"
+    },
+    "highlightOrange": {
+        "message": "Laranja"
+    },
+    "styleAuto": {
+        "message": "Automático"
+    },
+    "styleBackground": {
+        "message": "Fundo"
+    },
+    "styleForceBackground": {
+        "message": "Forçar fundo"
+    },
+    "styleUnderline": {
+        "message": "Sublinhado"
+    },
+    "highlightStyleAuto": {
+        "message": "automático"
+    },
+    "highlightStyleBackground": {
+        "message": "fundo"
+    },
+    "highlightStyleUnderline": {
+        "message": "sublinhado"
+    },
+    "settingsTitle": {
+        "message": "Definições de acessibilidade"
+    },
+    "settingsTextStylingHint": {
+        "message": "Estas escolhas aplicam-se ao próximo comando de tipo de letra, espaçamento ou realce."
+    },
+    "settingsReadingPresetHint": {
+        "message": "<strong>Predefinições</strong> definem o estilo de texto e os auxílios de leitura usados a seguir. Não alteram a página atual por si só."
+    },
+    "settingsResetReading": {
+        "message": "Repor predefinições"
+    },
+    "settingsTranslationHint": {
+        "message": "O idioma de destino do botão Traduzir. A origem é detetada na página."
+    },
+    "settingsShortcutsManagerHint": {
+        "message": "A barra de ferramentas Foco e os comandos globais alteram-se em chrome://extensions/shortcuts."
+    },
+    "settingsSiteRulesHint": {
+        "message": "Uma regra de site mantém a extensão sempre ativa ou desativada para um site e prevalece sobre o interruptor global. O interruptor global e a regra para o site atual estão na janela da extensão."
+    },
+    "pageHeading": {
+        "message": "Página"
+    },
+    "pageResetHint": {
+        "message": "Remove todas as alterações que esta extensão fez nesta página, incluindo o histórico de desfazer."
+    },
+    "resetPageChanges": {
+        "message": "Repor alterações da página"
+    },
+    "close": {
+        "message": "Fechar"
+    },
+    "pageResetConfirm": {
+        "message": "Confirmar reposição"
+    },
+    "pageResetPrompt": {
+        "message": "Prima novamente Repor alterações da página para confirmar"
+    },
+    "nothingToReset": {
+        "message": "Nada para repor"
+    },
+    "settingsExportFailed": {
+        "message": "Não foi possível exportar as definições"
+    },
+    "settingsImportEmpty": {
+        "message": "Nenhuma definição encontrada no ficheiro"
+    },
+    "settingsImportError": {
+        "message": "Erro ao importar as definições"
+    },
+    "settingsImportReadError": {
+        "message": "Erro ao ler o ficheiro de definições"
+    },
+    "settingsImportSuccess": {
+        "message": "Definições importadas com sucesso"
+    },
+    "readingResetDone": {
+        "message": "Definições de leitura repostas"
+    },
+    "speechUnavailable": {
+        "message": "A síntese de voz não está disponível neste navegador"
+    },
+    "voicePreviewFailed": {
+        "message": "Não foi possível reproduzir a pré-visualização da voz"
+    },
+    "translationTargetSet": {
+        "message": "Idioma de destino da tradução: {language}"
+    },
+    "translationTargetCleared": {
+        "message": "Idioma de destino da tradução removido"
+    },
+    "readingPresetApplied": {
+        "message": "Predefinição de leitura: {preset}"
+    },
+    "rulerFollowsSet": {
+        "message": "A régua segue: {source}"
+    },
+    "textStylingSaveFailed": {
+        "message": "Não foi possível guardar o estilo do texto"
+    },
+    "siteRulesSaveFailed": {
+        "message": "Não foi possível guardar as regras de sites"
+    },
+    "voicePreviewStopFirst": {
+        "message": "Pare a leitura antes de pré-visualizar uma voz"
+    },
+    "chooseLanguage": {
+        "message": "Escolher um idioma"
+    },
+    "darkModeActivated": {
+        "message": "Modo escuro ativado"
+    },
+    "lightModeActivated": {
+        "message": "Modo claro ativado"
+    },
+    "stopReadingBeforePreview": {
+        "message": "Pare a leitura antes de pré-visualizar uma voz"
+    },
+    "settingsExported": {
+        "message": "Definições exportadas"
+    },
+    "cancel": {
+        "message": "Cancelar"
+    },
+    "commandAppliedSpanningBlocks": {
+        "message": "A seleção abrange blocos — {command} aplicado a {paragraphs}"
+    },
+    "commandAppliedToParagraphs": {
+        "message": "{command} aplicado a {paragraphs}"
+    },
+    "commandAppliedToSelection": {
+        "message": "{command} aplicado à seleção"
+    },
+    "commandBold": {
+        "message": "Negrito"
+    },
+    "commandChange": {
+        "message": "alteração"
+    },
+    "commandContrast": {
+        "message": "Correção de contraste"
+    },
+    "commandFont": {
+        "message": "Tipo de letra"
+    },
+    "commandHighlight": {
+        "message": "Realçar"
+    },
+    "commandNothingToChange": {
+        "message": "Nada para alterar"
+    },
+    "commandSizeDown": {
+        "message": "Diminuir tamanho da letra"
+    },
+    "commandSizeUp": {
+        "message": "Aumentar tamanho da letra"
+    },
+    "commandSpacing": {
+        "message": "Espaçamento do texto"
+    },
+    "contextExtensionOff": {
+        "message": "A extensão está desativada neste site"
+    },
+    "contextNotInTextField": {
+        "message": "Este comando não está disponível em campos de texto."
+    },
+    "contextPlaceCursorInParagraph": {
+        "message": "Coloque o cursor num parágrafo ou selecione texto."
+    },
+    "contextReadAloudTopFrame": {
+        "message": "A leitura em voz alta está disponível na barra de ferramentas da página."
+    },
+    "contextSelectTextOrParagraph": {
+        "message": "Selecione texto ou coloque o cursor num parágrafo."
+    },
+    "focusModeOff": {
+        "message": "Modo de foco desativado"
+    },
+    "focusModeOn": {
+        "message": "Modo de foco ativado"
+    },
+    "focusNeedsParagraph": {
+        "message": "Coloque o cursor num parágrafo ou selecione texto"
+    },
+    "historyNothingToRedo": {
+        "message": "Nada para refazer"
+    },
+    "historyNothingToReset": {
+        "message": "Nada para repor"
+    },
+    "historyNothingToUndo": {
+        "message": "Nada para desfazer"
+    },
+    "historyPageReset": {
+        "message": "Página reposta — todas as alterações removidas"
+    },
+    "historyRedoMissing": {
+        "message": "Não foi possível refazer {label} — a alteração já não está na página"
+    },
+    "historyRedoPartial": {
+        "message": "Refeito: {label} (alguns alvos já não estavam na página)"
+    },
+    "historyRedone": {
+        "message": "Refeito: {label}"
+    },
+    "historyUndoMissing": {
+        "message": "Não foi possível desfazer {label} — a alteração já não está na página"
+    },
+    "historyUndoPartial": {
+        "message": "Desfeito: {label} (alguns alvos já não estavam na página)"
+    },
+    "historyUndone": {
+        "message": "Desfeito: {label}"
+    },
+    "optionsInvalidJson": {
+        "message": "Esse ficheiro não é um JSON de definições válido."
+    },
+    "optionsLoadFailed": {
+        "message": "Não foi possível carregar as definições. Tente reabrir esta página."
+    },
+    "optionsNoSettingsFound": {
+        "message": "Nenhuma definição encontrada nesse ficheiro."
+    },
+    "optionsPresetApplied": {
+        "message": "Predefinição de leitura: {preset} (estilo do texto)."
+    },
+    "optionsPreviewFailed": {
+        "message": "Não foi possível reproduzir a voz de pré-visualização."
+    },
+    "optionsPreviewFinished": {
+        "message": "Pré-visualização concluída."
+    },
+    "optionsPreviewPlaying": {
+        "message": "A reproduzir a pré-visualização da voz…"
+    },
+    "optionsReadFailed": {
+        "message": "Não foi possível ler esse ficheiro de definições."
+    },
+    "optionsReadingResetDone": {
+        "message": "Definições de leitura repostas nas predefinições."
+    },
+    "optionsSaveFailed": {
+        "message": "Não foi possível guardar as definições. Tente novamente."
+    },
+    "optionsSettingsExported": {
+        "message": "Definições exportadas."
+    },
+    "optionsSettingsImported": {
+        "message": "Definições importadas."
+    },
+    "optionsSpeechUnavailable": {
+        "message": "A síntese de voz não está disponível neste navegador."
+    },
+    "paragraphOne": {
+        "message": "1 parágrafo"
+    },
+    "paragraphOther": {
+        "message": "{count} parágrafos"
+    },
+    "previewSentence": {
+        "message": "O rápido raposo castanho salta por cima do cão preguiçoso."
+    },
+    "readingAidsOff": {
+        "message": "Auxílios de leitura desativados"
+    },
+    "readingCouldNotStart": {
+        "message": "Não foi possível iniciar a leitura"
+    },
+    "readingFinished": {
+        "message": "Leitura concluída"
+    },
+    "readingNothingToRead": {
+        "message": "Nada para ler"
+    },
+    "readingPaused": {
+        "message": "Leitura em pausa"
+    },
+    "readingResumed": {
+        "message": "Leitura retomada"
+    },
+    "readingRulerOff": {
+        "message": "Régua de leitura desativada"
+    },
+    "readingRulerOn": {
+        "message": "Régua de leitura ativada"
+    },
+    "readingSelectText": {
+        "message": "Selecione texto ou coloque o cursor num parágrafo"
+    },
+    "readingStopped": {
+        "message": "Leitura parada"
+    },
+    "readingUnsupported": {
+        "message": "Síntese de voz não suportada"
+    },
+    "readingVoiceFailed": {
+        "message": "Leitura interrompida — a voz não conseguiu falar este texto"
+    },
+    "remove": {
+        "message": "Remover"
+    },
+    "selectNoParagraph": {
+        "message": "Nenhum parágrafo encontrado aqui."
+    },
+    "selectNoSentence": {
+        "message": "Nenhuma frase encontrada aqui."
+    },
+    "selectPageSelectionUnavailable": {
+        "message": "A seleção da página não está disponível."
+    },
+    "selectPlaceCursorFirst": {
+        "message": "Coloque primeiro o cursor em texto."
+    },
+    "shortcutBold": {
+        "message": "Negrito"
+    },
+    "shortcutChangeLabel": {
+        "message": "Alterar atalho para {command}, atualmente {shortcut}"
+    },
+    "shortcutConflict": {
+        "message": "Esse atalho já é usado por {command}."
+    },
+    "shortcutContinueReading": {
+        "message": "Continuar leitura"
+    },
+    "shortcutFallback": {
+        "message": "Atalho"
+    },
+    "shortcutFocusMode": {
+        "message": "Modo de foco"
+    },
+    "shortcutHighlight": {
+        "message": "Realçar"
+    },
+    "shortcutNextSentence": {
+        "message": "Frase seguinte"
+    },
+    "shortcutPressKeys": {
+        "message": "Prima as teclas…"
+    },
+    "shortcutPreviousSentence": {
+        "message": "Frase anterior"
+    },
+    "shortcutRead": {
+        "message": "Ler em voz alta"
+    },
+    "shortcutReadingRuler": {
+        "message": "Régua de leitura"
+    },
+    "shortcutRecordingLabel": {
+        "message": "A gravar atalho para {command}"
+    },
+    "shortcutReserved": {
+        "message": "Esse atalho está reservado pelo Chrome."
+    },
+    "shortcutSaveFailed": {
+        "message": "Não foi possível guardar o atalho."
+    },
+    "shortcutSelectParagraph": {
+        "message": "Selecionar parágrafo"
+    },
+    "shortcutSelectSentence": {
+        "message": "Selecionar frase"
+    },
+    "shortcutTranslate": {
+        "message": "Traduzir"
+    },
+    "shortcutTranslationLanguage": {
+        "message": "Idioma da tradução"
+    },
+    "shortcutUseModifiers": {
+        "message": "Use Alt+Shift com uma letra ou uma seta."
+    },
+    "shortcutsGroupAria": {
+        "message": "Atalhos de teclado na página"
+    },
+    "shortcutsResetDone": {
+        "message": "Todos os atalhos repostos nas predefinições."
+    },
+    "shortcutsResetFailed": {
+        "message": "Não foi possível repor os atalhos."
+    },
+    "siteRuleAlwaysOff": {
+        "message": "Sempre desativada"
+    },
+    "siteRuleAlwaysOn": {
+        "message": "Sempre ativa"
+    },
+    "siteRuleCount": {
+        "message": "{used} de {limit} regras de site usadas."
+    },
+    "siteRuleRemoveAria": {
+        "message": "Remover regra de site para {origin}"
+    },
+    "siteRuleRemoved": {
+        "message": "Regra de site removida para {origin}."
+    },
+    "siteRulesCleared": {
+        "message": "Todas as regras de site foram limpas."
+    },
+    "siteRulesConfirmClear": {
+        "message": "Confirmar limpeza total"
+    },
+    "siteRulesConfirmPrompt": {
+        "message": "Ative Confirmar limpeza total para remover todas as regras de site."
+    },
+    "siteRulesNoneToClear": {
+        "message": "Não há regras de site para limpar."
+    },
+    "toolbarFocusShortcutFallback": {
+        "message": "use o atalho Focar barra de ferramentas"
+    },
+    "toolbarFocusShortcutHint": {
+        "message": "prima {shortcut}"
+    },
+    "toolbarFocused": {
+        "message": "Barra de ferramentas focada — use as setas"
+    },
+    "toolbarSelectTextFirst": {
+        "message": "Selecione primeiro o texto, depois {hint}"
+    },
+    "translationAction": {
+        "message": "Traduzir"
+    },
+    "translationAppliedMany": {
+        "message": "Traduzidos {count} parágrafos para {language}. Desfazer restaura-os em conjunto."
+    },
+    "translationAppliedOne": {
+        "message": "Traduzido para {language}. Prima Alt+Shift+G novamente ou Desfazer para restaurar."
+    },
+    "translationApplyFailed": {
+        "message": "Não foi possível aplicar a tradução à página."
+    },
+    "translationAutoDetected": {
+        "message": "Automático ({language})"
+    },
+    "translationBlocked": {
+        "message": "O Chrome bloqueou a tradução. Clique em Traduzir novamente."
+    },
+    "translationCancelled": {
+        "message": "Tradução cancelada"
+    },
+    "translationChooseSource": {
+        "message": "Escolher o idioma de origem"
+    },
+    "translationChooseSourceBeforeSwap": {
+        "message": "Escolha o idioma de origem antes de trocar."
+    },
+    "translationChooseSourceToTranslate": {
+        "message": "Escolha o idioma de origem para traduzir."
+    },
+    "translationClose": {
+        "message": "Fechar tradução"
+    },
+    "translationEmpty": {
+        "message": "A tradução voltou vazia. Tente novamente."
+    },
+    "translationFailed": {
+        "message": "A tradução falhou. Tente novamente."
+    },
+    "translationFrom": {
+        "message": "De"
+    },
+    "translationInactive": {
+        "message": "Tradução em pausa porque o separador estava em segundo plano. Tente novamente."
+    },
+    "translationNeedsChrome": {
+        "message": "A tradução requer o Chrome 138 ou mais recente no computador, numa página HTTPS."
+    },
+    "translationNetwork": {
+        "message": "Não foi possível descarregar o pacote de idioma. Verifique a ligação e tente novamente."
+    },
+    "translationNote": {
+        "message": "Tradução automática pelo Chrome. O texto não é enviado."
+    },
+    "translationOriginalGone": {
+        "message": "O texto original já não está na página."
+    },
+    "translationPageChanged": {
+        "message": "O texto da página mudou durante a tradução. Selecione-o novamente."
+    },
+    "translationParagraphError": {
+        "message": "Parágrafo {index} de {total}: {message}"
+    },
+    "translationParagraphProgress": {
+        "message": "A traduzir o parágrafo {index} de {total}…"
+    },
+    "translationPreparingPack": {
+        "message": "A preparar o pacote de idioma…"
+    },
+    "translationPreparingPackPercent": {
+        "message": "A preparar o pacote de idioma… {percent}%"
+    },
+    "translationRestoreAll": {
+        "message": "Restaurar traduções"
+    },
+    "translationRestoreMany": {
+        "message": "Restaurar {count} traduções"
+    },
+    "translationRestoreManyTooltip": {
+        "message": "Restaurar {count} traduções ({shortcut})"
+    },
+    "translationRestoreOne": {
+        "message": "Restaurar original"
+    },
+    "translationRestoredCount": {
+        "message": "{count} traduções restauradas"
+    },
+    "translationRestoredOne": {
+        "message": "Texto original restaurado"
+    },
+    "translationSameLanguage": {
+        "message": "Este texto já está em {target}."
+    },
+    "translationSelectTextToSetLanguage": {
+        "message": "Selecione texto para definir o idioma da tradução."
+    },
+    "translationSelectTextToTranslate": {
+        "message": "Selecione texto para traduzir."
+    },
+    "translationSelectToSetLanguage": {
+        "message": "Selecione texto ou um parágrafo para definir o idioma da tradução."
+    },
+    "translationSelectToTranslate": {
+        "message": "Selecione texto ou um parágrafo para traduzir."
+    },
+    "translationSelectWithinParagraph": {
+        "message": "Selecione texto dentro de um parágrafo para traduzir."
+    },
+    "translationSelectionGone": {
+        "message": "A seleção já não está na página."
+    },
+    "translationShowOriginal": {
+        "message": "Mostrar original"
+    },
+    "translationShowOriginalTooltip": {
+        "message": "Mostrar original ({shortcut})"
+    },
+    "translationSwap": {
+        "message": "Trocar idiomas"
+    },
+    "translationSwapped": {
+        "message": "Trocado para {target} a partir de {source}."
+    },
+    "translationTargetLanguage": {
+        "message": "o idioma de destino"
+    },
+    "translationThisLanguage": {
+        "message": "este idioma"
+    },
+    "translationTo": {
+        "message": "Para"
+    },
+    "translationTooLong": {
+        "message": "Esse texto é demasiado longo para traduzir. Selecione menos texto e tente novamente."
+    },
+    "translationTooltipChoose": {
+        "message": "Traduzir ({shortcut}) · Escolher um idioma"
+    },
+    "translationTooltipTarget": {
+        "message": "Traduzir para {language} ({shortcut}) · Shift-clique: parágrafo"
+    },
+    "translationTranslating": {
+        "message": "A traduzir…"
+    },
+    "translationTryAgain": {
+        "message": "Tentar novamente"
+    },
+    "translationUnsupported": {
+        "message": "O Chrome ainda não consegue traduzir {source} para {target}."
+    },
+    "voiceAutomatic": {
+        "message": "Automático (corresponder ao idioma da página)"
+    },
+    "voiceAutomaticWithLanguage": {
+        "message": "Automático ({language})"
+    },
+    "voiceDefaultSuffix": {
+        "message": " — predefinida"
+    },
+    "voicePreviewSample": {
+        "message": "Esta é uma pré-visualização da voz de leitura."
+    },
+    "commandBlack": {
+        "message": "Preto"
+    },
+    "commandContrastFixed": {
+        "message": "Contraste corrigido: texto em {colour}"
+    },
+    "commandFontApplied": {
+        "message": "Tipo de letra: {font}"
+    },
+    "commandFontReset": {
+        "message": "Tipo de letra original"
+    },
+    "commandFontSize": {
+        "message": "Tamanho da letra: {size}px"
+    },
+    "commandHighlightRemoved": {
+        "message": "Realce removido"
+    },
+    "commandOutlineApplied": {
+        "message": "Contorno aplicado"
+    },
+    "commandOutlineRemoved": {
+        "message": "Contorno removido"
+    },
+    "commandOutlineSystem": {
+        "message": "Contorno aplicado (realce do sistema)"
+    },
+    "commandSizeLimit": {
+        "message": "Limite de tamanho atingido ({min}-{max}px)"
+    },
+    "commandSpacingApplied": {
+        "message": "Espaçamento do texto: {preset}"
+    },
+    "commandSpacingReset": {
+        "message": "Espaçamento reposto"
+    },
+    "commandTextBolded": {
+        "message": "Texto a negrito"
+    },
+    "commandTextHighlighted": {
+        "message": "Texto realçado"
+    },
+    "commandTextUnbolded": {
+        "message": "Negrito removido"
+    },
+    "commandUnderlineRemoved": {
+        "message": "Sublinhado removido"
+    },
+    "commandUnderlined": {
+        "message": "Sublinhado"
+    },
+    "commandUnderlinedBackgroundHides": {
+        "message": "Sublinhado: o fundo da página oculta o preenchimento"
+    },
+    "commandUnderlinedBackgroundWouldHide": {
+        "message": "Sublinhado: o fundo ocultaria o texto"
+    },
+    "commandUnderlinedSystem": {
+        "message": "Sublinhado (realce do sistema)"
+    },
+    "commandWhite": {
+        "message": "Branco"
+    },
+    "feedbackParagraphSuffix": {
+        "message": " (parágrafo)"
+    },
+    "feedbackSelectionSuffix": {
+        "message": " (seleção)"
+    },
+    "translationTooLongBlockSuggestion": {
+        "message": "Selecione menos texto ou use Shift-clique para traduzir um parágrafo."
+    },
+    "translationTooLongCount": {
+        "message": "A seleção tem {characters} caracteres; o limite é {limit}. {suggestion}"
+    },
+    "translationTooLongSelectionSuggestion": {
+        "message": "Selecione menos texto e tente novamente."
+    },
+    "presetComfortableDescription": {
+        "message": "Tipo de letra sem serifa, espaçamento confortável, sem realce forçado."
+    },
+    "presetDyslexiaDescription": {
+        "message": "OpenDyslexic com espaçamento confortável."
+    },
+    "presetLowVisionDescription": {
+        "message": "Tipo de letra sem serifa, espaçamento WCAG e realce sublinhado."
+    },
+    "presetFocusDescription": {
+        "message": "Tipo de letra com serifa, espaçamento WCAG e modo de foco ativado."
+    },
+    "commandToggleExtension": {
+        "message": "Ativar/desativar extensão"
+    },
+    "commandFocusToolbar": {
+        "message": "Focar a barra de ferramentas de acessibilidade para o texto selecionado"
+    },
+    "toolbarDismissed": {
+        "message": "Barra de ferramentas fechada"
+    }
+}

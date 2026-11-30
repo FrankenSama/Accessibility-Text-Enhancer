@@ -9,6 +9,7 @@ import {
     rangesMatch
 } from './modules/dom.js';
 import { showToast } from './modules/toast.js';
+import { t } from './modules/i18n.js';
 import {
     applyTheme,
     configureToolbar,
@@ -236,14 +237,17 @@ function applyContextCommand(command) {
     }
 
     if (!STATE.isExtensionEnabled) {
-        showToast('Extension is off for this site');
+        showToast(t('contextExtensionOff', 'Extension is off for this site'));
         return false;
     }
 
     // Speech transport controls live in the top frame. Starting speech in a
     // subframe without them would leave no visible way to pause or stop.
     if (command === 'readAloud' && !STATE.isTopFrame) {
-        showToast('Read Aloud is available from the page toolbar.');
+        showToast(t(
+            'contextReadAloudTopFrame',
+            'Read Aloud is available from the page toolbar.'
+        ));
         return false;
     }
 
@@ -256,7 +260,10 @@ function applyContextCommand(command) {
         : STATE.savedRange;
 
     if (!range || !range.startContainer.isConnected) {
-        showToast('Select text or place the cursor in a paragraph.');
+        showToast(t(
+            'contextSelectTextOrParagraph',
+            'Select text or place the cursor in a paragraph.'
+        ));
         return false;
     }
 
@@ -265,7 +272,10 @@ function applyContextCommand(command) {
         ? node
         : node.parentElement;
     if (isEditableTarget(element)) {
-        showToast('This command is not available in text fields.');
+        showToast(t(
+            'contextNotInTextField',
+            'This command is not available in text fields.'
+        ));
         return false;
     }
 
@@ -275,7 +285,10 @@ function applyContextCommand(command) {
         : getParagraphRange(range.startContainer);
 
     if (!target) {
-        showToast('Place the cursor in a paragraph or select text.');
+        showToast(t(
+            'contextPlaceCursorInParagraph',
+            'Place the cursor in a paragraph or select text.'
+        ));
         return false;
     }
 
@@ -550,12 +563,18 @@ function expandSelectionTo(kind) {
         : STATE.savedRange;
 
     if (!range) {
-        showToast('Place the cursor in some text first.');
+        showToast(t(
+            'selectPlaceCursorFirst',
+            'Place the cursor in some text first.'
+        ));
         return;
     }
 
     if (!live) {
-        showToast('The page selection is not available.');
+        showToast(t(
+            'selectPageSelectionUnavailable',
+            'The page selection is not available.'
+        ));
         return;
     }
 
@@ -565,8 +584,8 @@ function expandSelectionTo(kind) {
 
     if (!next || !next.toString().trim()) {
         showToast(kind === 'paragraph'
-            ? 'No paragraph found here.'
-            : 'No sentence found here.');
+            ? t('selectNoParagraph', 'No paragraph found here.')
+            : t('selectNoSentence', 'No sentence found here.'));
         return;
     }
 

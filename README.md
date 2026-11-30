@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Version](https://img.shields.io/badge/version-1.9.1-blue.svg)
+![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)
 ![License](https://img.shields.io/badge/license-GPLv3-blue.svg)
 ![Chrome](https://img.shields.io/badge/Chrome-91%2B-yellow.svg)
 [![Downloads](https://img.shields.io/github/downloads/FrankenSama/Accessibility-Text-Enhancer/total.svg)](https://tooomm.github.io/github-release-stats/?username=FrankenSama&repository=Accessibility-Text-Enhancer)
@@ -32,8 +32,11 @@ Originally developed for an MSc dissertation at Solent University, it is now mai
 - **Reading presets**: Comfortable, Dyslexia-friendly, Low vision, and Focus set the font, spacing, highlight, and reading aids used next
 - **Undo/redo** for the last 50 changes, plus **Reset page** to remove everything in one action
 - **Saved text defaults** for font, spacing, and highlight that sync with your Chrome profile
+- **Context menu** commands for Bold, Highlight, Read Aloud, Contrast, and Spacing, available from a selection or a right-clicked paragraph, including inside frames
+- **Configurable in-page shortcuts**: remap Bold, Highlight, Read Aloud, translation, reading aids, and selection commands in Settings; conflicts and Chrome-reserved combinations are refused
+- **Interface in English, Portuguese (Portugal), and Brazilian Portuguese**, with an English fallback for other locales
 - **Settings search** filters the in-page Settings and the options page by label and help text, with an announced result count
-- **Dark/light toolbar**, with JSON export/import (schema 5; older files still import), synced preferences, and per-site on/off rules
+- **Dark/light toolbar**, with JSON export/import (schema 6; older files still import), synced preferences, and per-site on/off rules
 - **High contrast**: the toolbar, popup, and settings pages follow Windows High Contrast / forced-colors
 - **Keyboard and screen reader support**: shortcuts, a single tab stop, arrow-key navigation, and `aria-pressed` state (NVDA-verified on Windows)
 - **Works in** Chrome 91+ and other Chromium-based browsers; translation needs Chrome 138+ on desktop
@@ -81,7 +84,7 @@ The popup's **This site** menu can keep the extension **Always on** or **Always 
 
 Theme, reading preferences, text styling, reading-aid settings, the translation target, and site rules are stored with `chrome.storage.sync`, so they follow your Chrome profile to other devices signed in to the same account. The on/off switch itself stays on this device.
 
-The shortcuts below cover the toolbar and extension actions:
+The shortcuts below cover the toolbar and extension actions. In-page shortcuts (Bold, Highlight, Read Aloud, Translate, Focus Mode, Reading Ruler, and the sentence and paragraph selection commands) can be changed in Settings; the editor refuses conflicts and Chrome-reserved combinations.
 
 | Action | Windows/Linux | macOS |
 |---|---|---|

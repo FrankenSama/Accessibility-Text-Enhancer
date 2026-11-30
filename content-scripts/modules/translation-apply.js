@@ -10,6 +10,7 @@ import {
 } from './history.js';
 import { saveSyncedPreferences } from './prefs.js';
 import { showToast } from './toast.js';
+import { t } from './i18n.js';
 import { updateToolbarState } from './toolbar.js';
 import { prepareTranslationText } from './translation.js';
 import {
@@ -27,8 +28,10 @@ import {
  */
 export function applyTranslationGroup(targets, results) {
     if (targets.length === 0 || targets.length !== results.length) {
-        showToast('The translation could not be applied to the page.',
-            { error: true });
+        showToast(t(
+            'translationApplyFailed',
+            'The translation could not be applied to the page.'
+        ), { error: true });
         return 0;
     }
 
@@ -36,7 +39,10 @@ export function applyTranslationGroup(targets, results) {
         const target = targets[index];
 
         if (!target.range || !target.range.commonAncestorContainer.isConnected) {
-            showToast('The selection is no longer on the page.', { error: true });
+            showToast(t(
+                'translationSelectionGone',
+                'The selection is no longer on the page.'
+            ), { error: true });
             return 0;
         }
 
@@ -50,7 +56,10 @@ export function applyTranslationGroup(targets, results) {
             ).text;
             if (current !== target.prepared.text) {
                 showToast(
-                    'The page text changed while translating. Select it again.',
+                    t(
+                        'translationPageChanged',
+                        'The page text changed while translating. Select it again.'
+                    ),
                     { error: true }
                 );
                 return 0;
@@ -141,7 +150,7 @@ export function applyTranslationGroup(targets, results) {
 
         pushHistory({
             type: 'translationGroup',
-            label: 'Translate',
+            label: t('translationAction', 'Translate'),
             group: records.map((record) => ({
                 record,
                 before: 'original',
@@ -223,8 +232,10 @@ export function applyTranslationGroup(targets, results) {
             }
         }
 
-        showToast('The translation could not be applied to the page.',
-            { error: true });
+        showToast(t(
+            'translationApplyFailed',
+            'The translation could not be applied to the page.'
+        ), { error: true });
         return 0;
     } finally {
         STATE.isApplyingCommand = false;
@@ -248,14 +259,19 @@ export function restoreTranslationRecords(wrappers) {
     }
 
     if (restored.length === 0) {
-        showToast('The original text is no longer on the page.', { error: true });
+        showToast(t(
+            'translationOriginalGone',
+            'The original text is no longer on the page.'
+        ), { error: true });
         return;
     }
 
     selectTranslationGroup(restored, 'original');
     pushHistory({
         type: 'translationGroup',
-        label: restored.length > 1 ? 'Restore translations' : 'Restore original',
+        label: restored.length > 1
+            ? t('translationRestoreAll', 'Restore translations')
+            : t('translationRestoreOne', 'Restore original'),
         group: restored.map((record) => ({
             record,
             before: 'translated',
@@ -264,6 +280,10 @@ export function restoreTranslationRecords(wrappers) {
     });
     updateToolbarState();
     showToast(restored.length > 1
-        ? `${restored.length} translations restored`
-        : 'Original text restored');
+        ? t(
+            'translationRestoredCount',
+            '{count} translations restored',
+            { count: restored.length }
+        )
+        : t('translationRestoredOne', 'Original text restored'));
 }

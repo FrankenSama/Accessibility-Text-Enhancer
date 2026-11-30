@@ -3,6 +3,7 @@
 // confirmation before clearing every rule.
 
 import { CONFIG } from './core.js';
+import { t } from './i18n.js';
 
 /**
  * Human-readable label for a stored site rule.
@@ -10,7 +11,9 @@ import { CONFIG } from './core.js';
  * @returns {string}
  */
 function ruleLabel(rule) {
-    return rule === 'on' ? 'Always on' : 'Always off';
+    return rule === 'on'
+        ? t('siteRuleAlwaysOn', 'Always on')
+        : t('siteRuleAlwaysOff', 'Always off');
 }
 
 /**
@@ -46,7 +49,10 @@ export function initSiteRulesControls({
 
     function disarm() {
         armed = false;
-        clearButton.textContent = 'Clear all site rules';
+        clearButton.textContent = t(
+            'clearSiteRules',
+            'Clear all site rules'
+        );
         clearButton.classList.remove('armed');
         if (timer) {
             clearTimeout(timer);
@@ -77,12 +83,20 @@ export function initSiteRulesControls({
             const remove = document.createElement('button');
             remove.type = 'button';
             remove.className = 'site-rule-remove';
-            remove.textContent = 'Remove';
-            remove.setAttribute('aria-label', `Remove site rule for ${origin}`);
+            remove.textContent = t('remove', 'Remove');
+            remove.setAttribute('aria-label', t(
+                'siteRuleRemoveAria',
+                'Remove site rule for {origin}',
+                { origin }
+            ));
             remove.addEventListener('click', () => {
                 const next = { ...getRules() };
                 delete next[origin];
-                save(next, `Removed the site rule for ${origin}.`);
+                save(next, t(
+                    'siteRuleRemoved',
+                    'Removed the site rule for {origin}.',
+                    { origin }
+                ));
             });
 
             item.append(name, value, remove);
@@ -92,8 +106,11 @@ export function initSiteRulesControls({
         list.hidden = origins.length === 0;
         empty.hidden = origins.length > 0;
         clearButton.disabled = origins.length === 0;
-        count.textContent =
-            `${origins.length} of ${CONFIG.maxSiteRules} site rules used.`;
+        count.textContent = t(
+            'siteRuleCount',
+            '{used} of {limit} site rules used.',
+            { used: origins.length, limit: CONFIG.maxSiteRules }
+        );
 
         disarm();
     }
@@ -102,21 +119,30 @@ export function initSiteRulesControls({
         const rules = getRules() || {};
 
         if (Object.keys(rules).length === 0) {
-            announce('There are no site rules to clear.');
+            announce(t(
+                'siteRulesNoneToClear',
+                'There are no site rules to clear.'
+            ));
             return;
         }
 
         if (!armed) {
             armed = true;
-            clearButton.textContent = 'Confirm clear all';
+            clearButton.textContent = t(
+                'siteRulesConfirmClear',
+                'Confirm clear all'
+            );
             clearButton.classList.add('armed');
             timer = setTimeout(disarm, 5000);
-            announce('Activate Confirm clear all to remove every site rule.');
+            announce(t(
+                'siteRulesConfirmPrompt',
+                'Activate Confirm clear all to remove every site rule.'
+            ));
             return;
         }
 
         disarm();
-        save({}, 'All site rules cleared.');
+        save({}, t('siteRulesCleared', 'All site rules cleared.'));
     });
 
     sync();

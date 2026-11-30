@@ -23,6 +23,7 @@ import {
     SPACING_PRESETS,
     spacingValuesFor
 } from './style-defaults.js';
+import { t } from './i18n.js';
 
 const SPACING_KEYS = [
     'letterSpacing',
@@ -125,16 +126,36 @@ export function initTextStylingControls({
     };
 
     Object.entries(FONT_LABELS).forEach(([value, label]) => {
-        addOption(fontSelect, value, label);
+        addOption(fontSelect, value, t({
+            sans: 'fontSans',
+            serif: 'fontSerif',
+            mono: 'fontMono',
+            opendyslexic: 'fontOpenDyslexic'
+        }[value], label));
     });
     Object.entries(SPACING_PRESETS).forEach(([value, preset]) => {
-        addOption(presetSelect, value, preset.label);
+        addOption(presetSelect, value, t({
+            comfortable: 'spacingComfortable',
+            wcag: 'spacingWcag',
+            custom: 'spacingCustom'
+        }[value], preset.label));
     });
     Object.entries(HIGHLIGHT_COLORS).forEach(([value, color]) => {
-        addOption(colorSelect, value, color.label);
+        addOption(colorSelect, value, t({
+            yellow: 'highlightYellow',
+            green: 'highlightGreen',
+            blue: 'highlightBlue',
+            pink: 'highlightPink',
+            orange: 'highlightOrange'
+        }[value], color.label));
     });
     HIGHLIGHT_STYLES.forEach((value) => {
-        addOption(styleSelect, value, HIGHLIGHT_STYLE_LABELS[value]);
+        addOption(styleSelect, value, t({
+            auto: 'styleAuto',
+            background: 'styleBackground',
+            'force-background': 'styleForceBackground',
+            underline: 'styleUnderline'
+        }[value], HIGHLIGHT_STYLE_LABELS[value]));
     });
 
     SPACING_KEYS.forEach((key) => {
@@ -293,7 +314,7 @@ export function initTextStylingControls({
     resetButton.addEventListener('click', () => {
         const defaults = { ...normalizeTextDefaults() };
         commit(defaults);
-        announce('Text styling reset to defaults.');
+        announce(t('textStylingReset', 'Text styling reset to defaults.'));
     });
 
     sync();

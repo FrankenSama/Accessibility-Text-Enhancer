@@ -3,6 +3,7 @@
 // reasoned about without the UI.
 
 import { CONFIG, STATE } from './core.js';
+import { t } from './i18n.js';
 import {
     closestBlock,
     getBlocksForRange,
@@ -319,9 +320,22 @@ export function totalPrepared(targets) {
  */
 export function tooLongMessage(prepared, scope) {
     const suggestion = scope === 'block'
-        ? 'Select less text and try again.'
-        : 'Select less text, or Shift-click to translate one paragraph.';
+        ? t(
+            'translationTooLongSelectionSuggestion',
+            'Select less text and try again.'
+        )
+        : t(
+            'translationTooLongBlockSuggestion',
+            'Select less text, or Shift-click to translate one paragraph.'
+        );
 
-    return `That selection is ${prepared.characters} characters; the limit is ` +
-        `${prepared.maxChars}. ${suggestion}`;
+    return t(
+        'translationTooLongCount',
+        'That selection is {characters} characters; the limit is {limit}. {suggestion}',
+        {
+            characters: prepared.characters,
+            limit: prepared.maxChars,
+            suggestion
+        }
+    );
 }

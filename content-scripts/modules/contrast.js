@@ -1,6 +1,7 @@
 // WCAG colour math and the contrast command.
 
 import { notify } from './feedback.js';
+import { t } from './i18n.js';
 
 /**
  * Parse an rgb()/rgba() colour string into channel values.
@@ -162,5 +163,13 @@ export function fixTextContrast(element, options = {}) {
     const newColor = useBlack ? '#000000' : '#ffffff';
 
     element.style.setProperty('color', newColor, 'important');
-    notify(options, `Contrast fixed: ${useBlack ? 'Black' : 'White'} text`);
+    notify(options, t(
+        'commandContrastFixed',
+        'Contrast fixed: {colour} text',
+        {
+            colour: useBlack
+                ? t('commandBlack', 'Black')
+                : t('commandWhite', 'White')
+        }
+    ));
 }

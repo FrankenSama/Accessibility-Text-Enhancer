@@ -6,8 +6,19 @@ import {
     siteOrigin
 } from '../content-scripts/modules/prefs.js';
 import { CONFIG } from '../content-scripts/modules/core.js';
+import { applyTranslations, t, uiLanguage } from '../content-scripts/modules/i18n.js';
+import {
+    formatShortcutBinding,
+    normalizeShortcutBindings
+} from '../content-scripts/modules/shortcut-defs.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+    applyTranslations(document);
+    document.documentElement.lang = uiLanguage();
+
+    document.getElementById('version').textContent =
+        `v${chrome.runtime.getManifest().version}`;
+
     const toggle = document.getElementById('toggle');
     const statusDiv = document.getElementById('status');
     const currentDomain = document.getElementById('currentDomain');
@@ -38,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     function formatShortcut(shortcut) {
         if (!shortcut) {
-            return 'Not set';
+            return t('popupNotSet', 'Not set');
         }
 
         if (isMac) {
@@ -67,6 +78,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 key.textContent = formatShortcut(command.shortcut);
             }
         });
+    });
+
+    // In-page commands can be rebound in Settings, so keep the popup list in
+    // step with the stored map instead of showing the shipped defaults.
+    function applyInPageShortcuts(bindings) {
+        const map = normalizeShortcutBindings(bindings);
+        ['bold', 'highlight', 'read'].forEach((command) => {
+            const key = document.querySelector(
+                `.shortcut-key[data-command="${command}"]`
+            );
+            if (key) {
+                key.textContent = formatShortcutBinding(map[command]);
+            }
+        });
+    }
+
+    chrome.storage.sync.get(['shortcutBindings'], (result) => {
+        if (!chrome.runtime.lastError) {
+            applyInPageShortcuts(result.shortcutBindings);
+        }
     });
 
     // Chrome blocks chrome:// links in extension pages, so open the shortcut
@@ -100,12 +131,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const isEnabled = effectiveEnabled();
         const rule = ruleForOrigin(siteRules, origin);
 
-        statusDiv.textContent = isEnabled ? '✓ Active' : '✗ Disabled';
+        statusDiv.textContent = isEnabled
+            ? t('popupActive', '✓ Active')
+            : t('popupDisabled', '✗ Disabled');
 
         if (rule) {
             statusDiv.textContent += rule === 'on'
-                ? ' — always on here'
-                : ' — always off here';
+                ? t('popupAlwaysOnHere', ' — always on here')
+                : t('popupAlwaysOffHere', ' — always off here');
         }
 
         statusDiv.classList.toggle('active', isEnabled);
@@ -191,7 +224,11 @@ document.addEventListener('DOMContentLoaded', () => {
             Object.keys(rules).length >= CONFIG.maxSiteRules) {
             syncSiteRuleControl();
             updateStatus();
-            statusDiv.textContent = `Site rule limit reached (${CONFIG.maxSiteRules})`;
+            statusDiv.textContent = t(
+                'popupSiteRuleLimit',
+                'Site rule limit reached ({limit})',
+                { limit: CONFIG.maxSiteRules }
+            );
             return;
         }
 
@@ -208,7 +245,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 // value so it does not claim a rule that was not saved.
                 syncSiteRuleControl();
                 updateStatus();
-                statusDiv.textContent = 'Could not save this site rule';
+                statusDiv.textContent = t(
+                    'popupSiteRuleSaveFailed',
+                    'Could not save this site rule'
+                );
                 return;
             }
 
@@ -231,6 +271,10 @@ document.addEventListener('DOMContentLoaded', () => {
             siteRules = normalizeSiteRules(changes.siteRules.newValue);
             syncSiteRuleControl();
             updateStatus();
+        }
+
+        if (areaName === 'sync' && changes.shortcutBindings) {
+            applyInPageShortcuts(changes.shortcutBindings.newValue);
         }
     });
 });

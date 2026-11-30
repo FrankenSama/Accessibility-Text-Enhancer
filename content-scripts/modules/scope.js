@@ -7,6 +7,17 @@ import {
     getExactElement,
     wrapRange
 } from './dom.js';
+import { t } from './i18n.js';
+
+const COMMAND_LABEL_KEYS = {
+    bold: 'commandBold',
+    highlight: 'commandHighlight',
+    sizeDown: 'commandSizeDown',
+    sizeUp: 'commandSizeUp',
+    fontStyle: 'commandFont',
+    spacing: 'commandSpacing',
+    contrast: 'commandContrast'
+};
 
 /**
  * The scope a command uses when the user does not override it.
@@ -88,7 +99,7 @@ export function resolveScope(range, command, options = {}) {
  * @returns {string}
  */
 export function commandLabel(command) {
-    return COMMAND_LABELS[command] || 'Change';
+    return t(COMMAND_LABEL_KEYS[command], COMMAND_LABELS[command] || 'Change');
 }
 
 /**
@@ -101,17 +112,42 @@ export function describeScope(command, resolved) {
     const label = commandLabel(command);
 
     if (resolved.scope === 'selection') {
-        return `${label} applied to selection`;
+        return t(
+            'commandAppliedToSelection',
+            '{command} applied to selection',
+            { command: label }
+        );
     }
 
     const count = resolved.targets.length;
-    const paragraphs = `${count} paragraph${count === 1 ? '' : 's'}`;
 
     if (resolved.fallback) {
-        return `Selection spans blocks — ${label.toLowerCase()} applied to ${paragraphs}`;
+        return t(
+            'commandAppliedSpanningBlocks',
+            'Selection spans blocks — {command} applied to {paragraphs}',
+            {
+                command: label.toLowerCase(),
+                paragraphs: t(
+                    count === 1 ? 'paragraphOne' : 'paragraphOther',
+                    count === 1 ? '1 paragraph' : '{count} paragraphs',
+                    { count }
+                )
+            }
+        );
     }
 
-    return `${label} applied to ${paragraphs}`;
+    return t(
+        'commandAppliedToParagraphs',
+        '{command} applied to {paragraphs}',
+        {
+            command: label,
+            paragraphs: t(
+                count === 1 ? 'paragraphOne' : 'paragraphOther',
+                count === 1 ? '1 paragraph' : '{count} paragraphs',
+                { count }
+            )
+        }
+    );
 }
 
 /**

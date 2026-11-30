@@ -7,97 +7,103 @@
 </head>
 <body>
     <div class="header">
-        <h2>Accessibility Text Enhancer</h2>
-        <p>Real-time text enhancement for everyone</p>
+        <h2 data-i18n="popupTitle">Accessibility Text Enhancer</h2>
+        <p data-i18n="popupTagline">Real-time text enhancement for everyone</p>
     </div>
 
     <div class="main-toggle">
         <div class="toggle-container">
-            <span class="toggle-label">Extension Status</span>
+            <span class="toggle-label" data-i18n="popupStatusLabel">Extension Status</span>
             <div class="toggle-controls">
                 <button type="button" id="openSettings" class="settings-entry"
+                    data-i18n-aria-label="popupSettings"
+                    data-i18n-title="popupSettings"
                     aria-label="Settings" title="Settings">
                     <span aria-hidden="true">⚙️</span>
                 </button>
                 <label class="switch">
-                    <input type="checkbox" id="toggle" aria-label="Enable Accessibility Text Enhancer">
+                    <input type="checkbox" id="toggle"
+                        data-i18n-aria-label="popupEnable"
+                        aria-label="Enable Accessibility Text Enhancer">
                     <span class="slider" aria-hidden="true"></span>
                 </label>
             </div>
         </div>
-        <div id="status" role="status" aria-live="polite">Loading...</div>
+        <div id="status" role="status" aria-live="polite" data-i18n="popupLoading">Loading...</div>
     </div>
 
     <div class="stats">
         <div class="stat-item">
-            <span class="stat-label">Current Domain</span>
+            <span class="stat-label" data-i18n="popupCurrentDomain">Current Domain</span>
             <span class="stat-value" id="currentDomain">-</span>
         </div>
         <div class="site-rule" hidden>
-            <label class="site-rule-label" for="siteRule">This site</label>
+            <label class="site-rule-label" for="siteRule"
+                data-i18n="popupThisSite">This site</label>
             <select id="siteRule" class="site-rule-select" disabled>
-                <option value="">Use global setting</option>
-                <option value="on">Always on</option>
-                <option value="off">Always off</option>
+                <option value="" data-i18n="popupUseGlobal">Use global setting</option>
+                <option value="on" data-i18n="popupAlwaysOn">Always on</option>
+                <option value="off" data-i18n="popupAlwaysOff">Always off</option>
             </select>
         </div>
     </div>
 
     <div class="info">
-        <strong>💡 Quick Start</strong>
-        <p>Select text on a page to open the toolbar, then use its buttons to enhance the text.</p>
+        <strong data-i18n="popupQuickStart">💡 Quick Start</strong>
+        <p data-i18n="popupQuickStartText">Select text on a page to open the toolbar, then use its buttons to enhance the text.</p>
     </div>
 
     <details class="shortcuts">
         <summary class="shortcuts-summary">
-            <span>⌨️ Keyboard Shortcuts</span>
+            <span data-i18n="popupShortcuts">⌨️ Keyboard Shortcuts</span>
         </summary>
 
         <div class="shortcut-list">
             <div class="shortcut-item">
-                <span>Open Extension</span>
+                <span data-i18n="popupOpenExtension">Open Extension</span>
                 <span class="shortcut-key" data-command="_execute_action">Ctrl+Shift+Y</span>
             </div>
             <div class="shortcut-item">
-                <span>Toggle Extension</span>
+                <span data-i18n="popupToggleExtension">Toggle Extension</span>
                 <span class="shortcut-key" data-command="toggle-extension">Ctrl+Shift+E</span>
             </div>
             <div class="shortcut-item">
-                <span>Focus Toolbar</span>
+                <span data-i18n="popupFocusToolbar">Focus Toolbar</span>
                 <span class="shortcut-key" data-command="focus-toolbar">Ctrl+Shift+F</span>
             </div>
             <div class="shortcut-item">
-                <span>Bold</span>
-                <span class="shortcut-key">Alt+Shift+B</span>
+                <span data-i18n="popupBold">Bold</span>
+                <span class="shortcut-key" data-command="bold">Alt+Shift+B</span>
             </div>
             <div class="shortcut-item">
-                <span>Highlight</span>
-                <span class="shortcut-key">Alt+Shift+H</span>
+                <span data-i18n="popupHighlight">Highlight</span>
+                <span class="shortcut-key" data-command="highlight">Alt+Shift+H</span>
             </div>
             <div class="shortcut-item">
-                <span>Read Aloud</span>
-                <span class="shortcut-key">Alt+Shift+R</span>
+                <span data-i18n="popupReadAloud">Read Aloud</span>
+                <span class="shortcut-key" data-command="read">Alt+Shift+R</span>
             </div>
             <div class="shortcut-item">
-                <span>Undo</span>
+                <span data-i18n="popupUndo">Undo</span>
                 <span class="shortcut-key">Ctrl+Z</span>
             </div>
             <div class="shortcut-item">
-                <span>Redo</span>
+                <span data-i18n="popupRedo">Redo</span>
                 <span class="shortcut-key">Ctrl+Y</span>
             </div>
 
-            <button type="button" class="manage-shortcuts" id="manageShortcuts">
+            <button type="button" class="manage-shortcuts" id="manageShortcuts"
+                data-i18n="popupManageShortcuts">
                 Manage shortcuts
             </button>
         </div>
     </details>
 
     <div class="footer">
-        <a href="https://github.com/FrankenSama/accessibility-text-enhancer" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/FrankenSama/accessibility-text-enhancer" target="_blank" rel="noopener noreferrer" data-i18n="popupViewGithub">
             View on GitHub
         </a>
-        <div class="version">v1.9.1</div>
+        <div class="version" id="version"></div>
     </div>
 
     <script type="module" src="popup.js"></script>

@@ -4,6 +4,7 @@ import { CONFIG, SKIP_SELECTOR, STATE } from './core.js';
 import { buildSentenceMap, buildSpeechChunks } from './text.js';
 import { buildTextMap, closestBlock, rangeFromOffsets } from './dom.js';
 import { showToast } from './toast.js';
+import { t } from './i18n.js';
 import { createToolbar, positionToolbar, updateToolbarReadingState } from './toolbar.js';
 import { followReadingRange } from './reading-aids-ui.js';
 
@@ -44,7 +45,11 @@ export function populateVoiceSelect() {
 
     const automatic = document.createElement('option');
     automatic.value = '';
-    automatic.textContent = `Automatic (${getPageLanguage()})`;
+    automatic.textContent = t(
+        'voiceAutomaticWithLanguage',
+        'Automatic ({language})',
+        { language: getPageLanguage() }
+    );
     select.appendChild(automatic);
 
     voices
@@ -54,7 +59,7 @@ export function populateVoiceSelect() {
             const option = document.createElement('option');
             option.value = voice.voiceURI;
             option.textContent = `${voice.name} (${voice.lang})` +
-                (voice.default ? ' — default' : '');
+                (voice.default ? t('voiceDefaultSuffix', ' — default') : '');
             select.appendChild(option);
         });
 
@@ -117,7 +122,7 @@ export function setupVoiceListener() {
  */
 export function toggleReadAloud(options = {}) {
     if (!('speechSynthesis' in window)) {
-        showToast('Speech synthesis not supported', { error: true });
+        showToast(t('readingUnsupported', 'Speech synthesis not supported'), { error: true });
         return;
     }
 
@@ -152,7 +157,10 @@ export function toggleReadAloud(options = {}) {
         : getReadingTarget();
 
     if (!range) {
-        showToast('Select text or place the cursor in a paragraph');
+        showToast(t(
+            'readingSelectText',
+            'Select text or place the cursor in a paragraph'
+        ));
         return;
     }
 
@@ -303,7 +311,7 @@ function startReading(range, options = {}) {
  */
 function beginReading(reading) {
     if (!('speechSynthesis' in window)) {
-        showToast('Speech synthesis not supported', { error: true });
+        showToast(t('readingUnsupported', 'Speech synthesis not supported'), { error: true });
         return;
     }
 
@@ -321,7 +329,7 @@ function beginReading(reading) {
     );
 
     if (chunks.length === 0) {
-        showToast('Nothing to read');
+        showToast(t('readingNothingToRead', 'Nothing to read'));
         return;
     }
 
@@ -522,7 +530,10 @@ function queueSpeechChunk(session, index) {
 
         console.warn('Speech synthesis error:', event.error);
         stopReading({ silent: true });
-        showToast('Reading stopped — the voice could not speak this text', { error: true });
+        showToast(t(
+            'readingVoiceFailed',
+            'Reading stopped — the voice could not speak this text'
+        ), { error: true });
     };
 
     session.utterance = utterance;
@@ -531,7 +542,7 @@ function queueSpeechChunk(session, index) {
     } catch (error) {
         console.warn('Speech synthesis threw:', error);
         stopReading({ silent: true });
-        showToast('Reading could not start', { error: true });
+        showToast(t('readingCouldNotStart', 'Reading could not start'), { error: true });
     }
 }
 
@@ -545,7 +556,7 @@ function pauseReading() {
 
     window.speechSynthesis.pause();
     STATE.speech.paused = true;
-    showToast('Reading paused');
+    showToast(t('readingPaused', 'Reading paused'));
     updateToolbarReadingState();
 }
 
@@ -559,7 +570,7 @@ function resumeReading() {
 
     window.speechSynthesis.resume();
     STATE.speech.paused = false;
-    showToast('Reading resumed');
+    showToast(t('readingResumed', 'Reading resumed'));
     updateToolbarReadingState();
 }
 
@@ -582,7 +593,7 @@ export function stopReading(options = {}) {
     updateToolbarReadingState();
 
     if (wasReading && !options.silent) {
-        showToast('Reading stopped');
+        showToast(t('readingStopped', 'Reading stopped'));
     }
 }
 
@@ -597,7 +608,7 @@ function finishReading() {
     updateToolbarReadingState();
 
     if (wasReading) {
-        showToast('Finished reading');
+        showToast(t('readingFinished', 'Finished reading'));
     }
 }
 

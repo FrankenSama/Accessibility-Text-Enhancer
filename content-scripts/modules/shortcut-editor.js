@@ -6,8 +6,10 @@ import {
     bindingFromEvent,
     formatShortcutBinding,
     normalizeShortcutBindings,
+    shortcutCommandLabel,
     validateShortcut
 } from './shortcut-defs.js';
+import { t } from './i18n.js';
 
 /**
  * Build one row per configurable command.
@@ -27,7 +29,7 @@ function buildRows(list, prefix, startRecording) {
         const label = document.createElement('span');
         label.className = 'shortcut-name';
         label.id = `${prefix}shortcut-name-${item.id}`;
-        label.textContent = item.label;
+        label.textContent = shortcutCommandLabel(item);
 
         const button = document.createElement('button');
         button.type = 'button';
@@ -80,13 +82,24 @@ export function initShortcutEditor(options) {
             }
             const label = formatShortcutBinding(bindings[item.id]);
             const recordingThis = recording === item.id;
-            button.textContent = recordingThis ? 'Press keys…' : label;
+            const name = shortcutCommandLabel(item);
+            button.textContent = recordingThis
+                ? t('shortcutPressKeys', 'Press keys…')
+                : label;
             button.classList.toggle('recording', recordingThis);
             button.setAttribute(
                 'aria-label',
                 recordingThis
-                    ? `Recording shortcut for ${item.label}`
-                    : `Change shortcut for ${item.label}, currently ${label}`
+                    ? t(
+                        'shortcutRecordingLabel',
+                        'Recording shortcut for {command}',
+                        { command: name }
+                    )
+                    : t(
+                        'shortcutChangeLabel',
+                        'Change shortcut for {command}, currently {shortcut}',
+                        { command: name, shortcut: label }
+                    )
             );
         }
     };
@@ -111,14 +124,17 @@ export function initShortcutEditor(options) {
             if (!saved) {
                 bindings = normalizeShortcutBindings(getBindings());
                 render();
-                announce('Could not save the shortcut.');
+                announce(t(
+                    'shortcutSaveFailed',
+                    'Could not save the shortcut.'
+                ));
                 buttons.get(command)?.focus();
                 return;
             }
 
             bindings = normalizeShortcutBindings(getBindings());
             render();
-            announce(`${item?.label || 'Shortcut'}: ${label}`);
+            announce(`${shortcutCommandLabel(item)}: ${label}`);
             buttons.get(command)?.focus();
         });
     };
@@ -164,7 +180,10 @@ export function initShortcutEditor(options) {
 
         const binding = bindingFromEvent(event);
         if (!binding) {
-            announce('Use Alt+Shift with a letter or an arrow key.');
+            announce(t(
+                'shortcutUseModifiers',
+                'Use Alt+Shift with a letter or an arrow key.'
+            ));
             return;
         }
 
@@ -188,8 +207,8 @@ export function initShortcutEditor(options) {
             bindings = normalizeShortcutBindings(getBindings());
             render();
             announce(saved
-                ? 'All shortcuts reset to defaults.'
-                : 'Could not reset the shortcuts.');
+                ? t('shortcutsResetDone', 'All shortcuts reset to defaults.')
+                : t('shortcutsResetFailed', 'Could not reset the shortcuts.'));
         });
     });
 

@@ -3,6 +3,7 @@
 import { CONFIG, STATE } from './core.js';
 import { showToast } from './toast.js';
 import { updateToolbarState } from './toolbar.js';
+import { t } from './i18n.js';
 
 // ==================== HISTORY MANAGEMENT ====================
 
@@ -438,24 +439,31 @@ function applyHistoryEntry(entry, side) {
  */
 export function undo() {
     if (STATE.historyIndex < 0) {
-        showToast('Nothing to undo');
+        showToast(t('historyNothingToUndo', 'Nothing to undo'));
         return;
     }
 
     const entry = STATE.history[STATE.historyIndex];
-    const label = entry.label || 'change';
+    const label = entry.label || t('commandChange', 'change');
     STATE.historyIndex--;
 
     const applied = applyHistoryEntry(entry, 'before');
     updateToolbarState();
 
     if (applied === 0) {
-        showToast(`Could not undo ${label} — the change is no longer on the page`,
-            { error: true });
+        showToast(t(
+            'historyUndoMissing',
+            'Could not undo {label} — the change is no longer on the page',
+            { label }
+        ), { error: true });
     } else if (applied < entrySize(entry)) {
-        showToast(`Undone: ${label} (some targets were no longer on the page)`);
+        showToast(t(
+            'historyUndoPartial',
+            'Undone: {label} (some targets were no longer on the page)',
+            { label }
+        ));
     } else {
-        showToast(`Undone: ${label}`);
+        showToast(t('historyUndone', 'Undone: {label}', { label }));
     }
 }
 
@@ -464,24 +472,31 @@ export function undo() {
  */
 export function redo() {
     if (STATE.historyIndex >= STATE.history.length - 1) {
-        showToast('Nothing to redo');
+        showToast(t('historyNothingToRedo', 'Nothing to redo'));
         return;
     }
 
     STATE.historyIndex++;
     const entry = STATE.history[STATE.historyIndex];
-    const label = entry.label || 'change';
+    const label = entry.label || t('commandChange', 'change');
 
     const applied = applyHistoryEntry(entry, 'after');
     updateToolbarState();
 
     if (applied === 0) {
-        showToast(`Could not redo ${label} — the change is no longer on the page`,
-            { error: true });
+        showToast(t(
+            'historyRedoMissing',
+            'Could not redo {label} — the change is no longer on the page',
+            { label }
+        ), { error: true });
     } else if (applied < entrySize(entry)) {
-        showToast(`Redone: ${label} (some targets were no longer on the page)`);
+        showToast(t(
+            'historyRedoPartial',
+            'Redone: {label} (some targets were no longer on the page)',
+            { label }
+        ));
     } else {
-        showToast(`Redone: ${label}`);
+        showToast(t('historyRedone', 'Redone: {label}', { label }));
     }
 }
 
@@ -524,7 +539,7 @@ export function hasPageChanges() {
  */
 export function resetPageChanges() {
     if (!hasPageChanges()) {
-        showToast('Nothing to reset');
+        showToast(t('historyNothingToReset', 'Nothing to reset'));
         return false;
     }
 
@@ -561,6 +576,6 @@ export function resetPageChanges() {
     STATE.savedRange = null;
 
     updateToolbarState();
-    showToast('Page reset — all changes removed');
+    showToast(t('historyPageReset', 'Page reset — all changes removed'));
     return true;
 }
