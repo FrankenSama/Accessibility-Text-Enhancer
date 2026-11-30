@@ -11,7 +11,7 @@ or the reading assistant.
 
 | Platform | Screen reader | Status |
 |----------|---------------|--------|
-| Windows | NVDA 2026.3 | Verified for v1.3.0 on 2026-11-06; v1.6.0 Speech Viewer pass on 2026-11-24 (37/37); v1.7.0 in-place translation Speech Viewer pass on 2026-11-26 (13/13); v1.8.0 reading-flow Speech Viewer pass on 2026-11-26 (17/17); v1.9.0 translation and selection pass on 2026-11-27 (13/13); v1.9.1 hardening pass on 2026-11-27 (15/15) |
+| Windows | NVDA 2026.3 | Verified for v1.3.0 on 2026-11-06; v1.6.0 Speech Viewer pass on 2026-11-24 (37/37); v1.7.0 in-place translation Speech Viewer pass on 2026-11-26 (13/13); v1.8.0 reading-flow Speech Viewer pass on 2026-11-26 (17/17); v1.9.0 translation and selection pass on 2026-11-27 (13/13); v1.9.1 hardening pass on 2026-11-27 (15/15); v2.0.0 context, shortcut, and localization pass on 2026-11-30 (15/15) |
 | macOS | VoiceOver | Not tested — no macOS hardware available |
 | Linux | Orca | Not tested — no Linux environment available |
 
@@ -244,6 +244,7 @@ what identifies the defect.
 | v1.8.0 reading flow (Speech Viewer) | Windows 11 Home 26200 | 156.0.8078.47 | NVDA 2026.3 (Portuguese UI) | Maintainer | 2026-11-26 | Pass | Not run | Not run | Not run | 17/17 captured announcements covering the Read Aloud button, caret and shift-click continuation, Space pause/resume, Stop, the settings dialog, the Comfortable preset, ruler follows, focus dim, Escape, and the focus-mode/ruler shortcuts. Continuous speech and auto-scroll were covered by the automated reading-flow suite; a live listening pass was not run. |
 | v1.9.0 translation and selection (Speech Viewer) | Windows 11 Home 26200 | 156.0.8078.47 | NVDA 2026.3 (Portuguese UI) | Maintainer | 2026-11-27 | Pass | Pass with notes | Not run | Not run | 13/13 captured announcements covering the Translate button, multi-block progress and completion, grouped Undo/Redo, restoring both wrappers in one action, Swap languages, paragraph and sentence selection, the Settings search field, result count, no-match message, and Escape keeping the dialog open. The Settings column covers search only; the rest of the dialog was covered by earlier passes. Page integrity by the automated harness. |
 | v1.9.1 hardening (Speech Viewer) | Windows 11 Home 26200 | 156.0.8078.47 | NVDA 2026.3 (Portuguese UI) | Maintainer | 2026-11-27 | Pass | Pass with notes | Not run | Not run | 15/15 captured announcements re-running the v1.9.0 translation and selection checks plus the new Settings search reveal: a collapsed Custom spacing group reports "No settings match", and revealing it announces "1 setting matches". The Settings column covers search only; the history and rollback fixes did not change any spoken wording. Page integrity by the automated harness. |
+| v2.0.0 (Speech Viewer) | Windows 11 Home 26200 | 156.0.8078.47 | NVDA 2026.3 (Portuguese UI) | Maintainer | 2026-11-30 | Pass | Pass | Not run | Not run | 15/15 captured announcements covering context-menu Bold on a selection and a paragraph, the editable-region guard, child-frame routing, the subframe Read Aloud guard, shortcut labels, recording, conflict and reset, plus Brazilian Portuguese toolbar, toast, Settings dialog, shortcut editor, options page, and popup labels. |
 
 Use **Pass**, **Pass with notes**, or **Fail** for each section.
 
