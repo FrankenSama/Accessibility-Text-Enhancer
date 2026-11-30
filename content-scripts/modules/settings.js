@@ -50,13 +50,6 @@ let textStylingControls = null;
 let settingsSearch = null;
 let shortcutEditor = null;
 
-const PRESET_LABEL_KEYS = {
-    comfortable: 'presetComfortable',
-    dyslexia: 'presetDyslexia',
-    'low-vision': 'presetLowVision',
-    focus: 'presetFocus'
-};
-
 // ==================== SETTINGS PANEL ====================
 
 /**
@@ -204,7 +197,7 @@ export function showSettingsPanel() {
                     <button type="button" class="action-btn preset-btn"
                         data-preset="${preset.id}"
                         title="${t(preset.descriptionKey, preset.description)}">${t(
-                            PRESET_LABEL_KEYS[preset.id] || 'presetComfortable',
+                            preset.labelKey || 'presetComfortable',
                             preset.name
                         )}</button>
                 `).join('')}
@@ -585,7 +578,7 @@ function applyReadingPreset(id) {
 
     refreshTextCommandLabels();
     syncTextStylingControls();
-    showToast(t('readingPresetApplied', 'Reading preset: {preset}', { preset: t(PRESET_LABEL_KEYS[preset.id] || 'presetComfortable', preset.name) }));
+    showToast(t('readingPresetApplied', 'Reading preset: {preset}', { preset: t(preset.labelKey || 'presetComfortable', preset.name) }));
 }
 
 /**

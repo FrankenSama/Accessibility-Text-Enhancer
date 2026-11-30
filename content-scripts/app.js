@@ -557,8 +557,17 @@ function handleSelectionChange() {
  */
 function isInteractiveTarget(target) {
     return Boolean(target?.closest?.(
-        'button, a[href], summary, [role="button"], [role="link"], ' +
-        '[role="menuitem"]'
+        'button, a[href], summary, input, select, textarea, ' +
+        '[contenteditable]:not([contenteditable="false"]), ' +
+        '[role="button"], [role="link"], [role="menuitem"], ' +
+        '[role="menuitemcheckbox"], [role="menuitemradio"], ' +
+        '[role="checkbox"], [role="radio"], [role="switch"], ' +
+        '[role="tab"], [role="option"], [role="combobox"], ' +
+        '[role="listbox"], [role="menu"], [role="menubar"], ' +
+        '[role="radiogroup"], [role="tablist"], [role="tree"], ' +
+        '[role="treeitem"], [role="grid"], [role="gridcell"], ' +
+        '[role="columnheader"], [role="rowheader"], [role="slider"], ' +
+        '[role="spinbutton"], [role="textbox"], [role="searchbox"]'
     ));
 }
 

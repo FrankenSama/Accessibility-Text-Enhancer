@@ -13,24 +13,22 @@ import {
 import { loadOpenDyslexicFonts } from './fonts.js';
 import {
     FONT_LABELS,
+    FONT_LABEL_KEYS,
     fontStackFor,
     HIGHLIGHT_COLORS,
+    HIGHLIGHT_LABEL_KEYS,
     HIGHLIGHT_STYLE_LABELS,
+    HIGHLIGHT_STYLE_LABEL_KEYS,
     HIGHLIGHT_STYLES,
     highlightValuesFor,
     normalizeTextDefaults,
     SPACING_LIMITS,
+    SPACING_KEYS,
     SPACING_PRESETS,
+    SPACING_LABEL_KEYS,
     spacingValuesFor
 } from './style-defaults.js';
 import { t } from './i18n.js';
-
-const SPACING_KEYS = [
-    'letterSpacing',
-    'wordSpacing',
-    'lineHeight',
-    'paragraphSpacing'
-];
 
 /**
  * Append one option to a select.
@@ -126,36 +124,24 @@ export function initTextStylingControls({
     };
 
     Object.entries(FONT_LABELS).forEach(([value, label]) => {
-        addOption(fontSelect, value, t({
-            sans: 'fontSans',
-            serif: 'fontSerif',
-            mono: 'fontMono',
-            opendyslexic: 'fontOpenDyslexic'
-        }[value], label));
+        addOption(fontSelect, value, t(FONT_LABEL_KEYS[value], label));
     });
     Object.entries(SPACING_PRESETS).forEach(([value, preset]) => {
-        addOption(presetSelect, value, t({
-            comfortable: 'spacingComfortable',
-            wcag: 'spacingWcag',
-            custom: 'spacingCustom'
-        }[value], preset.label));
+        addOption(
+            presetSelect,
+            value,
+            t(SPACING_LABEL_KEYS[value], preset.label)
+        );
     });
     Object.entries(HIGHLIGHT_COLORS).forEach(([value, color]) => {
-        addOption(colorSelect, value, t({
-            yellow: 'highlightYellow',
-            green: 'highlightGreen',
-            blue: 'highlightBlue',
-            pink: 'highlightPink',
-            orange: 'highlightOrange'
-        }[value], color.label));
+        addOption(colorSelect, value, t(HIGHLIGHT_LABEL_KEYS[value], color.label));
     });
     HIGHLIGHT_STYLES.forEach((value) => {
-        addOption(styleSelect, value, t({
-            auto: 'styleAuto',
-            background: 'styleBackground',
-            'force-background': 'styleForceBackground',
-            underline: 'styleUnderline'
-        }[value], HIGHLIGHT_STYLE_LABELS[value]));
+        addOption(
+            styleSelect,
+            value,
+            t(HIGHLIGHT_STYLE_LABEL_KEYS[value], HIGHLIGHT_STYLE_LABELS[value])
+        );
     });
 
     SPACING_KEYS.forEach((key) => {

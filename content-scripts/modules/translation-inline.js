@@ -311,7 +311,7 @@ function openBubble(options) {
             </div>
         </div>
         <div class="translation-status" role="status" aria-live="polite"></div>
-        <div class="translation-error" role="alert" hidden></div>
+        <div class="translation-error" role="alert" tabindex="-1" hidden></div>
         <div class="translation-actions">
             <button type="button" class="translation-submit"
                 data-i18n="translationAction">Translate</button>
@@ -540,7 +540,6 @@ function requestTranslation() {
 
     const createController = new AbortController();
     const requestController = new AbortController();
-    let lastProgressBucket = -1;
     state.createController = createController;
     state.requestController = requestController;
     state.creating = true;
@@ -550,6 +549,9 @@ function requestTranslation() {
     setBusy(true);
     setStatus(t('translationPreparingPack', 'Preparing language pack…'));
     positionTranslationBubble();
+    // Submit is hidden while the request runs. Keep keyboard focus inside
+    // the bubble by moving it to the visible Cancel control.
+    state.cancel.focus({ preventScroll: true });
 
     translateGroup(state, source, target, createController, requestController)
         .then((result) => {
@@ -805,6 +807,10 @@ function showBubbleError(message, retry) {
         : t('translationAction', 'Translate');
     if (retry) {
         bubbleState.submit.focus({ preventScroll: true });
+    } else {
+        // The error has tabindex="-1"; focusing it keeps the keyboard user
+        // inside the dialog and lets the alert be read in context.
+        bubbleState.error.focus({ preventScroll: true });
     }
 }
 
@@ -991,19 +997,19 @@ export function syncTranslationButton() {
             'Translate to {language} ({shortcut}) · Shift-click: paragraph',
             { language: name, shortcut: SHORTCUT_LABELS.translate }
         );
-        button.removeAttribute('aria-haspopup');
-        button.removeAttribute('aria-expanded');
     } else {
         button.dataset.tooltip = t(
             'translationTooltipChoose',
             'Translate ({shortcut}) · Choose a language',
             { shortcut: SHORTCUT_LABELS.translate }
         );
-        button.setAttribute('aria-haspopup', 'dialog');
-        if (bubbleState) {
-            button.setAttribute('aria-expanded', 'true');
-        } else {
-            button.setAttribute('aria-expanded', 'false');
-        }
     }
+
+    // Alt+Shift+S can open the bubble even after a target has been saved, so
+    // the dialog relationship must not depend on whether the target is set.
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute(
+        'aria-expanded',
+        bubbleState ? 'true' : 'false'
+    );
 }

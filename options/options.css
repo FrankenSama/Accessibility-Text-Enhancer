@@ -270,7 +270,6 @@ input[type="range"] {
     cursor: not-allowed;
 }
 
-.btn.link,
 .site-rule-remove {
     flex: 0 0 auto;
     padding: 6px 12px;
@@ -280,7 +279,6 @@ input[type="range"] {
     font-size: 13px;
 }
 
-.btn.link:hover:not(:disabled),
 .site-rule-remove:hover:not(:disabled) {
     background: var(--secondary);
 }
@@ -460,7 +458,6 @@ input[type="search"]:focus-visible,
         color: ButtonText;
     }
 
-    .btn.link,
     .site-rule-remove {
         background: ButtonFace;
         color: LinkText;

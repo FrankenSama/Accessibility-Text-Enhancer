@@ -2,7 +2,7 @@
 
 This roadmap tracks the accessibility work planned for Accessibility Text Enhancer. It is a living document: items move between phases as the project learns from real use, and nothing here is a commitment to a date.
 
-**Latest GitHub release:** v2.0.1 · **Chrome Web Store:** v1.8.1 · **Last updated:** 2026-11-30
+**Latest GitHub release:** v2.0.2 · **Chrome Web Store:** v1.8.1 · **Last updated:** 2026-11-30
 
 ## Guiding principles
 
@@ -51,9 +51,11 @@ This roadmap tracks the accessibility work planned for Accessibility Text Enhanc
 
 **v2.0.1 (cleanup patch):** fixes cross-origin frame site-rule handling so a top-page rule applies consistently inside iframes, routes frame feedback to the top frame so one action produces one toast, and keeps the extension's site-rule list on the options page instead of exposing every stored origin in the page DOM. Adds the missing language attribute and assertive error handling to the toast live region, finishes Portuguese localization for selection, extension-toggle, reading-start, and theme-switch feedback, fixes the options-page Chrome shortcut-manager link, and shortens both Portuguese manifest descriptions below the 132-character limit. The in-page settings dialog now links to the options page for site rules. Full harness 1,267 pass; NVDA 15/15; package 27/27.
 
-**Distribution:** v2.0.1 is the latest GitHub release: the v2.0.0 platform release plus the cross-origin frame, top-frame feedback, privacy, localization, and patch fixes above. The Chrome Web Store remains on v1.8.1 until the v2.0.1 package is uploaded.
+**v2.0.2 (accessibility patch):** keeps translation keyboard focus inside the bubble when the submit button is hidden: Cancel takes focus during preparation, and a failed request focuses the error or the visible recovery control. The Translate button now keeps `aria-haspopup="dialog"` and its expanded state tied to the bubble even after a target has been saved. Raises the focus ring to 3:1 contrast on both light and dark panels, darkens the popup gradient so white text stays above 4.5:1, includes the visible A-/A+/A symbols in the toolbar button names, restores focus to the selected block when the toolbar closes, and leaves Space to ARIA checkboxes, tabs, options, switches, and similar widgets during reading. Removes dead translation-bubble CSS and state and shares the font, spacing, and highlight label maps. Full harness 1,282 pass; NVDA 8/8; package 30/30.
 
-**Next:** v2.0.1 is released. Milestone 4, the Firefox and browser-API evaluation, remains a follow-up rather than a guaranteed release deliverable. Release plans are working documents kept locally and are not tracked; this roadmap is the public summary.
+**Distribution:** v2.0.2 is the latest GitHub release: the v2.0.0 platform release plus the v2.0.1 and v2.0.2 fixes above. The Chrome Web Store remains on v1.8.1 until the v2.0.2 package is uploaded; the verified v2.0.2 zip is ready for that upload.
+
+**Next:** v2.0.2 is released. Milestone 4, the Firefox and browser-API evaluation, remains a follow-up rather than a guaranteed release deliverable. Release plans are working documents kept locally and are not tracked; this roadmap is the public summary.
 
 ---
 

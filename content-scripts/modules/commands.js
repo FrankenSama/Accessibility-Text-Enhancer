@@ -31,9 +31,11 @@ import {
 } from './contrast.js';
 import {
     FONT_LABELS,
+    FONT_LABEL_KEYS,
     fontStackFor,
     highlightValuesFor,
     SPACING_PRESETS,
+    SPACING_LABEL_KEYS,
     spacingValuesFor
 } from './style-defaults.js';
 import { loadOpenDyslexicFonts } from './fonts.js';
@@ -47,19 +49,6 @@ import {
     isCommandApplied,
     resolveScope
 } from './scope.js';
-
-const FONT_LABEL_KEYS = {
-    sans: 'fontSans',
-    serif: 'fontSerif',
-    mono: 'fontMono',
-    opendyslexic: 'fontOpenDyslexic'
-};
-
-const SPACING_LABEL_KEYS = {
-    comfortable: 'spacingComfortable',
-    wcag: 'spacingWcag',
-    custom: 'spacingCustom'
-};
 
 // ==================== COMMAND HANDLING ====================
 

@@ -296,9 +296,6 @@ export function removeTranslationHistory(records) {
     const superseded = new Set(records);
     STATE.history = STATE.history.slice(0, STATE.historyIndex + 1);
     STATE.history = STATE.history.flatMap((entry) => {
-        if (entry.type === 'translation') {
-            return superseded.has(entry.record) ? [] : [entry];
-        }
         if (entry.type === 'translationGroup') {
             const group = entry.group.filter(
                 (item) => !superseded.has(item.record)

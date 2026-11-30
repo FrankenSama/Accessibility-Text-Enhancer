@@ -123,9 +123,6 @@ export const SHORTCUT_LABELS = {
     get bold() { return formatShortcutBinding(STATE.shortcutBindings.bold); },
     get highlight() { return formatShortcutBinding(STATE.shortcutBindings.highlight); },
     get read() { return formatShortcutBinding(STATE.shortcutBindings.read); },
-    get continueReading() {
-        return formatShortcutBinding(STATE.shortcutBindings.continueReading);
-    },
     get translate() { return formatShortcutBinding(STATE.shortcutBindings.translate); },
     get focusMode() { return formatShortcutBinding(STATE.shortcutBindings.focusMode); },
     get readingRuler() {

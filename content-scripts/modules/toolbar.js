@@ -7,11 +7,15 @@ import {
     STATE,
     TOGGLE_COMMANDS
 } from './core.js';
-import { getMountNode } from './dom.js';
+import { getMountNode, closestBlock } from './dom.js';
 import {
     FONT_LABELS,
+    FONT_LABEL_KEYS,
     HIGHLIGHT_COLORS,
-    SPACING_PRESETS
+    HIGHLIGHT_LABEL_KEYS,
+    HIGHLIGHT_STYLE_LABEL_KEYS,
+    SPACING_PRESETS,
+    SPACING_LABEL_KEYS
 } from './style-defaults.js';
 import { isTranslationAvailable } from './translation.js';
 import { showToast } from './toast.js';
@@ -70,34 +74,21 @@ function textCommandTooltips() {
     const colorValue = defaults.highlightColor in HIGHLIGHT_COLORS
         ? defaults.highlightColor
         : 'yellow';
-    const font = t({
-        sans: 'fontSans',
-        serif: 'fontSerif',
-        mono: 'fontMono',
-        opendyslexic: 'fontOpenDyslexic'
-    }[fontValue], FONT_LABELS[fontValue]);
+    const font = t(FONT_LABEL_KEYS[fontValue], FONT_LABELS[fontValue]);
     const preset = {
-        label: t({
-            comfortable: 'spacingComfortable',
-            wcag: 'spacingWcag',
-            custom: 'spacingCustom'
-        }[presetValue], SPACING_PRESETS[presetValue].label)
+        label: t(
+            SPACING_LABEL_KEYS[presetValue],
+            SPACING_PRESETS[presetValue].label
+        )
     };
     const color = HIGHLIGHT_COLORS[colorValue];
-    const name = t({
-        yellow: 'highlightYellow',
-        green: 'highlightGreen',
-        blue: 'highlightBlue',
-        pink: 'highlightPink',
-        orange: 'highlightOrange'
-    }[colorValue], color.label).toLowerCase();
+    const name = t(HIGHLIGHT_LABEL_KEYS[colorValue], color.label).toLowerCase();
     const style = defaults.highlightStyle === 'force-background'
         ? t('highlightStyleForceBackground', 'forced background')
-        : t({
-            auto: 'highlightStyleAuto',
-            background: 'highlightStyleBackground',
-            underline: 'highlightStyleUnderline'
-        }[defaults.highlightStyle], defaults.highlightStyle);
+        : t(
+            HIGHLIGHT_STYLE_LABEL_KEYS[defaults.highlightStyle],
+            defaults.highlightStyle
+        );
     const highlight = defaults.highlightStyle === 'auto'
         ? name
         : `${name} ${style}`;
@@ -136,7 +127,10 @@ export function refreshTextCommandLabels() {
         const button = toolbar.querySelector(`[data-command="${command}"]`);
         if (button) {
             button.dataset.tooltip = label;
-            button.setAttribute('aria-label', label);
+            button.setAttribute(
+                'aria-label',
+                command === 'fontStyle' ? `A ${label}` : label
+            );
         }
     });
 }
@@ -198,11 +192,11 @@ export function createToolbar() {
     if (!STATE.isExtensionEnabled || !STATE.isTopFrame) {
         return null;
     }
-    removeToolbar();
+    removeToolbar({ restoreFocus: false });
 
     const tooltips = textCommandTooltips();
     const translateButton = isTranslationAvailable()
-        ? `<button type="button" data-command="translate" class="icon-btn translate-btn" data-tooltip="${t('toolbarTranslateTooltip', 'Translate selection ({shortcut}) · Shift-click: paragraph', { shortcut: SHORTCUT_LABELS.translate })}" data-aria-label="${t('toolbarTranslateLabel', 'Translate')}" aria-keyshortcuts="${SHORTCUT_ARIA.translate}" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">文A</button>`
+        ? `<button type="button" data-command="translate" class="icon-btn" data-tooltip="${t('toolbarTranslateTooltip', 'Translate selection ({shortcut}) · Shift-click: paragraph', { shortcut: SHORTCUT_LABELS.translate })}" data-aria-label="${t('toolbarTranslateLabel', 'Translate')}" aria-keyshortcuts="${SHORTCUT_ARIA.translate}" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">文A</button>`
         : '';
     const toolbar = document.createElement('div');
     toolbar.id = CONFIG.toolbarId;
@@ -230,12 +224,12 @@ export function createToolbar() {
         </div>
 
         <div class="button-group">
-            <button type="button" data-command="sizeDown" class="size-btn" data-tooltip="${t('toolbarSizeDownTooltip', 'Decrease Size · Shift: selection')}">A-</button>
-            <button type="button" data-command="sizeUp" class="size-btn" data-tooltip="${t('toolbarSizeUpTooltip', 'Increase Size · Shift: selection')}">A+</button>
+            <button type="button" data-command="sizeDown" class="size-btn" data-tooltip="${t('toolbarSizeDownTooltip', 'Decrease Size · Shift: selection')}" data-aria-label="A- ${t('toolbarSizeDownTooltip', 'Decrease Size · Shift: selection')}">A-</button>
+            <button type="button" data-command="sizeUp" class="size-btn" data-tooltip="${t('toolbarSizeUpTooltip', 'Increase Size · Shift: selection')}" data-aria-label="A+ ${t('toolbarSizeUpTooltip', 'Increase Size · Shift: selection')}">A+</button>
         </div>
 
         <div class="button-group reading-group">
-            <button type="button" data-command="fontStyle" class="icon-btn" data-tooltip="${tooltips.fontStyle}">A</button>
+            <button type="button" data-command="fontStyle" class="icon-btn" data-tooltip="${tooltips.fontStyle}" data-aria-label="A ${tooltips.fontStyle}">A</button>
             <button type="button" data-command="spacing" class="icon-btn" data-tooltip="${tooltips.spacing}">↔️</button>
             <button type="button" data-command="contrast" class="icon-btn" data-tooltip="${t('toolbarContrastTooltip', 'Fix Contrast · Shift: selection')}">🎨</button>
             <button type="button" data-command="focusMode" class="icon-btn aids-btn" data-tooltip="${t('toolbarFocusTooltip', 'Focus mode ({shortcut})', { shortcut: SHORTCUT_LABELS.focusMode })}" data-aria-label="${t('toolbarFocusLabel', 'Focus mode')}" aria-keyshortcuts="${SHORTCUT_ARIA.focusMode}" aria-pressed="false">🎯</button>
@@ -248,7 +242,7 @@ export function createToolbar() {
         <div class="button-group">
             <button type="button" data-command="settings" class="settings-btn" data-tooltip="${t('toolbarSettingsTooltip', 'Settings')}">⚙️</button>
             <button type="button" data-command="toggleTheme" class="settings-btn" data-tooltip="${t('toolbarThemeTooltip', 'Toggle Theme')}">${STATE.isDarkMode ? '☀️' : '🌙'}</button>
-            <button type="button" data-command="close" class="settings-btn dismiss-btn" data-tooltip="${t('toolbarDismissTooltip', 'Dismiss toolbar (Esc)')}">✕</button>
+            <button type="button" data-command="close" class="settings-btn" data-tooltip="${t('toolbarDismissTooltip', 'Dismiss toolbar (Esc)')}">✕</button>
         </div>
     `;
 
@@ -554,7 +548,7 @@ export function scheduleToolbarPosition() {
  * Removes the toolbar, closes the translation bubble, and cancels any pending
  * placement work.
  */
-export function removeToolbar() {
+export function removeToolbar({ restoreFocus = true } = {}) {
     if (STATE.positionFrame !== null) {
         cancelAnimationFrame(STATE.positionFrame);
         STATE.positionFrame = null;
@@ -566,6 +560,15 @@ export function removeToolbar() {
     }
 
     const existingToolbar = document.getElementById(CONFIG.toolbarId);
+    const activeElement = document.activeElement;
+    const hadToolbarFocus = Boolean(
+        existingToolbar && activeElement && existingToolbar.contains(activeElement)
+    );
+    const selection = window.getSelection();
+    const selectionRange = selection && selection.rangeCount > 0
+        ? selection.getRangeAt(0)
+        : STATE.savedRange;
+
     if (existingToolbar) {
         existingToolbar.remove();
     }
@@ -574,6 +577,29 @@ export function removeToolbar() {
     // tear it down too. It closes without restoring focus because the button
     // it would return to is going away.
     toolbarRemoved();
+
+    if (!restoreFocus || !hadToolbarFocus) {
+        return;
+    }
+
+    // Focus was inside the toolbar and that element is now gone. Move focus
+    // to the selected block instead of dropping the keyboard user on body.
+    const node = selectionRange?.startContainer;
+    const block = node && node.isConnected ? closestBlock(node) : null;
+    if (!block || block === document.body || block === document.documentElement) {
+        return;
+    }
+
+    const hadTabIndex = block.hasAttribute('tabindex');
+    if (!hadTabIndex) {
+        block.setAttribute('tabindex', '-1');
+    }
+    block.focus({ preventScroll: true });
+    if (!hadTabIndex) {
+        block.addEventListener('blur', () => {
+            block.removeAttribute('tabindex');
+        }, { once: true });
+    }
 }
 
 /**

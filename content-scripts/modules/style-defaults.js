@@ -16,6 +16,13 @@ export const FONT_LABELS = Object.freeze({
     opendyslexic: 'OpenDyslexic'
 });
 
+export const FONT_LABEL_KEYS = Object.freeze({
+    sans: 'fontSans',
+    serif: 'fontSerif',
+    mono: 'fontMono',
+    opendyslexic: 'fontOpenDyslexic'
+});
+
 // Light background for the highlight command and a darker line for outline
 // and underline modes. The line colours stay above 3:1 against white so the
 // command can fall back to a visible line instead of an invisible one.
@@ -47,6 +54,14 @@ export const HIGHLIGHT_COLORS = Object.freeze({
     })
 });
 
+export const HIGHLIGHT_LABEL_KEYS = Object.freeze({
+    yellow: 'highlightYellow',
+    green: 'highlightGreen',
+    blue: 'highlightBlue',
+    pink: 'highlightPink',
+    orange: 'highlightOrange'
+});
+
 export const HIGHLIGHT_STYLES = Object.freeze([
     'auto',
     'background',
@@ -59,6 +74,13 @@ export const HIGHLIGHT_STYLE_LABELS = Object.freeze({
     background: 'Background',
     'force-background': 'Force background',
     underline: 'Underline'
+});
+
+export const HIGHLIGHT_STYLE_LABEL_KEYS = Object.freeze({
+    auto: 'styleAuto',
+    background: 'styleBackground',
+    'force-background': 'styleForceBackground',
+    underline: 'styleUnderline'
 });
 
 export const SPACING_PRESETS = Object.freeze({
@@ -86,6 +108,12 @@ export const SPACING_PRESETS = Object.freeze({
     })
 });
 
+export const SPACING_LABEL_KEYS = Object.freeze({
+    comfortable: 'spacingComfortable',
+    wcag: 'spacingWcag',
+    custom: 'spacingCustom'
+});
+
 // Values are in em, except line height, which is a unitless multiplier.
 // A null line height or paragraph spacing leaves the page's own value alone.
 export const SPACING_LIMITS = Object.freeze({
@@ -108,7 +136,7 @@ export const DEFAULT_TEXT_DEFAULTS = Object.freeze({
 
 export const TEXT_DEFAULT_KEYS = Object.freeze(Object.keys(DEFAULT_TEXT_DEFAULTS));
 
-const SPACING_KEYS = Object.freeze([
+export const SPACING_KEYS = Object.freeze([
     'letterSpacing',
     'wordSpacing',
     'lineHeight',

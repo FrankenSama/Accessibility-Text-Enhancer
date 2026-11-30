@@ -350,7 +350,7 @@ span[data-atx-translation] {
 
 /* Keyboard focus indicator */
 #accessibility-toolbar button:focus-visible {
-    outline: 2px solid #4CAF50;
+    outline: 2px solid #388e3c;
     outline-offset: 2px;
 }
 
@@ -415,7 +415,7 @@ span[data-atx-translation] {
 }
 
 #accessibility-settings-panel .settings-search-input:focus-visible {
-    outline: 2px solid #4CAF50;
+    outline: 2px solid #388e3c;
     outline-offset: 2px;
 }
 
@@ -707,13 +707,13 @@ span[data-atx-translation] {
 }
 
 #accessibility-settings-panel .shortcut-button.recording {
-    border-color: #4CAF50;
-    outline: 2px solid #4CAF50;
+    border-color: #388e3c;
+    outline: 2px solid #388e3c;
     outline-offset: 1px;
 }
 
 #accessibility-settings-panel .shortcut-button:focus-visible {
-    outline: 2px solid #4CAF50;
+    outline: 2px solid #388e3c;
     outline-offset: 2px;
 }
 
@@ -822,7 +822,7 @@ span[data-atx-translation] {
 }
 
 #accessibility-settings-panel button:focus-visible {
-    outline: 2px solid #4CAF50;
+    outline: 2px solid #388e3c;
     outline-offset: 2px;
 }
 
@@ -1055,19 +1055,8 @@ span[data-atx-translation] {
     background: rgba(200, 200, 200, 1);
 }
 
-#accessibility-translation-bubble button[aria-disabled="true"] {
-    opacity: 0.55;
-    cursor: default;
-}
-
-#accessibility-translation-bubble button[aria-pressed="true"] {
-    border-color: #2e7d32;
-    background: #2e7d32;
-    color: #ffffff;
-}
-
 #accessibility-translation-bubble button:focus-visible {
-    outline: 2px solid #4caf50;
+    outline: 2px solid #388e3c;
     outline-offset: 2px;
 }
 
@@ -1337,16 +1326,6 @@ span[data-atx-translation] {
         background: ButtonFace;
         color: ButtonText;
         border: 1px solid ButtonText;
-    }
-
-    #accessibility-translation-bubble button[aria-pressed="true"] {
-        border: 2px solid Highlight;
-    }
-
-    #accessibility-translation-bubble button[aria-disabled="true"] {
-        color: GrayText;
-        border-color: GrayText;
-        opacity: 1;
     }
 
     #accessibility-translation-bubble button:hover {

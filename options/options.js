@@ -66,13 +66,6 @@ const LIMITS = {
     maxPitch: CONFIG.maxTtsPitch
 };
 
-const PRESET_LABEL_KEYS = {
-    comfortable: 'presetComfortable',
-    dyslexia: 'presetDyslexia',
-    'low-vision': 'presetLowVision',
-    focus: 'presetFocus'
-};
-
 const state = {
     ...DEFAULTS,
     textDefaults: normalizeTextDefaults(),
@@ -704,7 +697,7 @@ readingPresets?.addEventListener('click', (event) => {
     saveTextDefaults(state.textDefaults);
     textControls.sync();
     setStatus(t('optionsPresetApplied', 'Reading preset: {preset} (text styling).', {
-        preset: t(PRESET_LABEL_KEYS[preset.id] || 'presetComfortable', preset.name)
+        preset: t(preset.labelKey || 'presetComfortable', preset.name)
     }));
 });
 
