@@ -119,7 +119,7 @@ This is a personal project, free software under the GNU GPLv3. Bug reports and f
 
 ## License
 
-[GNU General Public License v3.0 (only)](LICENSE) © 2025–2026 Octavio Silva. This is free software: you can redistribute it and/or modify it under version 3 of the GPL as published by the Free Software Foundation. It is distributed in the hope that it will be useful, but without any warranty. If you fork or republish, keep the license and copyright notice, publish your source under the same license, credit the original author, and make it clear that your version is not official. Releases published before the license change remain available under MIT; the current and future versions are GPLv3.
+[GNU General Public License v3.0 (only)](LICENSE) © 2025–2026 Octavio Silva. This is free software: you can redistribute and/or modify it under version 3 of the GPL as published by the Free Software Foundation. It is distributed in the hope that it will be useful, but without any warranty. If you fork or republish, keep the license and copyright notice, publish your source under the same license, credit the original author, and make it clear that your version is not official. Releases published before the license change remain available under MIT; the current and future versions are GPLv3.
 
 ## Bundled font
 
