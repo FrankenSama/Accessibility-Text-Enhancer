@@ -39,7 +39,7 @@ Originally developed for an MSc dissertation at Solent University, it is now mai
 - **Dark/light toolbar**, with JSON export/import (schema 6; older files still import), synced preferences, and per-site on/off rules
 - **High contrast**: the toolbar, popup, and settings pages follow Windows High Contrast / forced-colors
 - **Keyboard and screen reader support**: shortcuts, a single tab stop, arrow-key navigation, and `aria-pressed` state (NVDA-verified on Windows)
-- **Works in** Chrome 91+ and other Chromium-based browsers; translation needs Chrome 138+ on desktop
+- **Works in** Chrome 91+ and other Chromium-based browsers; the translation needs Chrome 138+ on desktop
 
 ## Install
 
